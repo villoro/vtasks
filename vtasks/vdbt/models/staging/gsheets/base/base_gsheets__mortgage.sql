@@ -5,7 +5,7 @@ WITH source AS (
 casted_and_renamed AS (
     SELECT
         -------- pk
-        replace(Date, '/', '-').concat('-01') :: date AS month,
+        Date :: date AS month,
 
         -------- metrics
         {{ gsheet_to_numeric('Amortitzation') }} :: decimal(10, 2) AS amortitzation,
