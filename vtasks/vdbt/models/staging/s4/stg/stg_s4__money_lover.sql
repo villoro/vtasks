@@ -1,5 +1,5 @@
 WITH source AS (
-    SELECT * FROM {{ ref('base_dropbox__money_lover') }}
+    SELECT * FROM {{ ref('base_s4__money_lover') }}
 ),
 
 invalid_categories AS (

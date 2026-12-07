@@ -1,7 +1,7 @@
 {% set shared_account = 'fravi' %}
 
 WITH transactions AS (
-    SELECT * FROM {{ ref('stg_dropbox__money_lover') }}
+    SELECT * FROM {{ ref('stg_s4__money_lover') }}
     WHERE NOT (LOWER(account) = 'fravi' AND transaction_type = 'incomes')
 ),
 
