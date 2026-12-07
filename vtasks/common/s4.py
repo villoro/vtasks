@@ -116,6 +116,11 @@ def write_file(data, key):
     get_s4().put_object(Bucket=BUCKET, Key=key, Body=data)
 
 
+def delete_file(key):
+    get_logger().info(f"Deleting {key=} from S4")
+    get_s4().delete_object(Bucket=BUCKET, Key=key)
+
+
 def read_parquet(key, **kwargs):
     with io.BytesIO(read_file(key)) as stream:
         return pd.read_parquet(stream, **kwargs)
