@@ -69,11 +69,12 @@ def write_file(data, key):
     get_s3().put_object(Bucket=BUCKET, Key=key, Body=data)
 
 
-def read_parquet(key):
-    return pd.read_parquet(io.BytesIO(read_file(key)))
+def read_parquet(key, **kwargs):
+    with io.BytesIO(read_file(key)) as stream:
+        return pd.read_parquet(stream, **kwargs)
 
 
-def write_parquet(df, key):
-    buffer = io.BytesIO()
-    df.to_parquet(buffer, index=False)
-    write_file(buffer.getvalue(), key)
+def write_parquet(df, key, **kwargs):
+    with io.BytesIO() as stream:
+        df.to_parquet(stream, **kwargs)
+        write_file(stream.getvalue(), key)
