@@ -26,10 +26,10 @@ The pipeline is orchestrated with Prefect, using flows and tasks to manage depen
  ├── jobs            # Individual data extraction and processing jobs
  │   ├── backups     # Backup management
  │   ├── crypto      # Crypto price tracking
- │   ├── dropbox     # Dropbox integrations
  │   ├── gcal        # Google Calendar data processing
  │   ├── gsheets     # Google Sheets integrations
- │   └── indexa      # Indexa Capital data extraction
+ │   ├── indexa      # Indexa Capital data extraction
+ │   └── s4          # MEGA S4 object storage (Money Lover)
  ├── schedules       # Prefect scheduling logic
  │   └─── hourly.py  # Main schedule triggering all jobs hourly
  └── vdbt            # dbt project for data modeling
@@ -78,7 +78,7 @@ uv run python -m vtasks.schedules.hourly
 
 To run a specific job, use **module-based execution**:
 ```bash
-uv run python -m vtasks.jobs.dropbox.money_lover
+uv run python -m vtasks.jobs.s4.money_lover
 ```
 This ensures that **relative imports** work correctly.
 

@@ -13,9 +13,6 @@ j/backups:
 j/crypto:
   - vtasks/jobs/crypto/**
 
-j/dropbox:
-  - vtasks/jobs/dropbox/**
-
 j/gcal:
   - vtasks/jobs/gcal/**
 
@@ -27,6 +24,9 @@ j/indexa:
 
 j/local:
   - vtasks/jobs/local/**
+
+j/s4:
+  - vtasks/jobs/s4/**
 
 dbt:
   - vtasks/vdbt/**

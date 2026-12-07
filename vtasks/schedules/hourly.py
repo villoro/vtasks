@@ -5,12 +5,12 @@ from prefect import tags
 from vtasks.common.logs import get_logger
 from vtasks.jobs.backups.main import backup_all
 from vtasks.jobs.crypto.main import crypto
-from vtasks.jobs.dropbox.money_lover import export_money_lover
 from vtasks.jobs.gcal.export import export_all_gcal
 from vtasks.jobs.gsheets.export_tables import export_gsheets_tables
 from vtasks.jobs.gsheets.fra_work import update_fra_work
 from vtasks.jobs.gsheets.home_costs import update_home_costs
 from vtasks.jobs.indexa.main import indexa_all
+from vtasks.jobs.s4.money_lover import export_money_lover
 from vtasks.vdbt.python.run import run_dbt
 
 FLOW_NAME = "vtasks.hourly"
