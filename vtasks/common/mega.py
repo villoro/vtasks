@@ -55,21 +55,21 @@ class MegaAgain(MegaError):
 
 
 # ---------------------------------------------------------------- crypto helpers
-def b64_decode(data):
+def _b64_decode(data):
     data = data.replace("-", "+").replace("_", "/")
     return base64.b64decode(data + "=" * (-len(data) % 4))
 
 
-def b64_encode(data):
+def _b64_encode(data):
     return base64.urlsafe_b64encode(data).decode().rstrip("=")
 
 
-def aes_ecb_decrypt(data, key):
+def _aes_ecb_decrypt(data, key):
     decryptor = ciphers.Cipher(algorithms.AES(key), modes.ECB()).decryptor()
     return decryptor.update(data) + decryptor.finalize()
 
 
-def decrypt_attributes(data, key):
+def _decrypt_attributes(data, key):
     """Decrypt the node attributes (json prefixed by 'MEGA')"""
     decryptor = ciphers.Cipher(algorithms.AES(key), modes.CBC(b"\0" * 16)).decryptor()
     text = (decryptor.update(data) + decryptor.finalize()).rstrip(b"\0")
@@ -79,7 +79,7 @@ def decrypt_attributes(data, key):
     return json.loads(text[4:].decode("utf-8", errors="replace"))
 
 
-def split_node_key(key):
+def _split_node_key(key):
     """A file key has 32 bytes: AES key (16) is key[:16] xor key[16:], iv is key[16:24]"""
     a32 = struct.unpack(">8I", key)
     aes_key = struct.pack(">4I", *(a32[i] ^ a32[i + 4] for i in range(4)))
@@ -136,12 +136,12 @@ class Mega:
             raise MegaError(f"Unsupported MEGA account version {info.get('v')=}")
 
         derived = hashlib.pbkdf2_hmac(
-            "sha512", password.encode(), b64_decode(info["s"]), 100_000, 32
+            "sha512", password.encode(), _b64_decode(info["s"]), 100_000, 32
         )
-        password_key, user_hash = derived[:16], b64_encode(derived[16:])
+        password_key, user_hash = derived[:16], _b64_encode(derived[16:])
 
         response = self._api_request({"a": "us", "user": self.email, "uh": user_hash})
-        self.master_key = aes_ecb_decrypt(b64_decode(response["k"]), password_key)
+        self.master_key = _aes_ecb_decrypt(_b64_decode(response["k"]), password_key)
         self.user_handle = response["u"]
 
         self.sid = self._decrypt_session_id(response)
@@ -160,12 +160,12 @@ class Mega:
             privk = privk[2 + length :]
         p, q, d, _ = numbers
 
-        csid = b64_decode(response["csid"])
+        csid = _b64_decode(response["csid"])
         encrypted = int.from_bytes(csid[2:], "big")
 
         decrypted = pow(encrypted, d, p * q)
         sid = decrypted.to_bytes((decrypted.bit_length() + 7) // 8, "big")
-        return b64_encode(sid[:43])
+        return _b64_encode(sid[:43])
 
     def _load_share_keys(self):
         """Keys of the folders shared with this account, stored in the ^!keys attribute.
@@ -180,7 +180,7 @@ class Mega:
         response = self._api_request(
             {"a": "uga", "u": self.user_handle, "ua": "^!keys", "v": 1}
         )
-        data = b64_decode(response["av"])
+        data = _b64_decode(response["av"])
         if data[0] != 20:
             raise MegaError(f"Unsupported ^!keys version {data[0]}")
 
@@ -197,7 +197,7 @@ class Mega:
 
             if tag == TAG_SHAREKEYS:
                 for i in range(0, len(value), 23):
-                    handle = b64_encode(value[i : i + 6])
+                    handle = _b64_encode(value[i : i + 6])
                     share_keys[handle] = value[i + 6 : i + 22]
 
         logger.info(f"{len(share_keys)} share keys loaded")
@@ -250,8 +250,8 @@ class Mega:
         if key is None:
             return None
 
-        attr_key = key if raw["t"] == NODE_FOLDER else split_node_key(key)[0]
-        attributes = decrypt_attributes(b64_decode(raw["a"]), attr_key)
+        attr_key = key if raw["t"] == NODE_FOLDER else _split_node_key(key)[0]
+        attributes = _decrypt_attributes(_b64_decode(raw["a"]), attr_key)
 
         return {
             "name": attributes.get("n", ""),
@@ -263,9 +263,9 @@ class Mega:
 
     @staticmethod
     def _decrypt_key(encrypted, key):
-        data = b64_decode(encrypted)
+        data = _b64_decode(encrypted)
         return b"".join(
-            aes_ecb_decrypt(data[i : i + 16], key) for i in range(0, len(data), 16)
+            _aes_ecb_decrypt(data[i : i + 16], key) for i in range(0, len(data), 16)
         )
 
     def path(self, handle):
@@ -299,7 +299,7 @@ class Mega:
         logger.info(f"Downloading {path=} from MEGA ({node['size'] / 1024:.1f} KB)")
         response = self._api_request({"a": "g", "g": 1, "n": handle})
 
-        aes_key, iv = split_node_key(node["key"])
+        aes_key, iv = _split_node_key(node["key"])
         download = requests.get(response["g"], timeout=TIMEOUT)
         download.raise_for_status()
 
