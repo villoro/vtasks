@@ -10,8 +10,11 @@ import struct
 import backoff
 import requests
 from cryptography.hazmat.primitives import ciphers
+from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.ciphers import algorithms
 from cryptography.hazmat.primitives.ciphers import modes
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 
 from vtasks.common.logs import get_logger
 from vtasks.common.secrets import read_secret
@@ -21,6 +24,9 @@ TIMEOUT = 60
 
 NODE_FILE = 0
 NODE_FOLDER = 1
+
+# Records of the ^!keys attribute (key manager)
+TAG_SHAREKEYS = 48
 
 ERRORS = {
     -1: "EINTERNAL",
@@ -116,6 +122,7 @@ class Mega:
         self.email = (email or read_secret("MEGA_USER")).lower()
         self.sid = None
         self.master_key = None
+        self.user_handle = None
         self.nodes = {}
 
         self._login(password or read_secret("MEGA_PASSWORD"))
@@ -136,6 +143,7 @@ class Mega:
 
         response = api_request({"a": "us", "user": self.email, "uh": user_hash})
         self.master_key = aes_ecb_decrypt(b64_decode(response["k"]), password_key)
+        self.user_handle = response["u"]
 
         self.sid = self._decrypt_session_id(response)
         logger.info("Logged in to MEGA")
@@ -160,24 +168,61 @@ class Mega:
         sid = decrypted.to_bytes((decrypted.bit_length() + 7) // 8, "big")
         return b64_encode(sid[:43])
 
+    def _load_share_keys(self):
+        """Keys of the folders shared with this account, stored in the ^!keys attribute.
+
+        Accounts with a key manager don't get the share keys with the nodes.
+        Format: HKDF(master key) -> AES-GCM(version 20, reserved, iv 12, data + tag)
+        with records [tag 1][length 3][value] and share keys [node handle 6][key 16][flags 1]
+        """
+        logger = get_logger()
+        logger.info("Loading the share keys from the ^!keys attribute")
+
+        response = api_request(
+            {"a": "uga", "u": self.user_handle, "ua": "^!keys", "v": 1}, sid=self.sid
+        )
+        data = b64_decode(response["av"])
+        if data[0] != 20:
+            raise MegaError(f"Unsupported ^!keys version {data[0]}")
+
+        key = HKDF(hashes.SHA256(), 16, None, b"\x01").derive(self.master_key)
+        container = AESGCM(key).decrypt(data[2:14], data[14:], None)
+
+        share_keys = {}
+        offset = 0
+        while offset + 4 <= len(container):
+            tag = container[offset]
+            length = int.from_bytes(container[offset + 1 : offset + 4], "big")
+            value = container[offset + 4 : offset + 4 + length]
+            offset += 4 + length
+
+            if tag == TAG_SHAREKEYS:
+                for i in range(0, len(value), 23):
+                    handle = b64_encode(value[i : i + 6])
+                    share_keys[handle] = value[i + 6 : i + 22]
+
+        logger.info(f"{len(share_keys)} share keys loaded")
+        return share_keys
+
     def _load_nodes(self):
         logger = get_logger()
-        logger.info("Loading the MEGA file tree")
+        share_keys = self._load_share_keys()
 
+        logger.info("Loading the MEGA file tree")
         response = api_request({"a": "f", "c": 1, "r": 1}, sid=self.sid)
 
-        # Roots of shared folders carry the share key, so they must be processed first
+        # Roots of shared folders may carry the share key, so they must be processed first
         raw_nodes = sorted(response["f"], key=lambda x: "sk" not in x)
 
-        shared_keys = {}
+        legacy_keys = {}
         for raw in raw_nodes:
-            node = self._decode_node(raw, shared_keys)
+            node = self._decode_node(raw, share_keys, legacy_keys)
             if node:
                 self.nodes[raw["h"]] = node
 
         logger.info(f"{len(self.nodes)} nodes loaded from MEGA")
 
-    def _decode_node(self, raw, shared_keys):
+    def _decode_node(self, raw, share_keys, legacy_keys):
         """Decrypt a node. Returns None for nodes that can't be read (roots, trash...)"""
 
         if raw["t"] not in (NODE_FILE, NODE_FOLDER) or not raw.get("k"):
@@ -189,13 +234,16 @@ class Mega:
         if raw["u"] in keys:  # own nodes
             key = self._decrypt_key(keys[raw["u"]], self.master_key)
 
-        elif "su" in raw and "sk" in raw:  # root of a shared folder
-            share_key = self._decrypt_key(raw["sk"], self.master_key)
-            shared_keys.setdefault(raw["su"], {})[raw["h"]] = share_key
-            key = self._decrypt_key(keys[raw["h"]], share_key)
+        else:  # shared folders (key manager first, old style share keys after)
+            if "su" in raw and "sk" in raw:
+                share_key = self._decrypt_key(raw["sk"], self.master_key)
+                legacy_keys.setdefault(raw["su"], {})[raw["h"]] = share_key
 
-        else:  # inside a shared folder
-            for handle, share_key in shared_keys.get(raw["u"], {}).items():
+            candidates = {
+                **share_keys,
+                **legacy_keys.get(raw["su"] if "su" in raw else raw["u"], {}),
+            }
+            for handle, share_key in candidates.items():
                 if handle in keys:
                     key = self._decrypt_key(keys[handle], share_key)
                     break
