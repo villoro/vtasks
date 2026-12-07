@@ -1,14 +1,16 @@
 from vtasks.jobs.backups.models import BackupTask
 # from vtasks.jobs.backups.models import CopyTask
 
+# Locations are 'provider:path'. MEGA can only be used as origin (read only).
+# Disabled until the shared KeePass folder can be read from MEGA.
 COPY_TASKS = [
     # CopyTask(
-    #     origin="/Aplicaciones/KeePass/General.kdbx",
-    #     destination="/Casa/KeePass/Arnau.kdbx",
+    #     origin="mega:KeePass/Arnau.kdbx",
+    #     destination="dropbox:/Casa/KeePass/Arnau.kdbx",
     # ),
     # CopyTask(
-    #     origin="/Aplicaciones/KeePass/General.kdbx",
-    #     destination="/KeePass Cocco/Arnau.kdbx",
+    #     origin="mega:KeePass/Arnau.kdbx",
+    #     destination="dropbox:/KeePass Cocco/Arnau.kdbx",
     # ),
 ]
 
