@@ -18,7 +18,7 @@ definitions:
       name: default-pool
 
   version: &version
-    version: 7.12.0
+    version: 7.12.1
 
   # Define defaults (that can be overwritten)
   defaults: &defaults
@@ -103,11 +103,11 @@ deployments:
     tags: ["updates"]
 
   # ------------------------------ EXTRACTIONS ----------------------------------
-  - name: dropbox.money_lover
+  - name: s4.money_lover
     <<: *defaults_enqueue
     description: Export Money Lover table
-    entrypoint: vtasks/jobs/dropbox/money_lover.py:export_money_lover
-    tags: ["dropbox", "extract"]
+    entrypoint: vtasks/jobs/s4/money_lover.py:export_money_lover
+    tags: ["s4", "extract"]
 
   - name: gcal.export
     <<: *defaults_enqueue

@@ -1,5 +1,5 @@
 name: vdbt
-version: '7.12.0'
+version: '7.12.1'
 
 profile: vdbt
 
@@ -60,9 +60,9 @@ models:
       +tags: staging
       +materialized: ephemeral
 
-      dropbox:
-        +tags: dropbox
-        +schema: stg__dropbox
+      s4:
+        +tags: s4
+        +schema: stg__s4
         stg:
           +materialized: table
 

@@ -1,7 +1,0 @@
-sources:
-  - name: raw__dropbox
-    tags: [dropbox]
-    database: villoro
-    description: Raw dropbox data
-    tables:
-      - name: money_lover
