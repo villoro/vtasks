@@ -45,8 +45,6 @@ ERRORS = {
     -26: "EMFAREQUIRED (2FA is enabled for this account)",
 }
 
-SESSION = {"id": 0}
-
 
 class MegaError(Exception):
     pass
@@ -89,32 +87,6 @@ def split_node_key(key):
     return aes_key, iv
 
 
-# ---------------------------------------------------------------------- API
-@backoff.on_exception(backoff.expo, MegaAgain, max_tries=5)
-def api_request(params, sid=None):
-    SESSION["id"] += 1
-    query = {"id": SESSION["id"]}
-    if sid:
-        query["sid"] = sid
-
-    response = requests.post(
-        API_URL, params=query, data=json.dumps([params]), timeout=TIMEOUT
-    )
-    response.raise_for_status()
-    data = response.json()
-
-    if isinstance(data, int):
-        data = [data]
-    result = data[0]
-
-    if isinstance(result, int) and result < 0:
-        message = ERRORS.get(result, "unknown error")
-        if result == -3:
-            raise MegaAgain(message)
-        raise MegaError(f"MEGA API error {result}: {message} ({params['a']=})")
-    return result
-
-
 class Mega:
     def __init__(self, email=None, password=None):
         """By default uses the read only account stored in the secrets"""
@@ -124,15 +96,42 @@ class Mega:
         self.master_key = None
         self.user_handle = None
         self.nodes = {}
+        self._request_id = 0
 
         self._login(password or read_secret("MEGA_PASSWORD"))
         self._load_nodes()
+
+    @backoff.on_exception(backoff.expo, MegaAgain, max_tries=5)
+    def _api_request(self, params):
+        """Call the MEGA API (with the session id once logged in)"""
+
+        self._request_id += 1
+        query = {"id": self._request_id}
+        if self.sid:
+            query["sid"] = self.sid
+
+        response = requests.post(
+            API_URL, params=query, data=json.dumps([params]), timeout=TIMEOUT
+        )
+        response.raise_for_status()
+        data = response.json()
+
+        if isinstance(data, int):
+            data = [data]
+        result = data[0]
+
+        if isinstance(result, int) and result < 0:
+            message = ERRORS.get(result, "unknown error")
+            if result == -3:
+                raise MegaAgain(message)
+            raise MegaError(f"MEGA API error {result}: {message} ({params['a']=})")
+        return result
 
     def _login(self, password):
         logger = get_logger()
         logger.info("Logging in to MEGA")
 
-        info = api_request({"a": "us0", "user": self.email})
+        info = self._api_request({"a": "us0", "user": self.email})
         if info.get("v") != 2:
             raise MegaError(f"Unsupported MEGA account version {info.get('v')=}")
 
@@ -141,7 +140,7 @@ class Mega:
         )
         password_key, user_hash = derived[:16], b64_encode(derived[16:])
 
-        response = api_request({"a": "us", "user": self.email, "uh": user_hash})
+        response = self._api_request({"a": "us", "user": self.email, "uh": user_hash})
         self.master_key = aes_ecb_decrypt(b64_decode(response["k"]), password_key)
         self.user_handle = response["u"]
 
@@ -178,8 +177,8 @@ class Mega:
         logger = get_logger()
         logger.info("Loading the share keys from the ^!keys attribute")
 
-        response = api_request(
-            {"a": "uga", "u": self.user_handle, "ua": "^!keys", "v": 1}, sid=self.sid
+        response = self._api_request(
+            {"a": "uga", "u": self.user_handle, "ua": "^!keys", "v": 1}
         )
         data = b64_decode(response["av"])
         if data[0] != 20:
@@ -209,7 +208,7 @@ class Mega:
         share_keys = self._load_share_keys()
 
         logger.info("Loading the MEGA file tree")
-        response = api_request({"a": "f", "c": 1, "r": 1}, sid=self.sid)
+        response = self._api_request({"a": "f", "c": 1, "r": 1})
 
         # Roots of shared folders may carry the share key, so they must be processed first
         raw_nodes = sorted(response["f"], key=lambda x: "sk" not in x)
@@ -298,7 +297,7 @@ class Mega:
         node = self.nodes[handle]
 
         logger.info(f"Downloading {path=} from MEGA ({node['size'] / 1024:.1f} KB)")
-        response = api_request({"a": "g", "g": 1, "n": handle}, sid=self.sid)
+        response = self._api_request({"a": "g", "g": 1, "n": handle})
 
         aes_key, iv = split_node_key(node["key"])
         download = requests.get(response["g"], timeout=TIMEOUT)
