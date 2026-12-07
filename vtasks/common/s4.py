@@ -30,7 +30,7 @@ CONFIG = Config(
     retries={"max_attempts": 5, "mode": "standard"},
 )
 
-S3_CLIENT = None
+S4_CLIENT = None
 
 
 def _connect():
@@ -66,13 +66,13 @@ def _connect():
     raise RuntimeError(f"S4 is unreachable in all of {ENDPOINTS=}")
 
 
-def get_s3():
+def get_s4():
     """Get the S4 client, created (once) on the first available endpoint"""
 
-    global S3_CLIENT
-    if S3_CLIENT is None:
-        S3_CLIENT = _connect()
-    return S3_CLIENT
+    global S4_CLIENT
+    if S4_CLIENT is None:
+        S4_CLIENT = _connect()
+    return S4_CLIENT
 
 
 def _is_client_error(error):
@@ -88,7 +88,7 @@ _retry = backoff.on_exception(
 def file_exists(key):
     get_logger().info(f"Checking if {key=} exists in S4")
     try:
-        get_s3().head_object(Bucket=BUCKET, Key=key)
+        get_s4().head_object(Bucket=BUCKET, Key=key)
     except ClientError as error:
         if _is_client_error(error):
             return False
@@ -99,7 +99,7 @@ def file_exists(key):
 def ls(prefix):
     """List all keys under a prefix"""
     get_logger().info(f"Listing keys in S4 with {prefix=}")
-    paginator = get_s3().get_paginator("list_objects_v2")
+    paginator = get_s4().get_paginator("list_objects_v2")
     pages = paginator.paginate(Bucket=BUCKET, Prefix=prefix)
     return [obj["Key"] for page in pages for obj in page.get("Contents", [])]
 
@@ -107,13 +107,13 @@ def ls(prefix):
 @_retry
 def read_file(key):
     get_logger().info(f"Reading {key=} from S4")
-    return get_s3().get_object(Bucket=BUCKET, Key=key)["Body"].read()
+    return get_s4().get_object(Bucket=BUCKET, Key=key)["Body"].read()
 
 
 @_retry
 def write_file(data, key):
     get_logger().info(f"Writing {key=} to S4 ({len(data)} bytes)")
-    get_s3().put_object(Bucket=BUCKET, Key=key, Body=data)
+    get_s4().put_object(Bucket=BUCKET, Key=key, Body=data)
 
 
 def read_parquet(key, **kwargs):

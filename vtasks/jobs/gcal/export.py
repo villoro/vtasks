@@ -9,7 +9,7 @@ from gcsa.serializers.event_serializer import EventSerializer
 from prefect import flow
 from prefect import task
 
-from vtasks.common import s3
+from vtasks.common import s4
 from vtasks.common.duck import write_df
 from vtasks.common.logs import get_logger
 from vtasks.common.paths import get_path
@@ -43,12 +43,12 @@ def download_token():
     export_secret(PATH_GCAL_JSON, "GCAL_JSON")
 
     key = f"{PATH_GCAL}/{TOKEN_FILENAME}"
-    if not s3.file_exists(key):
+    if not s4.file_exists(key):
         logger.warning("GCAL token not found in S4")
         return False
 
     logger.info("Downloading GCAL token from S4")
-    token = s3.read_file(key)
+    token = s4.read_file(key)
 
     with open(PATH_TOKEN_LOCAL, "wb") as stream:
         stream.write(token)
@@ -63,7 +63,7 @@ def upload_token():
     with open(PATH_TOKEN_LOCAL, "rb") as stream:
         data = stream.read()
 
-    s3.write_file(data, f"{PATH_GCAL}/{TOKEN_FILENAME}")
+    s4.write_file(data, f"{PATH_GCAL}/{TOKEN_FILENAME}")
 
 
 @task(name=f"{FLOW_NAME}.read_calendars")
@@ -138,7 +138,7 @@ def backup_events(df):
     key = f"{PATH_BACKUPS}/{date.today():%Y_%m}.parquet"
 
     # Cast to str like 'write_df(as_str=True)' since 'start'/'end' mix dates and datetimes
-    s3.write_parquet(df.astype(str), key)
+    s4.write_parquet(df.astype(str), key)
 
 
 @flow(name=FLOW_NAME)
