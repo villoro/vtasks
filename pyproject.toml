@@ -1,6 +1,6 @@
 [project]
 name = "vtasks"
-version = "7.11.4"
+version = "7.12.0"
 description = "Personal tasks scheduled with Prefect"
 authors = [{ name = "Arnau Villoro", email = "arnau@villoro.com" }]
 maintainers = [{ name = "Arnau Villoro", email = "arnau@villoro.com" }]
@@ -22,6 +22,7 @@ classifiers = [
 ]
 dependencies = [
     "backoff>=2.2.1",
+    "boto3>=1.44.19",
     "dbt-duckdb>=1.9.2",
     "duckdb<1.5.0",
     "fastapi<0.132",
@@ -37,7 +38,7 @@ dependencies = [
 ]
 
 [tool.bumpversion]
-current_version = "7.11.4"
+current_version = "7.12.0"
 
 [[tool.bumpversion.files]]
 filename = "pyproject.toml"

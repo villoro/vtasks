@@ -9,7 +9,7 @@ from gcsa.serializers.event_serializer import EventSerializer
 from prefect import flow
 from prefect import task
 
-from vtasks.common.dropbox import get_vdropbox
+from vtasks.common import s4
 from vtasks.common.duck import write_df
 from vtasks.common.logs import get_logger
 from vtasks.common.paths import get_path
@@ -21,7 +21,7 @@ TOKEN_FILENAME = "token.pickle"
 PATH_GCAL_JSON = get_path(".auth/gcal.json")
 PATH_TOKEN_LOCAL = get_path(f".auth/{TOKEN_FILENAME}")
 
-PATH_GCAL = "/Aplicaciones/gcalendar"
+PATH_GCAL = "gcal"
 PATH_BACKUPS = f"{PATH_GCAL}/backups"
 SCHEMA_OUT = "raw__gcal"
 TABLE_OUT = "events"
@@ -36,18 +36,19 @@ MAX_DATE_DEFAULT = date.today() + timedelta(days=1)
 
 
 @task(name=f"{FLOW_NAME}.download_token")
-def download_token(vdp):
-    """Download token from dropbox"""
+def download_token():
+    """Download token from S4"""
 
     logger = get_logger()
     export_secret(PATH_GCAL_JSON, "GCAL_JSON")
 
-    if TOKEN_FILENAME not in vdp.ls(PATH_GCAL):
-        logger.warning("GCAL token not found in dropbox")
+    key = f"{PATH_GCAL}/{TOKEN_FILENAME}"
+    if not s4.file_exists(key):
+        logger.warning("GCAL token not found in S4")
         return False
 
-    logger.info("Downloading GCAL token from dropbox")
-    token = vdp.read_file(f"{PATH_GCAL}/{TOKEN_FILENAME}", as_binary=True)
+    logger.info("Downloading GCAL token from S4")
+    token = s4.read_file(key)
 
     with open(PATH_TOKEN_LOCAL, "wb") as stream:
         stream.write(token)
@@ -56,13 +57,13 @@ def download_token(vdp):
 
 
 @task(name=f"{FLOW_NAME}.upload_token")
-def upload_token(vdp):
-    """Upload token to dropbox"""
+def upload_token():
+    """Upload token to S4"""
 
     with open(PATH_TOKEN_LOCAL, "rb") as stream:
         data = stream.read()
 
-    vdp.write_file(data, f"{PATH_GCAL}/{TOKEN_FILENAME}", as_binary=True)
+    s4.write_file(data, f"{PATH_GCAL}/{TOKEN_FILENAME}")
 
 
 @task(name=f"{FLOW_NAME}.read_calendars")
@@ -131,22 +132,20 @@ def query_all_calendars(calendars):
 
 
 @task(name=f"{FLOW_NAME}.backup_events")
-def backup_events(vdp, df):
-    """Backup all events as a monthly parquet in dropbox"""
+def backup_events(df):
+    """Backup all events as a monthly parquet in S4"""
 
-    path_parquet = f"{PATH_BACKUPS}/{date.today():%Y_%m}.parquet"
+    key = f"{PATH_BACKUPS}/{date.today():%Y_%m}.parquet"
 
     # Cast to str like 'write_df(as_str=True)' since 'start'/'end' mix dates and datetimes
-    vdp.write_parquet(df.astype(str), path_parquet)
+    s4.write_parquet(df.astype(str), key)
 
 
 @flow(name=FLOW_NAME)
 def export_all_gcal():
     """Export all events as a parquet"""
 
-    vdp = get_vdropbox()
-
-    download_token(vdp)
+    download_token()
 
     # Get events
     calendars = read_calendars()
@@ -155,9 +154,9 @@ def export_all_gcal():
     # Export events
     write_df(df, SCHEMA_OUT, TABLE_OUT, as_str=True)
 
-    upload_token(vdp)
+    upload_token()
 
-    backup_events(vdp, df)
+    backup_events(df)
 
 
 if __name__ == "__main__":
