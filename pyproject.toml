@@ -22,6 +22,7 @@ classifiers = [
 ]
 dependencies = [
     "backoff>=2.2.1",
+    "boto3>=1.44.19",
     "dbt-duckdb>=1.9.2",
     "duckdb<1.5.0",
     "fastapi<0.132",
