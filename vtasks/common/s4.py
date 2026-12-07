@@ -112,7 +112,7 @@ def read_file(key):
 
 @_retry
 def write_file(data, key):
-    get_logger().info(f"Writing {key=} to S4 ({len(data)} bytes)")
+    get_logger().info(f"Writing {key=} to S4 ({len(data) / 1024:.1f} KB)")
     get_s4().put_object(Bucket=BUCKET, Key=key, Body=data)
 
 
