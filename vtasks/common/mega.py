@@ -249,7 +249,7 @@ class Mega:
         handle = files[path]
         node = self.nodes[handle]
 
-        logger.info(f"Downloading {path=} from MEGA ({node['size']} bytes)")
+        logger.info(f"Downloading {path=} from MEGA ({node['size'] / 1024:.1f} KB)")
         response = api_request({"a": "g", "g": 1, "n": handle}, sid=self.sid)
 
         aes_key, iv = split_node_key(node["key"])
