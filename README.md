@@ -13,7 +13,7 @@ The pipeline serves two main purposes:
 The pipeline is orchestrated with Prefect, using flows and tasks to manage dependencies and execution. The scheduling logic is defined in `schedules/hourly.py`, ensuring that jobs run on an hourly basis. The execution happens on my NAS.
 
 ### Data Flow
-1. **Extract:** Data is sourced from various integrations, including Dropbox, Google Sheets, APIs, and local files.
+1. **Extract:** Data is sourced from various integrations, including MEGA S4, Google Sheets, Google Calendar, APIs, and local files. KeePass backups are copied from MEGA to Dropbox.
 2. **Load:** Processed data is exported to MotherDuck for storage and analysis.
 3. **Transform:** Data processing is primarily handled using `dbt`, with additional transformations as needed.
 4. **Visualization:** Metabase connects to MotherDuck to generate insights and reports.
@@ -24,7 +24,7 @@ The pipeline is orchestrated with Prefect, using flows and tasks to manage depen
 ─ vtasks
  ├── common          # Shared utilities and helpers
  ├── jobs            # Individual data extraction and processing jobs
- │   ├── backups     # Backup management
+ │   ├── backups     # KeePass copy (MEGA to Dropbox) and backup management
  │   ├── crypto      # Crypto price tracking
  │   ├── gcal        # Google Calendar data processing
  │   ├── gsheets     # Google Sheets integrations
