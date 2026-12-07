@@ -7,9 +7,10 @@ from vtasks.jobs.backups.copy import copy
 
 @flow(name="backups")
 def backup_all():
+    # Copy first so the new versions of the files are backed up in the same run
+    copy()
     backup_files()
     clean_backups()
-    copy()
 
 
 if __name__ == "__main__":
