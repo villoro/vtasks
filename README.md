@@ -82,6 +82,40 @@ uv run python -m vtasks.jobs.dropbox.money_lover
 ```
 This ensures that **relative imports** work correctly.
 
+## 🔐 Secrets
+
+All secrets (API keys, tokens, service-account JSONs) live in [`secrets.yaml`](secrets.yaml), **encrypted at rest** with [`vcrypto`](https://github.com/villoro/vcrypto) (Fernet). The file is safe to commit: keys are plain text, values are encrypted.
+
+The master key is **never** stored in the repo. It is read from the `VTASKS_TOKEN` environment variable:
+
+* **NAS (production):** set in the environment of the Prefect worker.
+* **Local machine:** kept in the OS keyring (not in `.bashrc`) and passed only to the process that needs it. Store it once with Python's `keyring` (service `vtasks`, user `VTASKS_TOKEN`) and read it per command:
+  ```bash
+  VTASKS_TOKEN=$(uvx --with keyring python -I -c "import keyring;print(keyring.get_password('vtasks','VTASKS_TOKEN'),end='')") \
+    uv run python -m vtasks.schedules.hourly
+  ```
+  A small wrapper script around that line keeps it short.
+
+### Usage in code
+
+```python
+from vtasks.common.secrets import export_secret
+from vtasks.common.secrets import read_secret
+from vtasks.common.secrets import save_secret
+
+token = read_secret("INDEXA_TOKEN")             # decrypt a secret
+export_secret(".auth/gcal.json", "GCAL_JSON")   # write a secret to a file (e.g. credentials JSONs)
+save_secret("NEW_SECRET", "value")              # encrypt and store a secret in secrets.yaml
+```
+
+### Adding or changing a secret
+
+1. Make sure `VTASKS_TOKEN` is available in your shell (see above).
+2. Run `save_secret("NAME", "value")` from a Python shell with the repo as working directory. It rewrites `secrets.yaml`.
+3. Commit `secrets.yaml`. Never commit plaintext credential files.
+
+Files materialized from secrets (such as Google credentials) are written to `.auth/`, which is gitignored.
+
 ## 📦 Deployment
 
 > **Note**
