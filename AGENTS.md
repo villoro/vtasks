@@ -166,7 +166,7 @@ uvx bump-my-version bump [major|minor|patch]
 Manual, by design (the author does not give GitHub Actions access to the NAS):
 
 ```bash
-set PREFECT_API_URL=http://tnas:6006/api   # NAS, reachable over Tailscale
+set PREFECT_API_URL=http://vnas:6003/api   # NAS, reachable over Tailscale
 uv run prefect --no-prompt deploy --all
 ```
 
