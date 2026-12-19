@@ -4,6 +4,22 @@ models:
   - name: marts_expensor__transactions
     description: Core transactions table
 
+    # Lightdash: metrics (the time intervals of the date columns are generated automatically)
+    meta:
+      metrics:
+        sum_total_amount:
+          type: sum
+          sql: ${TABLE}.total_amount
+          label: Total amount (EUR)
+          format: eur
+          round: 0
+        sum_personal_amount:
+          type: sum
+          sql: ${TABLE}.personal_amount
+          label: Personal amount (EUR)
+          format: eur
+          round: 0
+
     columns:
       # -------- info
       - name: transaction_date

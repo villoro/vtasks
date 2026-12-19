@@ -4,6 +4,16 @@ models:
   - name: marts_expensor__salaries
     description: Salaries info
 
+    # Lightdash: metrics (the time intervals of the date columns are generated automatically)
+    meta:
+      metrics:
+        sum_value_eur:
+          type: sum
+          sql: ${TABLE}.value_eur
+          label: Salary (EUR)
+          format: eur
+          round: 0
+
     columns:
       # -------- pks
       - name: change_date

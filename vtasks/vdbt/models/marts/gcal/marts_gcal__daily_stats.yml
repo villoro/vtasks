@@ -4,6 +4,14 @@ models:
   - name: marts_gcal__daily_stats
     description: Daily stats for events
 
+    # Lightdash: metrics (the time intervals of the date columns are generated automatically)
+    meta:
+      metrics:
+        sum_hours:
+          type: sum
+          sql: ${TABLE}.duration_hours
+          label: Hours
+
     columns:
       # -------- dims
       - name: start_day

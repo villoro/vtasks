@@ -11,6 +11,16 @@ models:
             - account_type
             - account_name
 
+    # Lightdash: metrics (the time intervals of the date columns are generated automatically)
+    meta:
+      metrics:
+        sum_value_eur:
+          type: sum
+          sql: ${TABLE}.value_eur
+          label: Value (EUR)
+          format: eur
+          round: 0
+
     columns:
       # -------- pks
       - name: change_date

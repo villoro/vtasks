@@ -1,0 +1,1249 @@
+chartConfig:
+  config:
+    eChartsConfig:
+      legend:
+        show: true
+      series:
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MG - Montserrat
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MG - Cantadors
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Llimoner
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Baldufa
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MG - Borrell Mitjera
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: Gestione
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Aula
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MG - Acell
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Macià
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Salle (Cassà)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - CIM
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MG - S Francesc
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MG - Vilopriu
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Milanta
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Salle Reus
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Xarranca
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MG - Cats
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - CanFiluà
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Almenar
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MG - Pastor
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MG - Ariadna
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MG - Estru
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MG - G_Layers
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Montmeló
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Dolça
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Vall d'Aro
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MG - G_Abaco dettagli
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MG - E_Taradell
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: H22 (A)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Vall d'Aro (P)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: H22 (R)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Montmeló (A)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: H22 (Ri)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Mataró (B)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Excel
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Dolça (P)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: H22
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Dolça (Re)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: H22 (Re)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Mataró (P)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - TN Olost (B)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: H22 (P)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: H22 (D)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - TN Olost (Re)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: H22 (NRi)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - La Seu d'Urgell (Re)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - TN Olost (P)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: H22 Marc
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: 'H22 '
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: H22 - Consulta amb tecnic
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Montmeló (Ri)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Imatges
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Puigsoler (P)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - La Seu d'Urgell (Ri)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - La Seu d'Urgell (B)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Mataró (Ri)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Esqueix (B)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Esqueix (Re)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Stampe
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Dolça (A)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - La Seu d'Urgell (P)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - TN Olost (RE)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: 📞 Marc
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Mataró (Ex)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Beceroles (B)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Beceroles (I)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Esqueix (P)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Jacint Verdaguer (P)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - La Salle Seu (B)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Jacint Verdaguer (B)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Agramunt (B)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Jacint Verdaguer (Re)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Berecoles (B)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Agramunt (P)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Agramut (P)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - TN Olost (Av)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Esqueix (I)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Esqueix (Av)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - La Salle Seu (P)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: H22 Ditta preventivo salone
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Vilafant (Re)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Vilafant (P)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: HZ22
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Les Moreres (B)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - TODO list
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Beceroles (P)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: H22 - Elettricitá
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: Marc - email
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Vilafant (B)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Les Moreres (P)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: Milanta
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Puig Soler (B)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: HZ22 (VO)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - JM Guàrdia (B)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Puigsoler (B)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Puigsoler (Re)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: HZ 22 (VO)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: HZ22 - DOC obra per i vicini
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Salamero (P)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Salamaro (Re)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Installazione cartucce
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Puigsoler (Av)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: HZ 22 (Av)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Imatges (Re)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - JM Guàrdia (P)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: HZ22 - doc veïns final
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: HZ22 (O)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Esqueix (Ps)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: HZ (VO)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - JM Guàrdia (Av)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Milanta (Re)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Esqueix (Mv-P)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Amistat (B)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: HZ22 (P)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Esqueix (Mv)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Amistat (P)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - JM Guàrdia (Re)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: MQ - Les Moreres (Mv)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: HZ (O)
+          stack: stack
+          type: bar
+        - encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_title
+                  value: VO
+          stack: stack
+          type: bar
+    layout:
+      flipAxes: false
+      showGridX: false
+      showGridY: true
+      showIncompletePeriod: true
+      stack: true
+      xField: marts_gcal__fra_start_day_month
+      yField:
+        - marts_gcal__fra_sum_hours
+  type: cartesian
+contentType: chart
+description: null
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - marts_gcal__fra_start_day_month
+    - marts_gcal__fra_title
+  exploreName: marts_gcal__fra
+  filters: {}
+  limit: 5000
+  metricOverrides: {}
+  metrics:
+    - marts_gcal__fra_sum_hours
+  sorts:
+    - descending: false
+      fieldId: marts_gcal__fra_start_day_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Fra work time distribution month
+pivotConfig:
+  columns:
+    - marts_gcal__fra_title
+slug: fra-work-time-distribution-month
+spaceSlug: fra-work
+tableConfig:
+  columnOrder:
+    - marts_gcal__fra_start_day_month
+    - marts_gcal__fra_title
+    - marts_gcal__fra_sum_hours
+tableName: marts_gcal__fra
+verification: null
+version: 1

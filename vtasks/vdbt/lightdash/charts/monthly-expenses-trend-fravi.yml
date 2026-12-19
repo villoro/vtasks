@@ -1,0 +1,50 @@
+chartConfig:
+  config:
+    comparisonFormat: percentage
+    flipColors: true
+    selectedField: marts_expensor__transactions_sum_total_amount
+    showBigNumberLabel: false
+    showComparison: true
+  type: big_number
+contentType: chart
+description: null
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - marts_expensor__transactions_transaction_date_month
+  exploreName: marts_expensor__transactions
+  filters:
+    dimensions:
+      and:
+        - id: 50d1ad94-db79-5a68-a70c-5f9ae1250048
+          operator: equals
+          target:
+            fieldId: marts_expensor__transactions_transaction_type
+          values:
+            - expenses
+        - id: ceb2ee0d-8619-5702-9d74-dd20aa2bff01
+          operator: equals
+          target:
+            fieldId: marts_expensor__transactions_account
+          values:
+            - FraVi
+  limit: 2
+  metricOverrides: {}
+  metrics:
+    - marts_expensor__transactions_sum_total_amount
+  sorts:
+    - descending: true
+      fieldId: marts_expensor__transactions_transaction_date_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Monthly expenses trend [fravi]
+slug: monthly-expenses-trend-fravi
+spaceSlug: expensor
+tableConfig:
+  columnOrder:
+    - marts_expensor__transactions_transaction_date_month
+    - marts_expensor__transactions_sum_total_amount
+tableName: marts_expensor__transactions
+verification: null
+version: 1

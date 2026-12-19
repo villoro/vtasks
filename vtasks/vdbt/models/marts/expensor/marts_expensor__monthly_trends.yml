@@ -14,6 +14,22 @@ models:
             - month_date
             - category
 
+    # Lightdash: metrics (the time intervals of the date columns are generated automatically)
+    meta:
+      metrics:
+        sum_value_eur:
+          type: sum
+          sql: ${TABLE}.value_eur
+          label: Value (EUR)
+          format: eur
+          round: 0
+        sum_trend_eur:
+          type: sum
+          sql: ${TABLE}.trend_eur
+          label: Trend (EUR)
+          format: eur
+          round: 0
+
     columns:
       # -------- pks
       - name: month_date

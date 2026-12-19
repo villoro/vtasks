@@ -1,0 +1,84 @@
+contentType: dashboard
+description: null
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: Calendar
+slug: calendar
+spaceSlug: calendar
+tabs: []
+tiles:
+  - h: 9
+    properties:
+      chartSlug: paid-working-hours-by-week
+      title: Paid working hours by week
+    tileSlug: paid-working-hours-by-week
+    type: saved_chart
+    w: 36
+    x: 0
+    y: 0
+  - h: 10
+    properties:
+      chartSlug: calendar-hours-by-year-percentage
+      title: Calendar hours by year percentage
+    tileSlug: calendar-hours-by-year-percentage
+    type: saved_chart
+    w: 36
+    x: 0
+    y: 9
+  - h: 9
+    properties:
+      chartSlug: calendar-hours-last-month-by-week
+      title: Calendar hours last month by week
+    tileSlug: calendar-hours-last-month-by-week
+    type: saved_chart
+    w: 36
+    x: 0
+    y: 19
+  - h: 10
+    properties:
+      chartSlug: working-hours-by-week
+      title: Working hours by week
+    tileSlug: working-hours-by-week
+    type: saved_chart
+    w: 36
+    x: 0
+    y: 28
+  - h: 11
+    properties:
+      chartSlug: calendar-hours-trend-by-month
+      title: Calendar hours trend by month
+    tileSlug: calendar-hours-trend-by-month
+    type: saved_chart
+    w: 36
+    x: 0
+    y: 38
+  - h: 12
+    properties:
+      chartSlug: calendar-hours-last-year-by-month
+      title: Calendar hours last year by month
+    tileSlug: calendar-hours-last-year-by-month
+    type: saved_chart
+    w: 36
+    x: 0
+    y: 49
+  - h: 12
+    properties:
+      chartSlug: calendar-hours-by-year-share
+      title: Calendar hours by year (share)
+    tileSlug: calendar-hours-by-year-share
+    type: saved_chart
+    w: 36
+    x: 0
+    y: 61
+  - h: 10
+    properties:
+      chartSlug: calendar-hours-by-year
+      title: Calendar hours by year
+    tileSlug: calendar-hours-by-year
+    type: saved_chart
+    w: 36
+    x: 0
+    y: 73
+version: 1

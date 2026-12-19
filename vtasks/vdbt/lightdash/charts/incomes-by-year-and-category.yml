@@ -1,0 +1,151 @@
+chartConfig:
+  config:
+    eChartsConfig:
+      legend:
+        show: true
+      series:
+        - color: '#689636'
+          encode:
+            xRef:
+              field: marts_expensor__transactions_transaction_date_year
+            yRef:
+              field: marts_expensor__transactions_sum_personal_amount
+              pivotValues:
+                - field: marts_expensor__transactions_category
+                  value: Craftsmanship
+          stack: stack
+          type: bar
+        - color: '#F7C41F'
+          encode:
+            xRef:
+              field: marts_expensor__transactions_transaction_date_year
+            yRef:
+              field: marts_expensor__transactions_sum_personal_amount
+              pivotValues:
+                - field: marts_expensor__transactions_category
+                  value: Bonus
+          stack: stack
+          type: bar
+        - color: '#A7D07C'
+          encode:
+            xRef:
+              field: marts_expensor__transactions_transaction_date_year
+            yRef:
+              field: marts_expensor__transactions_sum_personal_amount
+              pivotValues:
+                - field: marts_expensor__transactions_category
+                  value: Classes
+          stack: stack
+          type: bar
+        - color: '#ED8535'
+          encode:
+            xRef:
+              field: marts_expensor__transactions_transaction_date_year
+            yRef:
+              field: marts_expensor__transactions_sum_personal_amount
+              pivotValues:
+                - field: marts_expensor__transactions_category
+                  value: Gestkom
+          stack: stack
+          type: bar
+        - color: '#E75454'
+          encode:
+            xRef:
+              field: marts_expensor__transactions_transaction_date_year
+            yRef:
+              field: marts_expensor__transactions_sum_personal_amount
+              pivotValues:
+                - field: marts_expensor__transactions_category
+                  value: Family
+          stack: stack
+          type: bar
+        - color: '#C7EAEA'
+          encode:
+            xRef:
+              field: marts_expensor__transactions_transaction_date_year
+            yRef:
+              field: marts_expensor__transactions_sum_personal_amount
+              pivotValues:
+                - field: marts_expensor__transactions_category
+                  value: Selling Objects
+          stack: stack
+          type: bar
+        - color: '#F3F3F4'
+          encode:
+            xRef:
+              field: marts_expensor__transactions_transaction_date_year
+            yRef:
+              field: marts_expensor__transactions_sum_personal_amount
+              pivotValues:
+                - field: marts_expensor__transactions_category
+                  value: Other Inc
+          stack: stack
+          type: bar
+        - color: '#FBE499'
+          encode:
+            xRef:
+              field: marts_expensor__transactions_transaction_date_year
+            yRef:
+              field: marts_expensor__transactions_sum_personal_amount
+              pivotValues:
+                - field: marts_expensor__transactions_category
+                  value: Payroll
+          stack: stack
+          type: bar
+    layout:
+      flipAxes: false
+      showGridX: false
+      showGridY: true
+      showIncompletePeriod: true
+      stack: true
+      xField: marts_expensor__transactions_transaction_date_year
+      yField:
+        - marts_expensor__transactions_sum_personal_amount
+  type: cartesian
+contentType: chart
+description: null
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - marts_expensor__transactions_category
+    - marts_expensor__transactions_transaction_date_year
+  exploreName: marts_expensor__transactions
+  filters:
+    dimensions:
+      and:
+        - id: 8859ffb7-51f4-55e8-a5e2-57b1d2e8456e
+          operator: equals
+          target:
+            fieldId: marts_expensor__transactions_transaction_type
+          values:
+            - incomes
+        - id: dcaa4846-8d17-5275-9e0c-45c1c97948a7
+          operator: equals
+          target:
+            fieldId: marts_expensor__transactions_is_excluded
+          values:
+            - false
+  limit: 5000
+  metricOverrides: {}
+  metrics:
+    - marts_expensor__transactions_sum_personal_amount
+  sorts:
+    - descending: false
+      fieldId: marts_expensor__transactions_transaction_date_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Incomes by year and category
+pivotConfig:
+  columns:
+    - marts_expensor__transactions_category
+slug: incomes-by-year-and-category
+spaceSlug: expensor
+tableConfig:
+  columnOrder:
+    - marts_expensor__transactions_category
+    - marts_expensor__transactions_transaction_date_year
+    - marts_expensor__transactions_sum_personal_amount
+tableName: marts_expensor__transactions
+verification: null
+version: 1

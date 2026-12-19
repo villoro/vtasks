@@ -1,0 +1,44 @@
+chartConfig:
+  config:
+    comparisonFormat: percentage
+    flipColors: false
+    selectedField: marts_expensor__totals_sum_value_eur
+    showBigNumberLabel: false
+    showComparison: true
+  type: big_number
+contentType: chart
+description: null
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - marts_expensor__totals_change_date_month
+  exploreName: marts_expensor__totals
+  filters:
+    dimensions:
+      and:
+        - id: 30fa6369-d0f8-5839-924f-9c4e859d1f3f
+          operator: equals
+          target:
+            fieldId: marts_expensor__totals_category
+          values:
+            - financial_assets
+  limit: 2
+  metricOverrides: {}
+  metrics:
+    - marts_expensor__totals_sum_value_eur
+  sorts:
+    - descending: true
+      fieldId: marts_expensor__totals_change_date_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Financial assets trend
+slug: financial-assets-trend
+spaceSlug: expensor
+tableConfig:
+  columnOrder:
+    - marts_expensor__totals_change_date_month
+    - marts_expensor__totals_sum_value_eur
+tableName: marts_expensor__totals
+verification: null
+version: 1
