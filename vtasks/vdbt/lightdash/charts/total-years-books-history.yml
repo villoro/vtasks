@@ -14,7 +14,7 @@ metricQuery:
   limit: 5000
   metricOverrides: {}
   metrics:
-  - marts_books__read_years_of_history
+    - marts_books__read_years_of_history
   sorts: []
   tableCalculations: []
   timezone: project_timezone
@@ -23,7 +23,7 @@ slug: total-years-books-history
 spaceSlug: books
 tableConfig:
   columnOrder:
-  - marts_books__read_years_of_history
+    - marts_books__read_years_of_history
 tableName: marts_books__read
 verification: null
 version: 1

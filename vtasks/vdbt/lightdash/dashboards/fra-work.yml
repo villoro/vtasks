@@ -9,22 +9,22 @@ slug: fra-work
 spaceSlug: fra-work
 tabs: []
 tiles:
-- h: 9
-  properties:
-    chartSlug: fra-work-time-distribution-month
-    title: Fra work time distribution month
-  tileSlug: fra-work-time-distribution-month
-  type: saved_chart
-  w: 36
-  x: 0
-  y: 0
-- h: 8
-  properties:
-    chartSlug: fra-work-time-distribution-week
-    title: Fra work time distribution week
-  tileSlug: fra-work-time-distribution-week
-  type: saved_chart
-  w: 36
-  x: 0
-  y: 9
+  - h: 9
+    properties:
+      chartSlug: fra-work-time-distribution-month
+      title: Fra work time distribution month
+    tileSlug: fra-work-time-distribution-month
+    type: saved_chart
+    w: 36
+    x: 0
+    y: 0
+  - h: 8
+    properties:
+      chartSlug: fra-work-time-distribution-week
+      title: Fra work time distribution week
+    tileSlug: fra-work-time-distribution-week
+    type: saved_chart
+    w: 36
+    x: 0
+    y: 9
 version: 1

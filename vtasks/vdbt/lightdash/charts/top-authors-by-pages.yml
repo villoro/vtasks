@@ -4,12 +4,12 @@ chartConfig:
       legend:
         show: false
       series:
-      - encode:
-          xRef:
-            field: marts_books__read_author
-          yRef:
-            field: marts_books__read_pages_read
-        type: bar
+        - encode:
+            xRef:
+              field: marts_books__read_author
+            yRef:
+              field: marts_books__read_pages_read
+          type: bar
     layout:
       flipAxes: true
       showGridX: false
@@ -17,7 +17,7 @@ chartConfig:
       showIncompletePeriod: true
       xField: marts_books__read_author
       yField:
-      - marts_books__read_pages_read
+        - marts_books__read_pages_read
   type: cartesian
 contentType: chart
 description: null
@@ -25,16 +25,16 @@ metricQuery:
   additionalMetrics: []
   customDimensions: []
   dimensions:
-  - marts_books__read_author
+    - marts_books__read_author
   exploreName: marts_books__read
   filters: {}
   limit: 25
   metricOverrides: {}
   metrics:
-  - marts_books__read_pages_read
+    - marts_books__read_pages_read
   sorts:
-  - descending: true
-    fieldId: marts_books__read_pages_read
+    - descending: true
+      fieldId: marts_books__read_pages_read
   tableCalculations: []
   timezone: project_timezone
 name: Top authors by pages
@@ -42,8 +42,8 @@ slug: top-authors-by-pages
 spaceSlug: books
 tableConfig:
   columnOrder:
-  - marts_books__read_author
-  - marts_books__read_pages_read
+    - marts_books__read_author
+    - marts_books__read_pages_read
 tableName: marts_books__read
 verification: null
 version: 1

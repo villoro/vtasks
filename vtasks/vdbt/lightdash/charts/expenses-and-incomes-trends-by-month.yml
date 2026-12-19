@@ -4,39 +4,39 @@ chartConfig:
       legend:
         show: true
       series:
-      - color: '#F9D45C'
-        encode:
-          xRef:
-            field: marts_expensor__monthly_trends_month_date_month
-          yRef:
-            field: marts_expensor__monthly_trends_sum_trend_eur
-            pivotValues:
-            - field: marts_expensor__monthly_trends_category
-              value: result
-        showSymbol: false
-        type: line
-      - color: '#E75454'
-        encode:
-          xRef:
-            field: marts_expensor__monthly_trends_month_date_month
-          yRef:
-            field: marts_expensor__monthly_trends_sum_trend_eur
-            pivotValues:
-            - field: marts_expensor__monthly_trends_category
-              value: expenses
-        showSymbol: false
-        type: line
-      - color: '#88BF4D'
-        encode:
-          xRef:
-            field: marts_expensor__monthly_trends_month_date_month
-          yRef:
-            field: marts_expensor__monthly_trends_sum_trend_eur
-            pivotValues:
-            - field: marts_expensor__monthly_trends_category
-              value: incomes
-        showSymbol: false
-        type: line
+        - color: '#F9D45C'
+          encode:
+            xRef:
+              field: marts_expensor__monthly_trends_month_date_month
+            yRef:
+              field: marts_expensor__monthly_trends_sum_trend_eur
+              pivotValues:
+                - field: marts_expensor__monthly_trends_category
+                  value: result
+          showSymbol: false
+          type: line
+        - color: '#E75454'
+          encode:
+            xRef:
+              field: marts_expensor__monthly_trends_month_date_month
+            yRef:
+              field: marts_expensor__monthly_trends_sum_trend_eur
+              pivotValues:
+                - field: marts_expensor__monthly_trends_category
+                  value: expenses
+          showSymbol: false
+          type: line
+        - color: '#88BF4D'
+          encode:
+            xRef:
+              field: marts_expensor__monthly_trends_month_date_month
+            yRef:
+              field: marts_expensor__monthly_trends_sum_trend_eur
+              pivotValues:
+                - field: marts_expensor__monthly_trends_category
+                  value: incomes
+          showSymbol: false
+          type: line
     layout:
       flipAxes: false
       showGridX: false
@@ -44,7 +44,7 @@ chartConfig:
       showIncompletePeriod: true
       xField: marts_expensor__monthly_trends_month_date_month
       yField:
-      - marts_expensor__monthly_trends_sum_trend_eur
+        - marts_expensor__monthly_trends_sum_trend_eur
   type: cartesian
 contentType: chart
 description: null
@@ -52,30 +52,30 @@ metricQuery:
   additionalMetrics: []
   customDimensions: []
   dimensions:
-  - marts_expensor__monthly_trends_month_date_month
-  - marts_expensor__monthly_trends_category
+    - marts_expensor__monthly_trends_month_date_month
+    - marts_expensor__monthly_trends_category
   exploreName: marts_expensor__monthly_trends
   filters: {}
   limit: 5000
   metricOverrides: {}
   metrics:
-  - marts_expensor__monthly_trends_sum_trend_eur
+    - marts_expensor__monthly_trends_sum_trend_eur
   sorts:
-  - descending: false
-    fieldId: marts_expensor__monthly_trends_month_date_month
+    - descending: false
+      fieldId: marts_expensor__monthly_trends_month_date_month
   tableCalculations: []
   timezone: project_timezone
 name: Expenses and incomes trends by month
 pivotConfig:
   columns:
-  - marts_expensor__monthly_trends_category
+    - marts_expensor__monthly_trends_category
 slug: expenses-and-incomes-trends-by-month
 spaceSlug: expensor
 tableConfig:
   columnOrder:
-  - marts_expensor__monthly_trends_month_date_month
-  - marts_expensor__monthly_trends_category
-  - marts_expensor__monthly_trends_sum_trend_eur
+    - marts_expensor__monthly_trends_month_date_month
+    - marts_expensor__monthly_trends_category
+    - marts_expensor__monthly_trends_sum_trend_eur
 tableName: marts_expensor__monthly_trends
 verification: null
 version: 1

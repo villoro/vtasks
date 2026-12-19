@@ -14,7 +14,7 @@ metricQuery:
   limit: 5000
   metricOverrides: {}
   metrics:
-  - marts_books__read_books_read
+    - marts_books__read_books_read
   sorts: []
   tableCalculations: []
   timezone: project_timezone
@@ -23,7 +23,7 @@ slug: total-books-read
 spaceSlug: books
 tableConfig:
   columnOrder:
-  - marts_books__read_books_read
+    - marts_books__read_books_read
 tableName: marts_books__read
 verification: null
 version: 1
