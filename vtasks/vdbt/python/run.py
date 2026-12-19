@@ -5,6 +5,7 @@ from prefect import task
 
 from vtasks.common import paths
 from vtasks.common.logs import get_logger
+from vtasks.common.secrets import read_secret
 from vtasks.vdbt.python import dbt_utils
 
 
@@ -21,6 +22,16 @@ def set_dbt_env():
     path = paths.get_duckdb_path(paths.FILE_DUCKDB)
     logger.info(f"Setting {env_var_name}={path}")
     os.environ[env_var_name] = path
+
+
+def set_motherduck_token():
+    """
+    The `md` target connects to `md:villoro`, which reads the token from the environment.
+    Without it DuckDB tries an interactive browser login and the run hangs and fails.
+    """
+
+    if not os.environ.get("motherduck_token"):
+        os.environ["motherduck_token"] = read_secret("MOTHERDUCK_TOKEN")
 
 
 @task(name="dbt.clean")
@@ -82,6 +93,9 @@ def run_dbt(select=None, exclude=None, debug=False, store_failures=True, target=
     if target is None:
         target = "md" if paths.is_pro() else "local"
         logger.info(f"Using {target=}")
+
+    if target == "md":
+        set_motherduck_token()
 
     clean()
     deps()
