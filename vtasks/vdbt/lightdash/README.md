@@ -9,8 +9,10 @@ in the `vnas` repo). It replaces Metabase.
   `macros/generate_schema_name.sql` keeps the real schema names `_marts__*`).
 - **Charts and dashboards as code**: `charts/`, `dashboards/` and `spaces/` here. One space and dashboard per
   topic: Books, Calendar, Expensor, Fra Work. They were migrated from the Metabase export.
-- **Publishing**: `./deploy.sh` (needs `LIGHTDASH_API_KEY`, see the header). Run it after changing a model's YAML
-  or anything in this folder. UI edits to this content are overwritten, so edit the YAML (or edit in the UI, then
+- **Publishing**: the NAS hourly flow runs `lightdash.deploy` as part of `post_dbt` on every configured run,
+  even if dbt fails. Use the unscheduled `lightdash.deploy/lightdash.deploy` deployment to publish on demand.
+  `./deploy.sh` remains available for setup and manual use from a
+  machine that can reach Lightdash. UI edits to Git-managed content are overwritten, so edit the YAML (or edit in the UI, then
   `npx @lightdash/cli download` and commit the result).
 
 Differences from the Metabase dashboards:
