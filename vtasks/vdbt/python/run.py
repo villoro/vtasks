@@ -1,6 +1,7 @@
 import os
 
-from prefect import flow, task
+from prefect import flow
+from prefect import task
 
 from vtasks.common import paths
 from vtasks.common.logs import get_logger
