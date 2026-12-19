@@ -4,7 +4,7 @@ vdbt:
   outputs:
     local:
       type: duckdb
-      path: "{{ env_var('PATH_DUCKDB') }}"
+      path: "{{ env_var('PATH_DUCKDB', ':memory:') }}"
       schema: ""
 
     md:
