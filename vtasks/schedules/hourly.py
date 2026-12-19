@@ -11,6 +11,7 @@ from vtasks.jobs.gsheets.fra_work import update_fra_work
 from vtasks.jobs.gsheets.home_costs import update_home_costs
 from vtasks.jobs.indexa.main import indexa_all
 from vtasks.jobs.s4.money_lover import export_money_lover
+from vtasks.vdbt.python.lightdash import deploy_lightdash
 from vtasks.vdbt.python.run import run_dbt
 
 FLOW_NAME = "vtasks.hourly"
@@ -23,7 +24,7 @@ JOBS = {
         export_all_gcal,
         export_gsheets_tables,
     ],
-    "post_dbt": [update_fra_work, update_home_costs],
+    "post_dbt": [update_fra_work, update_home_costs, deploy_lightdash],
 }
 
 
@@ -34,9 +35,7 @@ def is_failure(state):
 
 def run_flows(flows, flow_name):
     """Execute a list of flows, collect states, and fail if any flow fails."""
-
     logger = get_logger()
-
     results = {mflow.__name__: mflow(return_state=True) for mflow in flows}
 
     # Detect failed flows

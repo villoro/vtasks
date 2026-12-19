@@ -58,6 +58,12 @@ deployments:
     entrypoint: vtasks/vdbt/python/run.py:run_dbt
     tags: ["dbt"]
 
+  - name: lightdash.deploy
+    <<: *defaults_enqueue
+    description: Publish Lightdash models, metrics, and dashboards
+    entrypoint: vtasks/vdbt/python/lightdash.py:deploy_lightdash
+    tags: ["lightdash"]
+
   # ------------------------------ MAINTAIN -------------------------------------
   - name: backups.all
     <<: *defaults_enqueue
