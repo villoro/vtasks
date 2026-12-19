@@ -1,5 +1,5 @@
 WITH source AS (
-    SELECT * FROM {{ source('raw__dropbox', 'money_lover') }}
+    SELECT * FROM {{ source('raw__s4', 'money_lover') }}
 ),
 
 casted_and_renamed AS (

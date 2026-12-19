@@ -1,0 +1,7 @@
+sources:
+  - name: raw__s4
+    tags: [s4]
+    database: villoro
+    description: Raw S4 (MEGA object storage) data
+    tables:
+      - name: money_lover

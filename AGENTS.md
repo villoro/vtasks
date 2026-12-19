@@ -5,7 +5,8 @@ Guidance for AI agents (and humans) working in this repository.
 ## What this is
 
 `vtasks` is Arnau Villoro's **personal ELT pipeline**. It extracts data from various
-personal sources (Dropbox, Google Sheets, Google Calendar, CoinGecko, Indexa Capital),
+personal sources (MEGA S4 object storage, Google Sheets, Google Calendar, CoinGecko,
+Indexa Capital), keeps KeePass backups across MEGA and Dropbox,
 loads it into DuckDB / MotherDuck, transforms it with **dbt**, and exposes the result to
 Metabase for analysis. Everything is orchestrated with **Prefect 3** and runs hourly on
 the author's NAS.
@@ -16,7 +17,7 @@ dbt), not classic ETL.
 ## High-level architecture
 
 ```
-sources (APIs, Dropbox, GSheets, GCal)
+sources (APIs, S4, GSheets, GCal)
         │  extract + load raw          (vtasks/jobs/*)
         ▼
    DuckDB / MotherDuck  (raw__* schemas)
@@ -37,7 +38,7 @@ child fails (see `run_flows`).
 
 | Path | Purpose |
 |------|---------|
-| `vtasks/common/` | Shared helpers: DuckDB IO (`duck.py`), Google Sheets (`gsheets.py`), Dropbox (`dropbox.py`), secrets (`secrets.py`), paths/env detection (`paths.py`), logging (`logs.py`), text utils (`texts.py`). |
+| `vtasks/common/` | Shared helpers: DuckDB IO (`duck.py`), Google Sheets (`gsheets.py`), MEGA S4 (`s4.py`), read-only MEGA client (`mega.py`), Dropbox (`dropbox.py`, only used by the backups), secrets (`secrets.py`), paths/env detection (`paths.py`), logging (`logs.py`), text utils (`texts.py`). |
 | `vtasks/jobs/` | One folder per data source. Each is a set of Prefect `@flow`/`@task` functions. `main.py` usually exposes the top-level flow. |
 | `vtasks/jobs/local/maintain.py` | DuckDB↔MotherDuck sync / upload flows. |
 | `vtasks/schedules/hourly.py` | The hourly orchestration flow (main entrypoint). |
@@ -47,6 +48,24 @@ child fails (see `run_flows`).
 | `.github/` | CI workflow, Docker image for the Prefect server, version-bump scripts. |
 | `prefect.yaml` | Prefect deployment definitions (one per flow). |
 | `secrets.yaml` | Secrets, **encrypted at rest** with `vcrypto` (Fernet). Safe to commit. |
+
+## Storage providers
+
+- **MEGA S4** (S3-compatible, accessed with `boto3` via `vtasks/common/s4.py`): bucket `vtasks`.
+  - `gcal/`: Google Calendar `token.pickle` (it rotates, so it is downloaded and re-uploaded
+    every run) and monthly `backups/YYYY_MM.parquet`.
+  - `money_lover/`: the Money Lover CSV uploaded from the phone (`MoneyLover-YYYY-MM-DD.csv`)
+    and the yearly parquet backups (`<year>/<date>.parquet`). Loaded into `raw__s4.money_lover`.
+  - The client picks the first reachable region (`ENDPOINTS`) once, when it is created.
+    Real errors (credentials, missing bucket) are raised, not retried in other regions.
+- **MEGA** (`vtasks/common/mega.py`): pure python, **read-only** client for a second account
+  that only has the KeePass folder shared with it (no 2FA). Not an official SDK: login v2,
+  share keys come from the `^!keys` key manager attribute. Never write to MEGA.
+- **Dropbox** (`vtasks/common/dropbox.py`): only used by `vtasks/jobs/backups` for the shared
+  family KeePass folders.
+- **Backups flow** (`vtasks/jobs/backups`): `copy` first, then `backup_files`, then
+  `clean_backups`. `CopyTask` locations are `provider:path` (`mega:KeePass/Arnau.kdbx`,
+  `dropbox:/Casa/KeePass/Arnau.kdbx`). A `mega:` destination is rejected.
 
 ## dbt project (`vtasks/vdbt`)
 
@@ -80,8 +99,12 @@ MotherDuck. When testing locally you are **not** `pro`, so MotherDuck is skipped
 ## Secrets
 
 - Stored encrypted in `secrets.yaml`, decrypted at runtime by `vcrypto`.
-- The master key comes from the `VTASKS_TOKEN` environment variable.
-- Access via `from vtasks.common.secrets import read_secret` / `export_secret`.
+- The master key comes from the `VTASKS_TOKEN` environment variable (see the README,
+  "Secrets", for how it is kept locally). Agents usually don't have it: ask the user to run
+  anything that needs to decrypt or save a secret.
+- Access via `from vtasks.common.secrets import read_secret` / `export_secret` / `save_secret`.
+- Current secrets: `DROPBOX_TOKEN`, `GCAL_JSON`, `GSPREADSHEET_JSON`, `INDEXA_TOKEN`,
+  `MOTHERDUCK_TOKEN`, `S4_ACCESS_KEY`, `S4_SECRET_KEY`, `MEGA_USER`, `MEGA_PASSWORD`.
 - Google service-account JSON and similar credentials are materialized on demand into
   `.auth/` (gitignored).
 

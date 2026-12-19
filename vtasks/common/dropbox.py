@@ -67,19 +67,3 @@ def scan_folder_and_subfolders_by_regex(path, regex, vdp=None):
 
     logger.info(f"{len(out)} files found in {path=} that match {regex=}")
     return out
-
-
-def infer_separator(filename, vdp=None):
-    logger = get_logger()
-    if vdp is None:
-        vdp = get_vdropbox()
-
-    logger.info(f"Infering separator for {filename=}")
-    data = vdp.read_file(filename)
-
-    num_colon = data.count(",")
-    num_semicolon = data.count(";")
-    separator = "," if num_colon > num_semicolon else ";"
-
-    logger.info(f"{separator=} for {filename=} ({num_colon=}, {num_semicolon=})")
-    return separator

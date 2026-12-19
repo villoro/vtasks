@@ -12,7 +12,7 @@ SELECT
     category AS categoria,
     amount AS cost,
     notes AS comentaris
-FROM villoro._stg__dropbox.stg_dropbox__money_lover
+FROM villoro._stg__s4.stg_s4__money_lover
 WHERE lower(account) = 'home'
 ORDER BY ALL
 """
