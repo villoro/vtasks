@@ -9,8 +9,10 @@ from contextlib import contextmanager
 from contextlib import suppress
 from pathlib import Path
 from tempfile import gettempdir
+from tempfile import NamedTemporaryFile
 from urllib.parse import quote
 
+import yaml
 from prefect import flow
 from prefect import task
 
@@ -35,9 +37,24 @@ FILE_PUBLISHED = paths.PATH_DATA_NAS / ".lightdash-published"
 # A line longer than the default 64 KiB limit of asyncio streams would abort the command
 STREAM_LIMIT = 1 << 20
 
-# Not part of what Lightdash shows: build output, the code of the flows, and files dbt generates.
-HASH_SKIP_DIRS = {"target", "dbt_packages", "logs", "python", "__pycache__"}
-HASH_SKIP_FILES = {"package-lock.yml", ".user.yml"}
+PUBLISH_INPUTS = (
+    "dbt_project.yml",
+    "profiles.yml",
+    "packages.yml",
+    "dependencies.yml",
+    "package-lock.yml",
+    "selectors.yml",
+    "lightdash.config.yml",
+    "analyses",
+    "models",
+    "macros",
+    "seeds",
+    "snapshots",
+    "tests",
+    "lightdash",
+    ":(exclude)lightdash/README.md",
+    ":(exclude)lightdash/deploy.sh",
+)
 
 
 async def stream_command(command, env, timeout):
@@ -70,19 +87,21 @@ async def stream_command(command, env, timeout):
         return await process.wait()
 
     try:
-        status = await asyncio.wait_for(consume_output(), timeout=timeout)
-    except asyncio.TimeoutError:
-        raise RuntimeError(f"{label} timed out after {timeout}s") from None
-    finally:
-        # Timeout, error or cancellation: never leave the CLI (or the dbt it started) running
-        if process.returncode is None:
-            with suppress(ProcessLookupError):
-                os.killpg(process.pid, signal.SIGKILL)
-            # Reap it so the subprocess transport can finish closing
-            await process.wait()
-
-    if status:
-        raise RuntimeError(f"{label} exited with status {status}")
+        try:
+            status = await asyncio.wait_for(consume_output(), timeout=timeout)
+        except asyncio.TimeoutError:
+            raise RuntimeError(f"{label} timed out after {timeout}s") from None
+        if status:
+            raise RuntimeError(f"{label} exited with status {status}")
+    except BaseException:
+        # A child can still hold stdout open after the group leader has exited.
+        with suppress(ProcessLookupError):
+            os.killpg(process.pid, signal.SIGKILL)
+        try:
+            await asyncio.wait_for(process.communicate(), timeout=5)
+        except (asyncio.TimeoutError, OSError) as exc:
+            logger.warning(f"Could not finish cleaning up {label}: {exc}")
+        raise
 
 
 def command_env(motherduck_token=None):
@@ -109,14 +128,12 @@ def check_tools():
 
 
 def cli_version():
-    result = subprocess.run(
+    return subprocess.check_output(
         ["lightdash", "--version"],
-        capture_output=True,
         text=True,
         timeout=60,
         env=command_env(),
-    )
-    return result.stdout.strip()
+    ).strip()
 
 
 def content_hash(project):
@@ -126,16 +143,22 @@ def content_hash(project):
     digest.update(
         f"{project}\n{os.environ.get('LIGHTDASH_URL', '')}\n{cli_version()}\n".encode()
     )
-    for root, dirs, files in os.walk(PATH_DBT):
-        dirs[:] = sorted(d for d in dirs if d not in HASH_SKIP_DIRS)
-        for name in sorted(files):
-            if name in HASH_SKIP_FILES:
-                continue
-            path = Path(root, name)
-            digest.update(path.relative_to(PATH_DBT).as_posix().encode())
-            digest.update(b"\0")
-            digest.update(path.read_bytes())
-            digest.update(b"\0")
+    filenames = subprocess.check_output(
+        ["git", "ls-files", "-z", "--", *PUBLISH_INPUTS], cwd=PATH_DBT, timeout=30
+    )
+    for name in sorted(filter(None, filenames.split(b"\0"))):
+        if name == b"package-lock.yml":
+            # dbt deps can rewrite this in the hourly checkout. Use the committed pin.
+            contents = subprocess.check_output(
+                ["git", "show", "HEAD:./package-lock.yml"], cwd=PATH_DBT, timeout=30
+            )
+        else:
+            contents = Path(PATH_DBT, os.fsdecode(name)).read_bytes()
+        if name == b"dbt_project.yml":
+            project_config = yaml.safe_load(contents)
+            project_config.pop("version", None)
+            contents = yaml.safe_dump(project_config, sort_keys=False).encode()
+        digest.update(name + b"\0" + hashlib.sha256(contents).digest())
     return digest.hexdigest()
 
 
@@ -147,12 +170,22 @@ def read_published():
 
 def write_published(digest):
     logger = get_logger()
+    temporary_path = None
     try:
-        FILE_PUBLISHED.write_text(digest + "\n")
+        with NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=FILE_PUBLISHED.parent, delete=False
+        ) as temporary:
+            temporary_path = Path(temporary.name)
+            temporary.write(digest + "\n")
+        temporary_path.replace(FILE_PUBLISHED)
     except OSError as e:
         logger.warning(
             f"Could not store the published hash, the next run will publish again: {e}"
         )
+    finally:
+        if temporary_path is not None:
+            with suppress(OSError):
+                temporary_path.unlink()
 
 
 @contextmanager
@@ -168,12 +201,13 @@ def publish_lock(wait_seconds):
                 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
                 break
             except BlockingIOError:
-                if time.monotonic() >= deadline:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
                     raise RuntimeError(
                         f"Another Lightdash publish has been running for over {wait_seconds}s"
                     ) from None
                 logger.info("Another Lightdash publish is running, waiting for it")
-                time.sleep(5)
+                time.sleep(min(5, remaining))
         try:
             yield
         finally:
@@ -248,6 +282,8 @@ def deploy_lightdash(force: bool = False):
             return
 
         logger.info(f"Publishing Lightdash project {project} ({force=})")
+        # A failed publish may already have changed Lightdash. Invalidate the old hash first.
+        FILE_PUBLISHED.unlink(missing_ok=True)
         deploy_semantic_layer(project)
         upload_content(project)
         # Only after both steps worked, so a failure is retried at the next run

@@ -11,10 +11,10 @@ in the `vnas` repo). It replaces Metabase.
   topic: Books, Calendar, Expensor, Fra Work. They were migrated from the Metabase export.
 - **Publishing** (`vtasks/vdbt/python/lightdash.py`, runs on the NAS worker only):
   - The hourly flow runs `lightdash.deploy` as part of `post_dbt`, even if dbt fails (the hourly run still reports the
-    dbt failure). It publishes only if something changed since the last successful publish: it hashes `vtasks/vdbt`
-    (models, metrics, macros, charts, dashboards; not `python/`, `target/` or `dbt_packages/`), the Lightdash project and
-    URL, and the CLI version, and keeps the last published hash in `/mnt/duckdb/.lightdash-published` on the NAS. A failed
-    publish stores nothing, so the next hour tries again.
+    dbt failure). It hashes the tracked dbt and Lightdash publishing inputs, including the committed dbt package lock,
+    plus the destination project, URL, and CLI version. The hash ignores generated files and the dbt release version.
+    A publish starts by removing `/mnt/duckdb/.lightdash-published` and restores it only once both commands succeed.
+    The next hourly run retries a failed or partial publish.
   - The unscheduled deployment `lightdash.deploy/lightdash.deploy` always publishes (`force=true`). Use it after
     upgrading Lightdash or restoring its database, since those don't change anything in git.
   - It does nothing in CI or locally, and on the NAS until `LIGHTDASH_API_KEY` is set (vnas repo,
