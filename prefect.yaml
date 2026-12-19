@@ -58,10 +58,14 @@ deployments:
     entrypoint: vtasks/vdbt/python/run.py:run_dbt
     tags: ["dbt"]
 
+  # Not scheduled: the hourly run publishes when something changed. This one always publishes (force), e.g. after
+  # upgrading Lightdash or restoring its database.
   - name: lightdash.deploy
     <<: *defaults_enqueue
-    description: Publish Lightdash models, metrics, and dashboards
+    description: Publish Lightdash models, metrics, and dashboards (always)
     entrypoint: vtasks/vdbt/python/lightdash.py:deploy_lightdash
+    parameters:
+      force: true
     tags: ["lightdash"]
 
   # ------------------------------ MAINTAIN -------------------------------------

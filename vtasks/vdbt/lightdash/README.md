@@ -9,11 +9,20 @@ in the `vnas` repo). It replaces Metabase.
   `macros/generate_schema_name.sql` keeps the real schema names `_marts__*`).
 - **Charts and dashboards as code**: `charts/`, `dashboards/` and `spaces/` here. One space and dashboard per
   topic: Books, Calendar, Expensor, Fra Work. They were migrated from the Metabase export.
-- **Publishing**: the NAS hourly flow runs `lightdash.deploy` as part of `post_dbt` on every configured run,
-  even if dbt fails. Use the unscheduled `lightdash.deploy/lightdash.deploy` deployment to publish on demand.
-  `./deploy.sh` remains available for setup and manual use from a
-  machine that can reach Lightdash. UI edits to Git-managed content are overwritten, so edit the YAML (or edit in the UI, then
-  `npx @lightdash/cli download` and commit the result).
+- **Publishing** (`vtasks/vdbt/python/lightdash.py`, runs on the NAS worker only):
+  - The hourly flow runs `lightdash.deploy` as part of `post_dbt`, even if dbt fails (the hourly run still reports the
+    dbt failure). It publishes only if something changed since the last successful publish: it hashes `vtasks/vdbt`
+    (models, metrics, macros, charts, dashboards; not `python/`, `target/` or `dbt_packages/`), the Lightdash project and
+    URL, and the CLI version, and keeps the last published hash in `/mnt/duckdb/.lightdash-published` on the NAS. A failed
+    publish stores nothing, so the next hour tries again.
+  - The unscheduled deployment `lightdash.deploy/lightdash.deploy` always publishes (`force=true`). Use it after
+    upgrading Lightdash or restoring its database, since those don't change anything in git.
+  - It does nothing in CI or locally, and on the NAS until `LIGHTDASH_API_KEY` is set (vnas repo,
+    `docs/lightdash.md`). One publish at a time (a run waits up to 5 minutes for another one), each command has a
+    timeout (deps 2, deploy 5, upload 2 minutes) and the CLI's own telemetry is off.
+  - `./deploy.sh` remains available for setup and for use from a machine that can reach Lightdash.
+  - UI edits to Git-managed content are overwritten the next time it is published, so edit the YAML (or edit in the
+    UI, then `npx @lightdash/cli download` and commit the result).
 
 Differences from the Metabase dashboards:
 

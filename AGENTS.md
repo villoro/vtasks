@@ -32,7 +32,12 @@ sources (APIs, S4, GSheets, GCal)
 Orchestration entrypoint: [`vtasks/schedules/hourly.py`](vtasks/schedules/hourly.py).
 The `hourly` flow runs phases **in order**: `maintain` → `updates` → `export` →
 `run_dbt` → `post_dbt`. Each phase runs a list of subflows and fails the parent if any
-child fails (see `run_flows`).
+child fails (see `run_flows`). A failed phase does not stop the next one (`run_dbt` can fail and `post_dbt` still
+runs), the `hourly` run just ends as failed.
+
+`post_dbt` also publishes the Lightdash models and content (`vtasks/vdbt/python/lightdash.py`, content in
+`vtasks/vdbt/lightdash/`). It only does something on the NAS once `LIGHTDASH_API_KEY` is set, and only when the dbt
+project changed. See `vtasks/vdbt/lightdash/README.md`.
 
 ## Repository layout
 
