@@ -1,0 +1,43 @@
+chartConfig:
+  config:
+    groupColorOverrides:
+      Català: '#509EE3'
+      English: '#88BF4D'
+      Español: '#E75454'
+      Italiano: '#F7C41F'
+    groupFieldIds: &id001
+    - marts_books__read_language
+    isDonut: false
+    metricId: marts_books__read_pages_read
+    showLegend: true
+    showPercentage: true
+    showValue: false
+    valueLabel: outside
+  type: pie
+contentType: chart
+description: null
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions: *id001
+  exploreName: marts_books__read
+  filters: {}
+  limit: 5000
+  metricOverrides: {}
+  metrics:
+  - marts_books__read_pages_read
+  sorts:
+  - descending: true
+    fieldId: marts_books__read_pages_read
+  tableCalculations: []
+  timezone: project_timezone
+name: Total pages read by language
+slug: total-pages-read-by-language
+spaceSlug: books
+tableConfig:
+  columnOrder:
+  - marts_books__read_language
+  - marts_books__read_pages_read
+tableName: marts_books__read
+verification: null
+version: 1

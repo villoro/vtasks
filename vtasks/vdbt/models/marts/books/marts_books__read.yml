@@ -4,6 +4,27 @@ models:
   - name: marts_books__read
     description: Books read from google sheets
 
+    # Lightdash: metrics (the time intervals of the date columns are generated automatically)
+    meta:
+      metrics:
+        books_read:
+          type: count
+          sql: ${TABLE}.title
+          label: Books read
+        pages_read:
+          type: sum
+          sql: ${TABLE}.num_pages
+          label: Pages read
+        hours_read:
+          type: sum
+          sql: ${TABLE}.total_hours
+          label: Hours read
+        years_of_history:
+          type: number
+          sql: date_diff('day', min(${TABLE}.read_date), current_date) / 365.0
+          label: Years of books history
+          round: 1
+
     columns:
       # -------- info
       - name: title

@@ -4,6 +4,14 @@ models:
   - name: marts_books__books_by_year_and_language
     description: Books read by year and language
 
+    # Lightdash: metrics (the time intervals of the date columns are generated automatically)
+    meta:
+      metrics:
+        pages_read:
+          type: sum
+          sql: ${TABLE}.total_pages
+          label: Pages read
+
     columns:
       # -------- dims
       - name: year

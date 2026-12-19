@@ -16,3 +16,13 @@ vdbt:
       type: duckdb
       path: ":memory:"
       schema: ""
+
+    # Used by the Lightdash CLI (`lightdash deploy`), which reads the MotherDuck token from this profile.
+    lightdash:
+      type: duckdb
+      path: md:villoro
+      schema: main
+      extensions:
+        - motherduck
+      settings:
+        motherduck_token: "{{ env_var('MOTHERDUCK_TOKEN') }}"

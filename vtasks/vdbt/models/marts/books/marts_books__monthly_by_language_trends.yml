@@ -17,6 +17,18 @@ models:
             - language
             - metric
 
+    # Lightdash: metrics (the time intervals of the date columns are generated automatically)
+    meta:
+      metrics:
+        sum_value:
+          type: sum
+          sql: ${TABLE}.value
+          label: Value
+        sum_trend:
+          type: sum
+          sql: ${TABLE}.trend
+          label: Trend
+
     columns:
       # -------- pks
       - name: month_date

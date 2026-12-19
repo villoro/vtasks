@@ -1,0 +1,70 @@
+chartConfig:
+  config:
+    eChartsConfig:
+      legend:
+        show: true
+      series:
+      - color: '#DCDFE0'
+        encode:
+          xRef:
+            field: marts_gcal__weekly_work_trends_week_date_week
+          yRef:
+            field: marts_gcal__weekly_work_trends_sum_hours
+        showSymbol: false
+        type: line
+      - color: '#E75454'
+        encode:
+          xRef:
+            field: marts_gcal__weekly_work_trends_week_date_week
+          yRef:
+            field: marts_gcal__weekly_work_trends_sum_trend_hours
+        showSymbol: false
+        type: line
+    layout:
+      flipAxes: false
+      showGridX: false
+      showGridY: true
+      showIncompletePeriod: true
+      xField: marts_gcal__weekly_work_trends_week_date_week
+      yField:
+      - marts_gcal__weekly_work_trends_sum_hours
+      - marts_gcal__weekly_work_trends_sum_trend_hours
+  type: cartesian
+contentType: chart
+description: null
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - marts_gcal__weekly_work_trends_week_date_week
+  exploreName: marts_gcal__weekly_work_trends
+  filters:
+    dimensions:
+      and:
+      - id: 22e73758-d840-5cdc-9799-a8f5f92bb6e4
+        operator: equals
+        target:
+          fieldId: marts_gcal__weekly_work_trends_calendar_name
+        values:
+        - 12_Work
+  limit: 5000
+  metricOverrides: {}
+  metrics:
+  - marts_gcal__weekly_work_trends_sum_hours
+  - marts_gcal__weekly_work_trends_sum_trend_hours
+  sorts:
+  - descending: false
+    fieldId: marts_gcal__weekly_work_trends_week_date_week
+  tableCalculations: []
+  timezone: project_timezone
+name: Working hours by week
+slug: working-hours-by-week
+spaceSlug: calendar
+tableConfig:
+  columnOrder:
+  - marts_gcal__weekly_work_trends_week_date_week
+  - marts_gcal__weekly_work_trends_sum_hours
+  - marts_gcal__weekly_work_trends_sum_trend_hours
+tableName: marts_gcal__weekly_work_trends
+verification: null
+version: 1

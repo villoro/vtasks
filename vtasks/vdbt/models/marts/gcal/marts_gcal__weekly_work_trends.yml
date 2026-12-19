@@ -16,6 +16,18 @@ models:
             - week_date
             - calendar_name
 
+    # Lightdash: metrics (the time intervals of the date columns are generated automatically)
+    meta:
+      metrics:
+        sum_hours:
+          type: sum
+          sql: ${TABLE}.duration_hours
+          label: Hours
+        sum_trend_hours:
+          type: sum
+          sql: ${TABLE}.trend_hours
+          label: Trend (hours)
+
     columns:
       # -------- pks
       - name: week_date

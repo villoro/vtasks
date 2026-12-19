@@ -1,0 +1,315 @@
+chartConfig:
+  config:
+    eChartsConfig:
+      legend:
+        show: true
+      series:
+      - areaStyle: {}
+        color: '#DCDFE0'
+        encode:
+          xRef:
+            field: marts_expensor__monthly_by_category_trends_month_date_month
+          yRef:
+            field: marts_expensor__monthly_by_category_trends_sum_trend_eur
+            pivotValues:
+            - field: marts_expensor__monthly_by_category_trends_category
+              value: Other Expense
+        stack: stack
+        type: line
+      - areaStyle: {}
+        color: '#227FD2'
+        encode:
+          xRef:
+            field: marts_expensor__monthly_by_category_trends_month_date_month
+          yRef:
+            field: marts_expensor__monthly_by_category_trends_sum_trend_eur
+            pivotValues:
+            - field: marts_expensor__monthly_by_category_trends_category
+              value: Travel
+        stack: stack
+        type: line
+      - areaStyle: {}
+        color: '#A7D07C'
+        encode:
+          xRef:
+            field: marts_expensor__monthly_by_category_trends_month_date_month
+          yRef:
+            field: marts_expensor__monthly_by_category_trends_sum_trend_eur
+            pivotValues:
+            - field: marts_expensor__monthly_by_category_trends_category
+              value: Gas
+        stack: stack
+        type: line
+      - areaStyle: {}
+        color: '#EF8C8C'
+        encode:
+          xRef:
+            field: marts_expensor__monthly_by_category_trends_month_date_month
+          yRef:
+            field: marts_expensor__monthly_by_category_trends_sum_trend_eur
+            pivotValues:
+            - field: marts_expensor__monthly_by_category_trends_category
+              value: Furniture
+        stack: stack
+        type: line
+      - areaStyle: {}
+        color: '#F3F3F4'
+        encode:
+          xRef:
+            field: marts_expensor__monthly_by_category_trends_month_date_month
+          yRef:
+            field: marts_expensor__monthly_by_category_trends_sum_trend_eur
+            pivotValues:
+            - field: marts_expensor__monthly_by_category_trends_category
+              value: Other Exp
+        stack: stack
+        type: line
+      - areaStyle: {}
+        color: '#C7EAEA'
+        encode:
+          xRef:
+            field: marts_expensor__monthly_by_category_trends_month_date_month
+          yRef:
+            field: marts_expensor__monthly_by_category_trends_sum_trend_eur
+            pivotValues:
+            - field: marts_expensor__monthly_by_category_trends_category
+              value: Study
+        stack: stack
+        type: line
+      - areaStyle: {}
+        color: '#88BF4D'
+        encode:
+          xRef:
+            field: marts_expensor__monthly_by_category_trends_month_date_month
+          yRef:
+            field: marts_expensor__monthly_by_category_trends_sum_trend_eur
+            pivotValues:
+            - field: marts_expensor__monthly_by_category_trends_category
+              value: Transport
+        stack: stack
+        type: line
+      - areaStyle: {}
+        color: '#F9D45C'
+        encode:
+          xRef:
+            field: marts_expensor__monthly_by_category_trends_month_date_month
+          yRef:
+            field: marts_expensor__monthly_by_category_trends_sum_trend_eur
+            pivotValues:
+            - field: marts_expensor__monthly_by_category_trends_category
+              value: Utilities
+        stack: stack
+        type: line
+      - areaStyle: {}
+        color: '#87BCEC'
+        encode:
+          xRef:
+            field: marts_expensor__monthly_by_category_trends_month_date_month
+          yRef:
+            field: marts_expensor__monthly_by_category_trends_sum_trend_eur
+            pivotValues:
+            - field: marts_expensor__monthly_by_category_trends_category
+              value: Leisure
+        stack: stack
+        type: line
+      - areaStyle: {}
+        color: '#8A5EB0'
+        encode:
+          xRef:
+            field: marts_expensor__monthly_by_category_trends_month_date_month
+          yRef:
+            field: marts_expensor__monthly_by_category_trends_sum_trend_eur
+            pivotValues:
+            - field: marts_expensor__monthly_by_category_trends_category
+              value: Objects
+        stack: stack
+        type: line
+      - areaStyle: {}
+        color: '#F7CBA9'
+        encode:
+          xRef:
+            field: marts_expensor__monthly_by_category_trends_month_date_month
+          yRef:
+            field: marts_expensor__monthly_by_category_trends_sum_trend_eur
+            pivotValues:
+            - field: marts_expensor__monthly_by_category_trends_category
+              value: Supermarket
+        stack: stack
+        type: line
+      - areaStyle: {}
+        color: '#FBE499'
+        encode:
+          xRef:
+            field: marts_expensor__monthly_by_category_trends_month_date_month
+          yRef:
+            field: marts_expensor__monthly_by_category_trends_sum_trend_eur
+            pivotValues:
+            - field: marts_expensor__monthly_by_category_trends_category
+              value: Rent
+        stack: stack
+        type: line
+      - areaStyle: {}
+        color: '#A989C5'
+        encode:
+          xRef:
+            field: marts_expensor__monthly_by_category_trends_month_date_month
+          yRef:
+            field: marts_expensor__monthly_by_category_trends_sum_trend_eur
+            pivotValues:
+            - field: marts_expensor__monthly_by_category_trends_category
+              value: Software
+        stack: stack
+        type: line
+      - areaStyle: {}
+        color: '#689636'
+        encode:
+          xRef:
+            field: marts_expensor__monthly_by_category_trends_month_date_month
+          yRef:
+            field: marts_expensor__monthly_by_category_trends_sum_trend_eur
+            pivotValues:
+            - field: marts_expensor__monthly_by_category_trends_category
+              value: Services
+        stack: stack
+        type: line
+      - areaStyle: {}
+        color: '#F2A86F'
+        encode:
+          xRef:
+            field: marts_expensor__monthly_by_category_trends_month_date_month
+          yRef:
+            field: marts_expensor__monthly_by_category_trends_sum_trend_eur
+            pivotValues:
+            - field: marts_expensor__monthly_by_category_trends_category
+              value: Restaurant
+        stack: stack
+        type: line
+      - areaStyle: {}
+        color: '#ED8535'
+        encode:
+          xRef:
+            field: marts_expensor__monthly_by_category_trends_month_date_month
+          yRef:
+            field: marts_expensor__monthly_by_category_trends_sum_trend_eur
+            pivotValues:
+            - field: marts_expensor__monthly_by_category_trends_category
+              value: Bar
+        stack: stack
+        type: line
+      - areaStyle: {}
+        color: '#E75454'
+        encode:
+          xRef:
+            field: marts_expensor__monthly_by_category_trends_month_date_month
+          yRef:
+            field: marts_expensor__monthly_by_category_trends_sum_trend_eur
+            pivotValues:
+            - field: marts_expensor__monthly_by_category_trends_category
+              value: Clothes
+        stack: stack
+        type: line
+      - areaStyle: {}
+        color: '#C8B4DA'
+        encode:
+          xRef:
+            field: marts_expensor__monthly_by_category_trends_month_date_month
+          yRef:
+            field: marts_expensor__monthly_by_category_trends_sum_trend_eur
+            pivotValues:
+            - field: marts_expensor__monthly_by_category_trends_category
+              value: Presents
+        stack: stack
+        type: line
+      - areaStyle: {}
+        color: '#F7C41F'
+        encode:
+          xRef:
+            field: marts_expensor__monthly_by_category_trends_month_date_month
+          yRef:
+            field: marts_expensor__monthly_by_category_trends_sum_trend_eur
+            pivotValues:
+            - field: marts_expensor__monthly_by_category_trends_category
+              value: Subscriptions
+        stack: stack
+        type: line
+      - areaStyle: {}
+        color: '#F7C4C4'
+        encode:
+          xRef:
+            field: marts_expensor__monthly_by_category_trends_month_date_month
+          yRef:
+            field: marts_expensor__monthly_by_category_trends_sum_trend_eur
+            pivotValues:
+            - field: marts_expensor__monthly_by_category_trends_category
+              value: Vehicles
+        stack: stack
+        type: line
+      - areaStyle: {}
+        color: '#69C8C8'
+        encode:
+          xRef:
+            field: marts_expensor__monthly_by_category_trends_month_date_month
+          yRef:
+            field: marts_expensor__monthly_by_category_trends_sum_trend_eur
+            pivotValues:
+            - field: marts_expensor__monthly_by_category_trends_category
+              value: Health
+        stack: stack
+        type: line
+    layout:
+      flipAxes: false
+      showGridX: false
+      showGridY: true
+      showIncompletePeriod: true
+      stack: true
+      xField: marts_expensor__monthly_by_category_trends_month_date_month
+      yField:
+      - marts_expensor__monthly_by_category_trends_sum_trend_eur
+  type: cartesian
+contentType: chart
+description: null
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - marts_expensor__monthly_by_category_trends_month_date_month
+  - marts_expensor__monthly_by_category_trends_category
+  exploreName: marts_expensor__monthly_by_category_trends
+  filters:
+    dimensions:
+      and:
+      - id: 75fb9afb-f59e-518d-a285-78764de3d2ff
+        operator: equals
+        target:
+          fieldId: marts_expensor__monthly_by_category_trends_transaction_type
+        values:
+        - expenses
+      - id: 12c26151-faa3-55a7-9b42-4680eaeb5296
+        operator: equals
+        target:
+          fieldId: marts_expensor__monthly_by_category_trends_is_total
+        values:
+        - false
+  limit: 5000
+  metricOverrides: {}
+  metrics:
+  - marts_expensor__monthly_by_category_trends_sum_trend_eur
+  sorts:
+  - descending: false
+    fieldId: marts_expensor__monthly_by_category_trends_month_date_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Expenses trend by month and category
+pivotConfig:
+  columns:
+  - marts_expensor__monthly_by_category_trends_category
+slug: expenses-trend-by-month-and-category
+spaceSlug: expensor
+tableConfig:
+  columnOrder:
+  - marts_expensor__monthly_by_category_trends_month_date_month
+  - marts_expensor__monthly_by_category_trends_category
+  - marts_expensor__monthly_by_category_trends_sum_trend_eur
+tableName: marts_expensor__monthly_by_category_trends
+verification: null
+version: 1

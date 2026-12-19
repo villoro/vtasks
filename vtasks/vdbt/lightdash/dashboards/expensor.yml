@@ -1,0 +1,237 @@
+contentType: dashboard
+description: null
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: Expensor
+slug: expensor
+spaceSlug: expensor
+tabs: []
+tiles:
+- h: 5
+  properties:
+    chartSlug: monthly-expenses-trend-fravi
+    title: Monthly expenses trend [fravi]
+  tileSlug: monthly-expenses-trend-fravi
+  type: saved_chart
+  w: 9
+  x: 0
+  y: 0
+- h: 9
+  properties:
+    chartSlug: salary-by-month
+    title: Salary by month
+  tileSlug: salary-by-month
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 5
+- h: 4
+  properties:
+    chartSlug: total-worth-trend
+    title: Total worth trend
+  tileSlug: total-worth-trend
+  type: saved_chart
+  w: 9
+  x: 0
+  y: 14
+- h: 6
+  properties:
+    chartSlug: expenses-by-month-fravi
+    title: Expenses by month [fravi]
+  tileSlug: expenses-by-month-fravi
+  type: saved_chart
+  w: 18
+  x: 9
+  y: 14
+- h: 4
+  properties:
+    chartSlug: financial-assets-trend
+    title: Financial assets trend
+  tileSlug: financial-assets-trend
+  type: saved_chart
+  w: 9
+  x: 9
+  y: 20
+- h: 4
+  properties:
+    chartSlug: financial-invested-trend
+    title: Financial invested trend
+  tileSlug: financial-invested-trend
+  type: saved_chart
+  w: 9
+  x: 18
+  y: 20
+- h: 5
+  properties:
+    chartSlug: yearly-expenses-trend-fravi
+    title: Yearly expenses trend [fravi]
+  tileSlug: yearly-expenses-trend-fravi
+  type: saved_chart
+  w: 9
+  x: 27
+  y: 14
+- h: 4
+  properties:
+    chartSlug: home-equity-trend
+    title: Home equity trend
+  tileSlug: home-equity-trend
+  type: saved_chart
+  w: 9
+  x: 27
+  y: 19
+- h: 4
+  properties:
+    chartSlug: monthly-expenses-trend
+    title: Monthly expenses trend
+  tileSlug: monthly-expenses-trend
+  type: saved_chart
+  w: 9
+  x: 0
+  y: 18
+- h: 4
+  properties:
+    chartSlug: monthly-income-trend
+    title: Monthly income trend
+  tileSlug: monthly-income-trend
+  type: saved_chart
+  w: 9
+  x: 9
+  y: 24
+- h: 4
+  properties:
+    chartSlug: yearly-expenses-trend
+    title: Yearly expenses trend
+  tileSlug: yearly-expenses-trend
+  type: saved_chart
+  w: 9
+  x: 18
+  y: 24
+- h: 4
+  properties:
+    chartSlug: yearly-income-trend
+    title: Yearly income trend
+  tileSlug: yearly-income-trend
+  type: saved_chart
+  w: 9
+  x: 27
+  y: 23
+- h: 8
+  properties:
+    chartSlug: total-values-overtime
+    title: Total values overtime
+  tileSlug: total-values-overtime
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 28
+- h: 11
+  properties:
+    chartSlug: expenses-by-month-and-category-fravi
+    title: Expenses by month and category [fravi]
+  tileSlug: expenses-by-month-and-category-fravi
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 36
+- h: 7
+  properties:
+    chartSlug: expenses-and-incomes-trends-by-month
+    title: Expenses and incomes trends by month
+  tileSlug: expenses-and-incomes-trends-by-month
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 47
+- h: 8
+  properties:
+    chartSlug: total-worth-by-type
+    title: Total worth by type
+  tileSlug: total-worth-by-type
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 54
+- h: 12
+  properties:
+    chartSlug: expenses-trend-by-month-and-category
+    title: Expenses trend by month and category
+  tileSlug: expenses-trend-by-month-and-category
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 62
+- h: 11
+  properties:
+    chartSlug: last-year-monthly-expenses-by-category-fravi
+    title: Last year monthly expenses by category [fravi]
+  tileSlug: last-year-monthly-expenses-by-category-fravi
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 74
+- h: 8
+  properties:
+    chartSlug: total-worth-by-type-share
+    title: Total worth by type (share)
+  tileSlug: total-worth-by-type-share
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 85
+- h: 7
+  properties:
+    chartSlug: incomes-trend-by-month-and-category
+    title: Incomes trend by month and category
+  tileSlug: incomes-trend-by-month-and-category
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 93
+- h: 7
+  properties:
+    chartSlug: expenses-vs-incomes-by-year
+    title: Expenses vs incomes by year
+  tileSlug: expenses-vs-incomes-by-year
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 100
+- h: 12
+  properties:
+    chartSlug: expenses-by-year-and-category
+    title: Expenses by year and category
+  tileSlug: expenses-by-year-and-category
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 107
+- h: 8
+  properties:
+    chartSlug: incomes-by-year-and-category
+    title: Incomes by year and category
+  tileSlug: incomes-by-year-and-category
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 119
+- h: 13
+  properties:
+    chartSlug: last-year-monthly-expenses-by-category
+    title: Last year monthly expenses by category
+  tileSlug: last-year-monthly-expenses-by-category
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 127
+- h: 13
+  properties:
+    chartSlug: yearly-expenses-by-category
+    title: Yearly expenses by category
+  tileSlug: yearly-expenses-by-category
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 127
+version: 1
