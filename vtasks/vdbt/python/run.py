@@ -9,14 +9,20 @@ from vtasks.common.secrets import read_secret
 from vtasks.vdbt.python import dbt_utils
 
 
-def set_dbt_env():
+def set_dbt_env(target):
     """
     Set environment variables for dbt depending on target.
-    This allows to query the appropiate duckdb local files
+    Only the `local` target uses a DuckDB file (PATH_DUCKDB). The `md` target talks to MotherDuck
+    and must never get a local path, so nothing is set (and nothing is logged) for it.
     """
 
     logger = get_logger()
-    logger.debug("Checking duckdb_paths")
+
+    if target != "local":
+        logger.info(
+            f"{target=} does not use a local DuckDB file, not setting PATH_DUCKDB"
+        )
+        return
 
     env_var_name = "PATH_DUCKDB"
     path = paths.get_duckdb_path(paths.FILE_DUCKDB)
@@ -83,8 +89,6 @@ def run_dbt(select=None, exclude=None, debug=False, store_failures=True, target=
 
     logger = get_logger()
 
-    set_dbt_env()
-
     # Clean commands (in some cases it includes unwanted quotation marks)
     select = select.strip('"') if select is not None else None
     exclude = exclude.strip('"') if exclude is not None else None
@@ -93,6 +97,12 @@ def run_dbt(select=None, exclude=None, debug=False, store_failures=True, target=
     if target is None:
         target = "md" if paths.is_pro() else "local"
         logger.info(f"Using {target=}")
+
+    # On the NAS everything must go to MotherDuck: a local DuckDB file there would be silent data loss
+    if paths.is_pro() and target != "md":
+        raise ValueError(f"On the NAS dbt must use target='md', got {target=}")
+
+    set_dbt_env(target)
 
     if target == "md":
         set_motherduck_token()
