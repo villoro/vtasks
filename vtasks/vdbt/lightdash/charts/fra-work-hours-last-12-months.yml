@@ -1,0 +1,44 @@
+chartConfig:
+  config:
+    comparisonFormat: percentage
+    comparisonLabel: vs the 12 months before
+    selectedField: marts_gcal__fra_sum_hours
+    showBigNumberLabel: false
+    showComparison: true
+  type: big_number
+contentType: chart
+description: Hours in the last 12 months (rolling), compared with the 12 months before
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - marts_gcal__fra_years_ago
+  exploreName: marts_gcal__fra
+  filters:
+    dimensions:
+      and:
+        - id: e5961222-f675-5d80-963d-0fdfa6b7705e
+          operator: lessThanOrEqual
+          target:
+            fieldId: marts_gcal__fra_years_ago
+          values:
+            - 1
+  limit: 2
+  metricOverrides: {}
+  metrics:
+    - marts_gcal__fra_sum_hours
+  sorts:
+    - descending: false
+      fieldId: marts_gcal__fra_years_ago
+  tableCalculations: []
+  timezone: project_timezone
+name: Hours last 12 months
+slug: fra-work-hours-last-12-months
+spaceSlug: fra-work
+tableConfig:
+  columnOrder:
+    - marts_gcal__fra_years_ago
+    - marts_gcal__fra_sum_hours
+tableName: marts_gcal__fra
+verification: null
+version: 1

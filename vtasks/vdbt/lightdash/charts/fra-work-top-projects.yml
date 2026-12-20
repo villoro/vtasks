@@ -1,0 +1,52 @@
+chartConfig:
+  config:
+    eChartsConfig:
+      legend:
+        show: false
+      series:
+        - color: '#34495E'
+          encode:
+            xRef:
+              field: marts_gcal__fra_studio_project
+            yRef:
+              field: marts_gcal__fra_sum_hours
+          type: bar
+      xAxis:
+        - inverse: true
+    layout:
+      flipAxes: true
+      showGridX: true
+      showGridY: false
+      showIncompletePeriod: true
+      xField: marts_gcal__fra_studio_project
+      yField:
+        - marts_gcal__fra_sum_hours
+  type: cartesian
+contentType: chart
+description: The 15 projects with the most hours (all time, or the dates of the filter), with their studio
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - marts_gcal__fra_studio_project
+  exploreName: marts_gcal__fra
+  filters: {}
+  limit: 15
+  metricOverrides: {}
+  metrics:
+    - marts_gcal__fra_sum_hours
+  sorts:
+    - descending: true
+      fieldId: marts_gcal__fra_sum_hours
+  tableCalculations: []
+  timezone: project_timezone
+name: Top projects
+slug: fra-work-top-projects
+spaceSlug: fra-work
+tableConfig:
+  columnOrder:
+    - marts_gcal__fra_studio_project
+    - marts_gcal__fra_sum_hours
+tableName: marts_gcal__fra
+verification: null
+version: 1

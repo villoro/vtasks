@@ -16,7 +16,47 @@ daily_stats AS (
     FROM events
     WHERE started_at :: date > DATE '{{ min_date }}'
     GROUP BY ALL
-    ORDER BY ALL
+),
+
+-- Titles look like 'MQ - Puigsoler (P)': studio code, what she did there and an optional task code
+cleaned AS (
+    SELECT
+        *,
+        -- No emojis or repeated spaces ('📞 Marc')
+        trim(regexp_replace(regexp_replace(title, '[^\p{L}\p{N}\s()\-''’_.,]', '', 'g'), '\s+', ' ', 'g')) AS clean_title
+    FROM daily_stats
+),
+
+split AS (
+    SELECT
+        *,
+        CASE
+            WHEN regexp_matches(clean_title, '^M[GQ] ?-') THEN left(clean_title, 2)
+            -- The same work, written H22, HZ22, HZ 22 or HZ
+            WHEN regexp_matches(clean_title, '^HZ? ?(22)?\b') THEN 'HZ22'
+            ELSE 'Other'
+        END AS studio,
+        -- Task codes are short: (P), (B), (VO), (Mv-P)... while '(Cassà)' is part of a name
+        nullif(regexp_extract(clean_title, '\(([A-Za-z][A-Za-z-]{0,3})\)$', 1), '') AS raw_task,
+        trim(regexp_replace(clean_title, ' ?\([A-Za-z][A-Za-z-]{0,3}\)$', '')) AS without_task
+    FROM cleaned
+),
+
+parsed AS (
+    SELECT
+        *,
+        CASE studio
+            WHEN 'HZ22' THEN 'HZ22'
+            WHEN 'Other' THEN without_task
+            ELSE trim(regexp_replace(without_task, '^M[GQ] ?- ?', ''))
+        END AS raw_project,
+        -- In HZ22 the task can also be free text after the code ('H22 - Consulta amb tecnic')
+        CASE
+            WHEN studio = 'HZ22' AND raw_task IS NULL
+                THEN nullif(trim(regexp_replace(without_task, '^HZ? ?(22)?\b ?-? ?', '')), '')
+            ELSE raw_task
+        END AS raw_task_or_text
+    FROM split
 ),
 
 final AS (
@@ -24,6 +64,9 @@ final AS (
         -------- dims
         start_day,
         title,
+        studio,
+        raw_project AS project,
+        raw_task_or_text AS task,
 
         -------- measures
         duration_hours,
@@ -31,8 +74,8 @@ final AS (
         -------- time related
         DATE_TRUNC('week', start_day) AS week,
         STRFTIME(DATE_TRUNC('month', start_day), '%Y-%m') AS month
-    FROM daily_stats
-    ORDER BY 1
+    FROM parsed
+    ORDER BY start_day, title
 )
 
 SELECT * FROM final

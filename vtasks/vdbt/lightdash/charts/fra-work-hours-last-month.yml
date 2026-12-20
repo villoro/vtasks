@@ -1,0 +1,47 @@
+chartConfig:
+  config:
+    comparisonFormat: percentage
+    comparisonLabel: vs the month before
+    selectedField: marts_gcal__fra_sum_hours
+    showBigNumberLabel: false
+    showComparison: true
+  type: big_number
+contentType: chart
+description: Hours billed in the last closed month, compared with the month before
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - marts_gcal__fra_start_day_month
+  exploreName: marts_gcal__fra
+  filters:
+    dimensions:
+      and:
+        - id: 356d2738-57e1-5922-bcef-c723bb55fca5
+          operator: inThePast
+          settings:
+            completed: true
+            unitOfTime: months
+          target:
+            fieldId: marts_gcal__fra_start_day_month
+          values:
+            - 2
+  limit: 2
+  metricOverrides: {}
+  metrics:
+    - marts_gcal__fra_sum_hours
+  sorts:
+    - descending: true
+      fieldId: marts_gcal__fra_start_day_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Hours last month
+slug: fra-work-hours-last-month
+spaceSlug: fra-work
+tableConfig:
+  columnOrder:
+    - marts_gcal__fra_start_day_month
+    - marts_gcal__fra_sum_hours
+tableName: marts_gcal__fra
+verification: null
+version: 1
