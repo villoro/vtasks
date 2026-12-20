@@ -4,11 +4,11 @@
 # ///
 # Screenshot Lightdash dashboards, to review a preview (or production) without opening the browser.
 #
-#     uv run --script vtasks/vdbt/lightdash/screenshot.py <project uuid> [dashboard slug ...] [--out DIR]
+#     uv run --script scripts/lightdash/screenshot.py <project uuid> [dashboard slug ...] [--out DIR]
 #
 # Logs in with LIGHTDASH_EMAIL and LIGHTDASH_PASSWORD: the UI does not accept personal access tokens. LIGHTDASH_URL
 # defaults to http://vnas:5011. Uses the installed Google Chrome, or the Playwright Chromium
-# (`uvx playwright@1.49.1 install chromium`). Without slugs it takes every dashboard in this folder.
+# (`uvx playwright@1.49.1 install chromium`). Without slugs it takes every dashboard in vtasks/vdbt/lightdash.
 import argparse
 import os
 import sys
@@ -17,7 +17,9 @@ from pathlib import Path
 from playwright.sync_api import Error
 from playwright.sync_api import sync_playwright
 
-PATH_DASHBOARDS = Path(__file__).parent / "dashboards"
+PATH_DASHBOARDS = (
+    Path(__file__).parents[2] / "vtasks" / "vdbt" / "lightdash" / "dashboards"
+)
 URL = os.environ.get("LIGHTDASH_URL", "http://vnas:5011").rstrip("/")
 
 

@@ -49,8 +49,8 @@ project changed. See `vtasks/vdbt/lightdash/README.md`.
 | `vtasks/schedules/hourly.py` | The hourly orchestration flow (main entrypoint). |
 | `vtasks/vdbt/` | The dbt project (`dbt_project.yml`, `models/`, `macros/`, `profiles.yml`). |
 | `vtasks/vdbt/python/` | Python wrapper that invokes dbt programmatically via `dbtRunner` and surfaces logs through Prefect (`run.py`, `dbt_utils.py`, `log_utils.py`, `paths.py`), and the Lightdash publish flow (`lightdash.py`). |
-| `vtasks/vdbt/lightdash/` | Lightdash charts, dashboards and spaces as code, plus the CLI wrapper and the preview/screenshot helpers. |
-| `scripts/` | Standalone, non-pipeline utilities (Calibre book sync, log parsing, subscriptions, hardware monitor). Not part of the Prefect flows. |
+| `vtasks/vdbt/lightdash/` | Lightdash charts, dashboards and spaces as code (only what is published). |
+| `scripts/` | Standalone, non-pipeline utilities (Calibre book sync, log parsing, subscriptions, hardware monitor, Lightdash CLI/preview/screenshot helpers in `scripts/lightdash/`). Not part of the Prefect flows. |
 | `.github/` | CI workflow, Docker image for the Prefect server, version-bump scripts. |
 | `prefect.yaml` | Prefect deployment definitions (one per flow). |
 | `secrets.yaml` | Secrets, **encrypted at rest** with `vcrypto` (Fernet). Safe to commit. |
@@ -97,10 +97,10 @@ workflow, credentials and the style guide (grid, vtint colors). The essentials:
 - **Git is the source of truth** for charts and dashboards: commit the YAML. This overrides the generic Lightdash
   agent skill, which says not to commit downloaded content.
 - **Never publish to production yourself.** Merging to `main` publishes at the next hourly run. To try a change, use a
-  preview project: `vtasks/vdbt/lightdash/preview.sh` (create/update, named after the branch) and
-  `preview.sh stop`, then look at it with `uv run --script vtasks/vdbt/lightdash/screenshot.py <preview uuid> <slug>`
+  preview project: `scripts/lightdash/preview.sh` (create/update, named after the branch) and
+  `preview.sh stop`, then look at it with `uv run --script scripts/lightdash/screenshot.py <preview uuid> <slug>`
   and read the PNGs. Put the preview link in the PR.
-- Use `vtasks/vdbt/lightdash/cli.sh` for every Lightdash CLI call: it is pinned to the server version and turns the
+- Use `scripts/lightdash/cli.sh` for every Lightdash CLI call: it is pinned to the server version and turns the
   CLI telemetry off. `cli.sh lint --path vtasks/vdbt/lightdash` validates the YAML (also a prek hook);
   `cli.sh sql "..."` queries the warehouse through Lightdash.
 - Chart and dashboard YAML keys must stay sorted alphabetically; the dashboard grid is 36 columns wide.

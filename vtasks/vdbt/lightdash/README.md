@@ -20,39 +20,41 @@ in the `vnas` repo). It replaces Metabase.
   - It does nothing in CI or locally, and on the NAS until `LIGHTDASH_API_KEY` is set (vnas repo,
     `docs/lightdash.md`). One publish at a time (a run waits up to 5 minutes for another one), each command has a
     timeout (deps 2, deploy 5, upload 2 minutes) and the CLI's own telemetry is off.
-  - `./deploy.sh` remains available for setup and for use from a machine that can reach Lightdash.
+  - `scripts/lightdash/deploy.sh` remains available for setup and for use from a machine that can reach Lightdash.
   - UI edits to Git-managed content are overwritten the next time it is published, so edit the YAML (or edit in the
-    UI, then `./cli.sh download` and commit the result).
+    UI, then `scripts/lightdash/cli.sh download` and commit the result).
 - **Git is the source of truth** for the content here (unlike the default Lightdash workflow, where the server is and
   downloads are throwaway copies). Every chart and dashboard in production comes from this folder.
 
 ## Files
 
+This folder only holds what is published: `charts/`, `dashboards/` and `spaces/`, one YAML per chart, dashboard and
+space (and this README, which is not). The local tooling lives in `scripts/lightdash/`:
+
 | File | What |
 |------|------|
-| `charts/`, `dashboards/`, `spaces/` | The content, one YAML per chart/dashboard/space, uploaded with `lightdash upload` |
 | `cli.sh` | The Lightdash CLI pinned to the server version (the only pin in this repo), telemetry off |
 | `deploy.sh` | Manual publish to production (setup, or from a machine that can reach Lightdash) |
 | `preview.sh` | Create/update/delete a preview project from this checkout |
 | `screenshot.py` | Screenshots of dashboards (any project), to review without a browser |
 
-None of the helper scripts or docs count for the publish hash (`PUBLISH_INPUTS` in `python/lightdash.py`).
+The commands below run from the repo root.
 
 ## Changing charts and dashboards
 
 1. Edit the YAML. Keep keys sorted alphabetically at every level (the CLI writes them that way and warns otherwise) and
-   check string filter values against the data (`./cli.sh sql "select distinct ..."`): a wrong case silently returns
+   check string filter values against the data (`scripts/lightdash/cli.sh sql "select distinct ..."`): a wrong case silently returns
    nothing.
 2. `prek run lightdash-lint --all-files` (also runs on commit and in CI): schema validation, no server needed.
-3. Preview it: `./preview.sh` creates (or updates) a preview project named after the git branch, compiled from this
+3. Preview it: `scripts/lightdash/preview.sh` creates (or updates) a preview project named after the git branch, compiled from this
    checkout, with the production MotherDuck connection and all the content in this folder. It prints the dashboard
    URLs. Production is not touched.
-4. Look at it: `uv run --script vtasks/vdbt/lightdash/screenshot.py <preview uuid> books` (or open the URLs).
-5. Open the PR with the preview link and the screenshots. Merging publishes to production at the next hourly run.
-6. `./preview.sh stop` (previews also expire after 30 days).
+4. Look at it: `uv run --script scripts/lightdash/screenshot.py <preview uuid> books` (or open the URLs).
+5. Open the PR with the preview link. Merging publishes to production at the next hourly run.
+6. `scripts/lightdash/preview.sh stop` (previews also expire after 30 days).
 
 Editing in the UI of a preview is fine to explore: download it with
-`./cli.sh download --project <preview uuid> --dashboards <slug> --path <scratch dir>` and copy what you want back here.
+`scripts/lightdash/cli.sh download --project <preview uuid> --dashboards <slug> --path <scratch dir>` and copy what you want back here.
 
 Credentials (environment variables):
 
@@ -64,7 +66,7 @@ Credentials (environment variables):
   `password`), for the agent user.
 
 The Lightdash agent skill (chart and dashboard YAML reference, version-matched with the CLI) is not committed. Install
-it outside the repo when needed: `./cli.sh install-skills --path <dir>` and read
+it outside the repo when needed: `scripts/lightdash/cli.sh install-skills --path <dir>` and read
 `<dir>/.claude/skills/developing-in-lightdash/` (ignore the skills about developing Lightdash itself).
 
 ## Style guide

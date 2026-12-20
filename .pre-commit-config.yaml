@@ -45,6 +45,6 @@ repos:
       - id: lightdash-lint
         name: lightdash lint
         language: system
-        entry: bash vtasks/vdbt/lightdash/cli.sh lint --path vtasks/vdbt/lightdash
+        entry: bash scripts/lightdash/cli.sh lint --path vtasks/vdbt/lightdash
         files: ^vtasks/vdbt/lightdash/.*\.ya?ml$
         pass_filenames: false

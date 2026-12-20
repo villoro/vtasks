@@ -52,10 +52,7 @@ PUBLISH_INPUTS = (
     "snapshots",
     "tests",
     "lightdash",
-    # Docs and the helper scripts (deploy, preview, screenshots) are not published
-    ":(exclude)lightdash/*.md",
-    ":(exclude)lightdash/*.sh",
-    ":(exclude)lightdash/*.py",
+    ":(exclude)lightdash/README.md",
 )
 
 
