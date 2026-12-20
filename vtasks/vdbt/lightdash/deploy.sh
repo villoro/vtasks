@@ -13,7 +13,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."   # vtasks/vdbt
 : "${LIGHTDASH_API_KEY:?create a personal access token in Lightdash and export LIGHTDASH_API_KEY}"
 export LIGHTDASH_URL="${LIGHTDASH_URL:-http://vnas:5011}"
 export LIGHTDASH_PROJECT="${LIGHTDASH_PROJECT:-1795eee3-8eaa-431b-b230-e46dcdf763d1}"
-CLI="npx --yes @lightdash/cli@3.553.9"   # keep in step with the server version (stacks/lightdash in vnas)
+CLI="$PWD/lightdash/cli.sh"   # pinned to the server version
 
 if [[ -z "${MOTHERDUCK_TOKEN:-}" ]]; then
     : "${VTASKS_TOKEN:?export VTASKS_TOKEN (the master key of vtasks secrets.yaml) or MOTHERDUCK_TOKEN}"

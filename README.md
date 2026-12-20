@@ -1,12 +1,12 @@
 # vtasks: Personal Pipeline
-This repository contains my personal data pipeline, built with [Prefect](https://www.prefect.io/), to automate data extraction, transformation, and loading (ETL). The pipeline runs on my NAS and integrates multiple data sources, processing them and exporting the results to [MotherDuck](https://motherduck.com/) for analysis in [Metabase](https://www.metabase.com/).
+This repository contains my personal data pipeline, built with [Prefect](https://www.prefect.io/), to automate data extraction, transformation, and loading (ETL). The pipeline runs on my NAS and integrates multiple data sources, processing them and exporting the results to [MotherDuck](https://motherduck.com/) for analysis in [Lightdash](https://www.lightdash.com/), whose metrics and dashboards are defined as code in this repo.
 
 ## 📌 Pipeline Overview
 
 The pipeline serves two main purposes:
 
 1. **Automation:** Automates repetitive data tasks by extracting data from APIs, cloud services, and other sources.
-2. **Analysis:** Loads transformed data into MotherDuck, where Metabase connects for visualization and insights.
+2. **Analysis:** Loads transformed data into MotherDuck, where Lightdash connects for visualization and insights.
 
 ## ⚙️ Prefect Workflow
 
@@ -16,7 +16,7 @@ The pipeline is orchestrated with Prefect, using flows and tasks to manage depen
 1. **Extract:** Data is sourced from various integrations, including MEGA S4, Google Sheets, Google Calendar, APIs, and local files. KeePass backups are copied from MEGA to Dropbox.
 2. **Load:** Processed data is exported to MotherDuck for storage and analysis.
 3. **Transform:** Data processing is primarily handled using `dbt`, with additional transformations as needed.
-4. **Visualization:** Metabase connects to MotherDuck to generate insights and reports.
+4. **Visualization:** Lightdash connects to MotherDuck. Its metrics live in the dbt YAML and its charts and dashboards in `vtasks/vdbt/lightdash/`.
 
 ## 📂 Repository Structure
 
