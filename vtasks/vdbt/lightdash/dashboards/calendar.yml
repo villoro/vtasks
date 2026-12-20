@@ -1,84 +1,160 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
 contentType: dashboard
-description: null
+description: Where my time goes (personal calendars), and the work hours per week
 filters:
-  dimensions: []
+  dimensions:
+    - disabled: false
+      label: Calendar
+      operator: equals
+      required: false
+      target:
+        fieldId: marts_gcal__daily_stats_calendar_name
+        tableName: marts_gcal__daily_stats
+      tileTargets:
+        calendar-hours-trend-by-month:
+          fieldId: marts_gcal__monthly_trends_calendar_name
+          tableName: marts_gcal__monthly_trends
+        paid-work-hours-per-week-last-12-months: false
+        paid-work-hours-per-week-last-4-weeks: false
+        paid-working-hours-by-week: false
+        work-hours-last-year-by-week: false
+        work-hours-per-week-last-12-months: false
+        work-hours-per-week-last-4-weeks: false
+        working-hours-by-week: false
+      values: []
   metrics: []
   tableCalculations: []
 name: Calendar
 slug: calendar
 spaceSlug: calendar
-tabs: []
+tabs:
+  - name: General
+    order: 0
+    uuid: 23fd5509-4c22-5567-9f61-fc9d2748b418
+  - name: Work
+    order: 1
+    uuid: e4950e9f-0f77-5a42-a01c-752da06ae998
 tiles:
-  - h: 9
+  - h: 8
     properties:
-      chartSlug: paid-working-hours-by-week
-      title: Paid working hours by week
-    tileSlug: paid-working-hours-by-week
+      chartSlug: calendar-hours-last-month-by-week
+      title: Last 4 weeks
+    tabUuid: 23fd5509-4c22-5567-9f61-fc9d2748b418
+    tileSlug: calendar-hours-last-month-by-week
     type: saved_chart
-    w: 36
+    w: 18
     x: 0
+    y: 0
+  - h: 8
+    properties:
+      chartSlug: calendar-hours-last-year-by-month
+      title: Last 12 months
+    tabUuid: 23fd5509-4c22-5567-9f61-fc9d2748b418
+    tileSlug: calendar-hours-last-year-by-month
+    type: saved_chart
+    w: 18
+    x: 18
     y: 0
   - h: 10
     properties:
-      chartSlug: calendar-hours-by-year-percentage
-      title: Calendar hours by year percentage
-    tileSlug: calendar-hours-by-year-percentage
-    type: saved_chart
-    w: 36
-    x: 0
-    y: 9
-  - h: 9
-    properties:
-      chartSlug: calendar-hours-last-month-by-week
-      title: Calendar hours last month by week
-    tileSlug: calendar-hours-last-month-by-week
-    type: saved_chart
-    w: 36
-    x: 0
-    y: 19
-  - h: 10
-    properties:
-      chartSlug: working-hours-by-week
-      title: Working hours by week
-    tileSlug: working-hours-by-week
-    type: saved_chart
-    w: 36
-    x: 0
-    y: 28
-  - h: 11
-    properties:
       chartSlug: calendar-hours-trend-by-month
-      title: Calendar hours trend by month
+      title: Hours per month (trend)
+    tabUuid: 23fd5509-4c22-5567-9f61-fc9d2748b418
     tileSlug: calendar-hours-trend-by-month
     type: saved_chart
     w: 36
     x: 0
-    y: 38
-  - h: 12
+    y: 8
+  - h: 9
     properties:
-      chartSlug: calendar-hours-last-year-by-month
-      title: Calendar hours last year by month
-    tileSlug: calendar-hours-last-year-by-month
+      chartSlug: calendar-hours-by-year-percentage
+      title: Share by year
+    tabUuid: 23fd5509-4c22-5567-9f61-fc9d2748b418
+    tileSlug: calendar-hours-by-year-percentage
     type: saved_chart
-    w: 36
+    w: 18
     x: 0
-    y: 49
-  - h: 12
-    properties:
-      chartSlug: calendar-hours-by-year-share
-      title: Calendar hours by year (share)
-    tileSlug: calendar-hours-by-year-share
-    type: saved_chart
-    w: 36
-    x: 0
-    y: 61
-  - h: 10
+    y: 18
+  - h: 9
     properties:
       chartSlug: calendar-hours-by-year
-      title: Calendar hours by year
+      title: Hours by year
+    tabUuid: 23fd5509-4c22-5567-9f61-fc9d2748b418
     tileSlug: calendar-hours-by-year
+    type: saved_chart
+    w: 18
+    x: 18
+    y: 18
+  - h: 3
+    properties:
+      chartSlug: paid-work-hours-per-week-last-4-weeks
+      title: Paid work · h/week, last 4 weeks
+    tabUuid: e4950e9f-0f77-5a42-a01c-752da06ae998
+    tileSlug: paid-work-hours-per-week-last-4-weeks
+    type: saved_chart
+    w: 9
+    x: 0
+    y: 0
+  - h: 3
+    properties:
+      chartSlug: paid-work-hours-per-week-last-12-months
+      title: Paid work · h/week, last 12 months
+    tabUuid: e4950e9f-0f77-5a42-a01c-752da06ae998
+    tileSlug: paid-work-hours-per-week-last-12-months
+    type: saved_chart
+    w: 9
+    x: 9
+    y: 0
+  - h: 3
+    properties:
+      chartSlug: work-hours-per-week-last-4-weeks
+      title: Work · h/week, last 4 weeks
+    tabUuid: e4950e9f-0f77-5a42-a01c-752da06ae998
+    tileSlug: work-hours-per-week-last-4-weeks
+    type: saved_chart
+    w: 9
+    x: 18
+    y: 0
+  - h: 3
+    properties:
+      chartSlug: work-hours-per-week-last-12-months
+      title: Work · h/week, last 12 months
+    tabUuid: e4950e9f-0f77-5a42-a01c-752da06ae998
+    tileSlug: work-hours-per-week-last-12-months
+    type: saved_chart
+    w: 9
+    x: 27
+    y: 0
+  - h: 8
+    properties:
+      chartSlug: work-hours-last-year-by-week
+      title: Work hours per week, last 12 months
+    tabUuid: e4950e9f-0f77-5a42-a01c-752da06ae998
+    tileSlug: work-hours-last-year-by-week
     type: saved_chart
     w: 36
     x: 0
-    y: 73
+    y: 3
+  - h: 8
+    properties:
+      chartSlug: paid-working-hours-by-week
+      title: Paid work hours per week
+    tabUuid: e4950e9f-0f77-5a42-a01c-752da06ae998
+    tileSlug: paid-working-hours-by-week
+    type: saved_chart
+    w: 36
+    x: 0
+    y: 11
+  - h: 8
+    properties:
+      chartSlug: working-hours-by-week
+      title: Work hours per week
+    tabUuid: e4950e9f-0f77-5a42-a01c-752da06ae998
+    tileSlug: working-hours-by-week
+    type: saved_chart
+    w: 36
+    x: 0
+    y: 19
 version: 1

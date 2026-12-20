@@ -1,0 +1,50 @@
+chartConfig:
+  config:
+    comparisonFormat: percentage
+    comparisonLabel: vs previous 4 weeks
+    selectedField: marts_gcal__weekly_work_trends_avg_hours
+    showBigNumberLabel: false
+    showComparison: true
+  type: big_number
+contentType: chart
+description: Average hours per week in 11_Paid work over the last 4 closed weeks, compared with the 4 weeks before
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - marts_gcal__weekly_work_trends_blocks_of_4_weeks_ago
+  exploreName: marts_gcal__weekly_work_trends
+  filters:
+    dimensions:
+      and:
+        - id: e127f3a9-a59a-5e84-a9d1-0a4e1c2b5210
+          operator: equals
+          target:
+            fieldId: marts_gcal__weekly_work_trends_calendar_name
+          values:
+            - 11_Paid work
+        - id: 5804cb71-ba12-59bd-b711-bd8e900a7615
+          operator: lessThanOrEqual
+          target:
+            fieldId: marts_gcal__weekly_work_trends_blocks_of_4_weeks_ago
+          values:
+            - 1
+  limit: 2
+  metricOverrides: {}
+  metrics:
+    - marts_gcal__weekly_work_trends_avg_hours
+  sorts:
+    - descending: false
+      fieldId: marts_gcal__weekly_work_trends_blocks_of_4_weeks_ago
+  tableCalculations: []
+  timezone: project_timezone
+name: Paid work hours per week, last 4 weeks
+slug: paid-work-hours-per-week-last-4-weeks
+spaceSlug: calendar
+tableConfig:
+  columnOrder:
+    - marts_gcal__weekly_work_trends_blocks_of_4_weeks_ago
+    - marts_gcal__weekly_work_trends_avg_hours
+tableName: marts_gcal__weekly_work_trends
+verification: null
+version: 1

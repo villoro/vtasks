@@ -27,12 +27,36 @@ models:
           type: sum
           sql: ${TABLE}.trend_hours
           label: Trend (hours)
+        avg_hours:
+          type: average
+          sql: ${TABLE}.duration_hours
+          label: Hours per week
+          description: Average hours per week (weeks without events count as 0)
+          round: 1
 
     columns:
       # -------- pks
       - name: week_date
         description: First day of the week
         tests: [not_null]
+        meta:
+          additional_dimensions:
+            # Rolling blocks of closed weeks, for "last N weeks vs the N before" comparisons (the current week has
+            # no row yet, and is left out anyway: integer division truncates towards 0, hence the CASE)
+            blocks_of_4_weeks_ago:
+              type: number
+              label: Blocks of 4 weeks ago
+              description: 0 for the last 4 closed weeks, 1 for the 4 before, etc. Null for the current week.
+              sql: >
+                CASE WHEN date_diff('week', ${TABLE}.week_date, date_trunc('week', current_date)) >= 1
+                THEN (date_diff('week', ${TABLE}.week_date, date_trunc('week', current_date)) - 1) // 4 END
+            blocks_of_52_weeks_ago:
+              type: number
+              label: Blocks of 52 weeks ago
+              description: 0 for the last 52 closed weeks, 1 for the 52 before, etc. Null for the current week.
+              sql: >
+                CASE WHEN date_diff('week', ${TABLE}.week_date, date_trunc('week', current_date)) >= 1
+                THEN (date_diff('week', ${TABLE}.week_date, date_trunc('week', current_date)) - 1) // 52 END
       - name: calendar_name
         description: Name of the calendar, either the paid work or the work one
         tests:
