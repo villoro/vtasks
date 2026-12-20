@@ -169,7 +169,7 @@ chartConfig:
         - marts_gcal__daily_stats_sum_hours
   type: cartesian
 contentType: chart
-description: Share of the hours of each of the last 4 closed weeks, by calendar
+description: Share of the hours of the current week and the 3 before, by calendar
 metricQuery:
   additionalMetrics: []
   customDimensions: []
@@ -180,15 +180,26 @@ metricQuery:
   filters:
     dimensions:
       and:
-        - id: fd2a1df5-a700-5f6b-aeb2-a9270e7a83d3
-          operator: inThePast
-          settings:
-            completed: true
-            unitOfTime: weeks
-          target:
-            fieldId: marts_gcal__daily_stats_start_day_week
-          values:
-            - 4
+        - id: 1446b00a-d449-557e-9e50-d3bdd06bdc69
+          or:
+            - id: be922dbb-281f-5472-9de3-6b1869c528f6
+              operator: inThePast
+              settings:
+                completed: true
+                unitOfTime: weeks
+              target:
+                fieldId: marts_gcal__daily_stats_start_day_week
+              values:
+                - 3
+            - id: 1be4ef41-d3d3-5c8d-a77e-9862da24c4be
+              operator: inTheCurrent
+              settings:
+                completed: false
+                unitOfTime: weeks
+              target:
+                fieldId: marts_gcal__daily_stats_start_day_week
+              values:
+                - 1
         - id: d0ad89e8-1042-56bb-997f-a67f2b745799
           operator: equals
           target:

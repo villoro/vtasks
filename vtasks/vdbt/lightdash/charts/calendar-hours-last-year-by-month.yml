@@ -169,7 +169,7 @@ chartConfig:
         - marts_gcal__daily_stats_sum_hours
   type: cartesian
 contentType: chart
-description: Share of the hours of each of the last 12 closed months, by calendar
+description: Share of the hours of the current month and the 11 before, by calendar
 metricQuery:
   additionalMetrics: []
   customDimensions: []
@@ -180,15 +180,26 @@ metricQuery:
   filters:
     dimensions:
       and:
-        - id: e9702392-87a2-52c2-8517-fd71992b1733
-          operator: inThePast
-          settings:
-            completed: true
-            unitOfTime: months
-          target:
-            fieldId: marts_gcal__daily_stats_start_day_month
-          values:
-            - 12
+        - id: 375c8f02-20af-59c5-8313-c6144ab14dec
+          or:
+            - id: 69082edd-9d86-57d6-a598-645ad5f55441
+              operator: inThePast
+              settings:
+                completed: true
+                unitOfTime: months
+              target:
+                fieldId: marts_gcal__daily_stats_start_day_month
+              values:
+                - 11
+            - id: 710ae162-3eab-551d-a609-821f12d82fe8
+              operator: inTheCurrent
+              settings:
+                completed: false
+                unitOfTime: months
+              target:
+                fieldId: marts_gcal__daily_stats_start_day_month
+              values:
+                - 1
         - id: d0ad89e8-1042-56bb-997f-a67f2b745799
           operator: equals
           target:
