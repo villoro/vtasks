@@ -84,6 +84,10 @@ it outside the repo when needed: `scripts/lightdash/cli.sh install-skills --path
 | Books | Català | blue 500 | `#3B82F6` |
 | Books | English | green 500 | `#22C55E` |
 | Books | Italiano | amber 500 | `#FFC107` |
+| Fra Work | MG | teal 500 | `#14B8A6` |
+| Fra Work | MQ | indigo 500 | `#6366F1` |
+| Fra Work | HZ22 | orange 500 | `#FF9800` |
+| Fra Work | Other | grey 300 | `#C4C4C4` |
 | Any | Total | grey 900 | `#1F1F1F` |
 
 **Calendar** is the exception: it uses the Google Calendar default colors of each calendar, so the dashboard looks
