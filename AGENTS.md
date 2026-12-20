@@ -8,7 +8,7 @@ Guidance for AI agents (and humans) working in this repository.
 personal sources (MEGA S4 object storage, Google Sheets, Google Calendar, CoinGecko,
 Indexa Capital), keeps KeePass backups across MEGA and Dropbox,
 loads it into DuckDB / MotherDuck, transforms it with **dbt**, and exposes the result to
-Metabase for analysis. Everything is orchestrated with **Prefect 3** and runs hourly on
+**Lightdash** for analysis (it replaced Metabase in 2026-12). Everything is orchestrated with **Prefect 3** and runs hourly on
 the author's NAS.
 
 The acronym order is intentional: this is **E-L-T** (extract → load raw → transform with
@@ -26,7 +26,7 @@ sources (APIs, S4, GSheets, GCal)
    staging → core → marts schemas
         │  sync / upload               (vtasks/jobs/local/maintain.py)
         ▼
-   MotherDuck  ──►  Metabase (visualization)
+   MotherDuck  ──►  Lightdash (visualization, vtasks/vdbt/lightdash)
 ```
 
 Orchestration entrypoint: [`vtasks/schedules/hourly.py`](vtasks/schedules/hourly.py).
@@ -48,8 +48,9 @@ project changed. See `vtasks/vdbt/lightdash/README.md`.
 | `vtasks/jobs/local/maintain.py` | DuckDB↔MotherDuck sync / upload flows. |
 | `vtasks/schedules/hourly.py` | The hourly orchestration flow (main entrypoint). |
 | `vtasks/vdbt/` | The dbt project (`dbt_project.yml`, `models/`, `macros/`, `profiles.yml`). |
-| `vtasks/vdbt/python/` | Python wrapper that invokes dbt programmatically via `dbtRunner` and surfaces logs through Prefect (`run.py`, `dbt_utils.py`, `log_utils.py`, `paths.py`). |
-| `scripts/` | Standalone, non-pipeline utilities (Calibre book sync, log parsing, subscriptions, hardware monitor). Not part of the Prefect flows. |
+| `vtasks/vdbt/python/` | Python wrapper that invokes dbt programmatically via `dbtRunner` and surfaces logs through Prefect (`run.py`, `dbt_utils.py`, `log_utils.py`, `paths.py`), and the Lightdash publish flow (`lightdash.py`). |
+| `vtasks/vdbt/lightdash/` | Lightdash charts, dashboards and spaces as code (only what is published). |
+| `scripts/` | Standalone, non-pipeline utilities (Calibre book sync, log parsing, subscriptions, hardware monitor, Lightdash CLI/preview/screenshot helpers in `scripts/lightdash/`). Not part of the Prefect flows. |
 | `.github/` | CI workflow, Docker image for the Prefect server, version-bump scripts. |
 | `prefect.yaml` | Prefect deployment definitions (one per flow). |
 | `secrets.yaml` | Secrets, **encrypted at rest** with `vcrypto` (Fernet). Safe to commit. |
@@ -78,7 +79,8 @@ Layered following dbt conventions, with schema-per-layer:
 
 - **staging** (`stg__*`): `base_*` (1:1 with source, ephemeral) → `stg_*` (cleaned, materialized as table). Sources declared in `_sources.yml` files reference `raw__*` schemas.
 - **core** (`core__*`): business entities, e.g. `core_expensor__investments`.
-- **marts** (`marts__*`): final consumption tables for Metabase.
+- **marts** (`marts__*`): final consumption tables for Lightdash. Their `meta.metrics` blocks are the Lightdash
+  semantic layer.
 
 Naming convention: `<layer>_<domain>__<entity>.sql` (e.g. `marts_expensor__totals.sql`).
 Account lists for the "expensor" domain are configured as dbt `vars` in `dbt_project.yml`.
@@ -86,6 +88,22 @@ Account lists for the "expensor" domain are configured as dbt `vars` in `dbt_pro
 dbt is **not** run via the `dbt` CLI in production — it is invoked from Python
 (`vtasks/vdbt/python/run.py:run_dbt`), which runs `clean → deps → [debug] → build →
 source freshness` and selects the target automatically (`md` on NAS, `local` elsewhere).
+
+## Lightdash (`vtasks/vdbt/lightdash`)
+
+Everything is in [`vtasks/vdbt/lightdash/README.md`](vtasks/vdbt/lightdash/README.md): publishing, the change
+workflow, credentials and the style guide (grid, vtint colors). The essentials:
+
+- **Git is the source of truth** for charts and dashboards: commit the YAML. This overrides the generic Lightdash
+  agent skill, which says not to commit downloaded content.
+- **Never publish to production yourself.** Merging to `main` publishes at the next hourly run. To try a change, use a
+  preview project: `scripts/lightdash/preview.sh` (create/update, named after the branch) and
+  `preview.sh stop`, then look at it with `uv run --script scripts/lightdash/screenshot.py <preview uuid> <slug>`
+  and read the PNGs. Put the preview link in the PR.
+- Use `scripts/lightdash/cli.sh` for every Lightdash CLI call: it is pinned to the server version and turns the
+  CLI telemetry off. `cli.sh lint --path vtasks/vdbt/lightdash` validates the YAML (also a prek hook);
+  `cli.sh sql "..."` queries the warehouse through Lightdash.
+- Chart and dashboard YAML keys must stay sorted alphabetically; the dashboard grid is 36 columns wide.
 
 ## Environment detection (important)
 
@@ -182,6 +200,10 @@ Deployments and their schedules are defined in `prefect.yaml`.
 - **No real test suite.** Verifying behavior usually means running a flow/module, which
   hits live external services and needs decryptable secrets (`VTASKS_TOKEN`). Be careful
   about side effects (it writes to real Google Sheets and MotherDuck).
+- Lightdash work does **not** need `VTASKS_TOKEN`: a Lightdash token and a MotherDuck token are enough (see the
+  Lightdash README, "Changing charts and dashboards"). Check `keyring` service `lightdash-agent` before asking the user.
+- MotherDuck may still hold tables of models that were deleted (e.g. `_marts__books.marts_books__monthly_trends`):
+  check `models/` before relying on a table you found in the warehouse.
 - `paths.ENV` is computed at import time; changing env vars after import has no effect.
 - Running modules with `python path/to/file.py` will break relative imports — always use
   `python -m vtasks.<...>`.

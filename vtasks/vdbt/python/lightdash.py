@@ -53,7 +53,6 @@ PUBLISH_INPUTS = (
     "tests",
     "lightdash",
     ":(exclude)lightdash/README.md",
-    ":(exclude)lightdash/deploy.sh",
 )
 
 
