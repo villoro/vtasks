@@ -1,0 +1,83 @@
+chartConfig:
+  config:
+    columns:
+      marts_gcal__fra_project:
+        frozen: true
+        name: Project
+        visible: true
+      marts_gcal__fra_start_day_month:
+        name: Month
+        visible: true
+      marts_gcal__fra_studio:
+        frozen: true
+        name: Studio
+        visible: true
+    conditionalFormattings:
+      - applyTo: cell
+        color:
+          end: '#6366F1'
+          start: '#FFFFFF'
+        rule:
+          max: auto
+          min: 0
+        target:
+          fieldId: marts_gcal__fra_sum_hours
+    hideRowNumbers: true
+    metricsAsRows: false
+    showColumnCalculation: true
+    showResultsTotal: false
+    showRowCalculation: true
+    showSubtotals: true
+    showSubtotalsExpanded: true
+    showTableNames: false
+  type: table
+contentType: chart
+description: Hours per project in each of the last 12 months (the bill of each month), with studio subtotals
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - marts_gcal__fra_studio
+    - marts_gcal__fra_project
+    - marts_gcal__fra_start_day_month
+  exploreName: marts_gcal__fra
+  filters:
+    dimensions:
+      and:
+        - id: b8759f27-00ec-524d-9119-08717484f669
+          operator: inThePast
+          settings:
+            completed: false
+            unitOfTime: months
+          target:
+            fieldId: marts_gcal__fra_start_day_month
+          values:
+            - 12
+  limit: 5000
+  metricOverrides: {}
+  metrics:
+    - marts_gcal__fra_sum_hours
+  sorts:
+    - descending: false
+      fieldId: marts_gcal__fra_studio
+    - descending: false
+      fieldId: marts_gcal__fra_project
+    - descending: false
+      fieldId: marts_gcal__fra_start_day_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Hours by project and month
+pivotConfig:
+  columns:
+    - marts_gcal__fra_start_day_month
+slug: fra-work-hours-by-project-and-month
+spaceSlug: fra-work
+tableConfig:
+  columnOrder:
+    - marts_gcal__fra_studio
+    - marts_gcal__fra_project
+    - marts_gcal__fra_start_day_month
+    - marts_gcal__fra_sum_hours
+tableName: marts_gcal__fra
+verification: null
+version: 1

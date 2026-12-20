@@ -1,7 +1,39 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
 contentType: dashboard
-description: null
+description: Fra's billed hours, by studio and project
 filters:
-  dimensions: []
+  dimensions:
+    - disabled: false
+      label: Studio
+      operator: equals
+      required: false
+      target:
+        fieldId: marts_gcal__fra_studio
+        tableName: marts_gcal__fra
+      values: []
+    - disabled: false
+      label: Project
+      operator: equals
+      required: false
+      target:
+        fieldId: marts_gcal__fra_project
+        tableName: marts_gcal__fra
+      values: []
+    - disabled: false
+      label: Dates
+      operator: inBetween
+      required: false
+      target:
+        fieldId: marts_gcal__fra_start_day_day
+        tableName: marts_gcal__fra
+      tileTargets:
+        fra-work-hours-last-12-months: false
+        fra-work-hours-last-month: false
+        fra-work-hours-this-year: false
+        fra-work-projects-last-12-months: false
+      values: []
   metrics: []
   tableCalculations: []
 name: Fra Work
@@ -9,22 +41,76 @@ slug: fra-work
 spaceSlug: fra-work
 tabs: []
 tiles:
+  - h: 3
+    properties:
+      chartSlug: fra-work-hours-last-month
+      title: Hours last month
+    tileSlug: fra-work-hours-last-month
+    type: saved_chart
+    w: 9
+    x: 0
+    y: 0
+  - h: 3
+    properties:
+      chartSlug: fra-work-hours-this-year
+      title: Hours this year
+    tileSlug: fra-work-hours-this-year
+    type: saved_chart
+    w: 9
+    x: 9
+    y: 0
+  - h: 3
+    properties:
+      chartSlug: fra-work-hours-last-12-months
+      title: Hours last 12 months
+    tileSlug: fra-work-hours-last-12-months
+    type: saved_chart
+    w: 9
+    x: 18
+    y: 0
+  - h: 3
+    properties:
+      chartSlug: fra-work-projects-last-12-months
+      title: Projects last 12 months
+    tileSlug: fra-work-projects-last-12-months
+    type: saved_chart
+    w: 9
+    x: 27
+    y: 0
   - h: 9
     properties:
       chartSlug: fra-work-time-distribution-month
-      title: Fra work time distribution month
+      title: Hours per month by studio
     tileSlug: fra-work-time-distribution-month
     type: saved_chart
     w: 36
     x: 0
-    y: 0
-  - h: 8
+    y: 3
+  - h: 14
     properties:
-      chartSlug: fra-work-time-distribution-week
-      title: Fra work time distribution week
-    tileSlug: fra-work-time-distribution-week
+      chartSlug: fra-work-hours-by-project-and-month
+      title: Hours by project, last 12 months
+    tileSlug: fra-work-hours-by-project-and-month
     type: saved_chart
     w: 36
     x: 0
-    y: 9
+    y: 12
+  - h: 10
+    properties:
+      chartSlug: fra-work-top-projects
+      title: Top 15 projects
+    tileSlug: fra-work-top-projects
+    type: saved_chart
+    w: 12
+    x: 0
+    y: 26
+  - h: 10
+    properties:
+      chartSlug: fra-work-time-distribution-week
+      title: Hours per week by studio
+    tileSlug: fra-work-time-distribution-week
+    type: saved_chart
+    w: 24
+    x: 12
+    y: 26
 version: 1

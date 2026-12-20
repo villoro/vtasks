@@ -2,7 +2,10 @@ version: 2
 
 models:
   - name: marts_gcal__fra
-    description: Fra working stats
+    description: >
+      Fra's billed hours (the `fra.work` calendar) by day and event title. Titles look like `MQ - Puigsoler (P)`:
+      the studio code, what she did there (a project or a task of one) and an optional task code. Typos are fixed with
+      the `fra_aliases` seed.
 
     # Lightdash: metrics (the time intervals of the date columns are generated automatically)
     meta:
@@ -11,19 +14,52 @@ models:
           type: sum
           sql: ${TABLE}.duration_hours
           label: Hours
+          round: 1
+        count_projects:
+          type: count_distinct
+          sql: ${TABLE}.studio || ' - ' || ${TABLE}.project
+          label: Projects
 
     columns:
       # -------- dims
       - name: start_day
         description: The starting day of the event.
+        meta:
+          additional_dimensions:
+            years_ago:
+              type: number
+              label: Years ago (rolling)
+              description: >
+                Rolling years before today: 0 for the last 365 days, 1 for the 365 days before, etc. For "last 12
+                months vs the previous 12" comparisons, which work at any time of the year.
+              sql: date_diff('day', ${TABLE}.start_day, current_date) // 365
       - name: title
         description: The title or summary of the event from the `summary` column
+      - name: studio
+        description: >
+          Studio code: the first letters of the title (`MG`, `MQ`). `H22`, `HZ22`, `HZ 22` and `HZ` are all `HZ22`.
+          Titles without a code are `Other`.
+        tests: [not_null]
+      - name: project
+        description: What she did in the studio (the title without the studio and task codes). `HZ22` for HZ22.
+        meta:
+          additional_dimensions:
+            studio_project:
+              type: string
+              label: Studio and project
+              description: '`MQ · Puigsoler`, to tell the studio in charts without a studio pivot'
+              sql: CASE WHEN ${TABLE}.project = ${TABLE}.studio THEN ${TABLE}.project ELSE ${TABLE}.studio || ' · ' || ${TABLE}.project
+                END
+        tests: [not_null]
+      - name: task
+        description: Task code in parentheses at the end of the title (`P`, `B`, `VO`...), or the free text after the code
+          in HZ22.
 
-      # -------- dims
+      # -------- measures
       - name: duration_hours
         description: Duration of the event in hours.
 
-      # -------- dims
+      # -------- time related
       - name: week
         description: Week for 'start_day'
       - name: month

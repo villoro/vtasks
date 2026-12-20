@@ -1,0 +1,41 @@
+chartConfig:
+  config:
+    selectedField: marts_gcal__fra_sum_hours
+    showBigNumberLabel: false
+    showComparison: false
+  type: big_number
+contentType: chart
+description: Hours so far in the current year
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions: []
+  exploreName: marts_gcal__fra
+  filters:
+    dimensions:
+      and:
+        - id: 1c3989c1-7fcb-5a82-8052-e8a58730e42d
+          operator: inTheCurrent
+          settings:
+            completed: false
+            unitOfTime: years
+          target:
+            fieldId: marts_gcal__fra_start_day_year
+          values:
+            - 1
+  limit: 5000
+  metricOverrides: {}
+  metrics:
+    - marts_gcal__fra_sum_hours
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Hours this year
+slug: fra-work-hours-this-year
+spaceSlug: fra-work
+tableConfig:
+  columnOrder:
+    - marts_gcal__fra_sum_hours
+tableName: marts_gcal__fra
+verification: null
+version: 1
