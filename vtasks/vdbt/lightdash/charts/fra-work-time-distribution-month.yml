@@ -37,6 +37,17 @@ chartConfig:
                   value: HZ22
           stack: stack
           type: bar
+        - color: '#EC4899'
+          encode:
+            xRef:
+              field: marts_gcal__fra_start_day_month
+            yRef:
+              field: marts_gcal__fra_sum_hours
+              pivotValues:
+                - field: marts_gcal__fra_studio
+                  value: Gestione
+          stack: stack
+          type: bar
         - color: '#C4C4C4'
           encode:
             xRef:

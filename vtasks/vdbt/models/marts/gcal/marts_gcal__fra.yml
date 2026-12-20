@@ -38,7 +38,7 @@ models:
       - name: studio
         description: >
           Studio code: the first letters of the title (`MG`, `MQ`). `H22`, `HZ22`, `HZ 22` and `HZ` are all `HZ22`.
-          Titles without a code are `Other`.
+          `Gestione` (management) is its own category. Other titles without a code are `Other`.
         tests: [not_null]
       - name: project
         description: What she did in the studio (the title without the studio and task codes). `HZ22` for HZ22.
