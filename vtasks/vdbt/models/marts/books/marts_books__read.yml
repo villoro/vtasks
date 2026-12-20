@@ -19,6 +19,7 @@ models:
           type: sum
           sql: ${TABLE}.total_hours
           label: Hours read
+          round: 0
         years_of_history:
           type: number
           sql: date_diff('day', min(${TABLE}.read_date), current_date) / 365.0
@@ -39,6 +40,15 @@ models:
       # -------- time related
       - name: read_date
         description: The date the book was read from the `Date` column.
+        meta:
+          additional_dimensions:
+            years_ago:
+              type: number
+              label: Years ago (rolling)
+              description: >
+                Rolling years before today: 0 for books read in the last 365 days, 1 for the 365 days before, etc.
+                For "last 12 months vs the previous 12" comparisons, which work at any time of the year.
+              sql: date_diff('day', ${TABLE}.read_date, current_date) // 365
 
       # -------- measures
       - name: num_pages

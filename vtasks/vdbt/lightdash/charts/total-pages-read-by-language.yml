@@ -1,25 +1,29 @@
 chartConfig:
   config:
     groupColorOverrides:
-      Català: '#509EE3'
-      English: '#88BF4D'
-      Español: '#E75454'
-      Italiano: '#F7C41F'
-    groupFieldIds: &id001
+      Català: '#3B82F6'
+      English: '#22C55E'
+      Español: '#FF5722'
+      Italiano: '#FFC107'
+    groupFieldIds:
       - marts_books__read_language
-    isDonut: false
+    groupValueOptionOverrides:
+      Italiano:
+        valueLabel: hidden
+    isDonut: true
     metricId: marts_books__read_pages_read
     showLegend: true
     showPercentage: true
     showValue: false
-    valueLabel: outside
+    valueLabel: inside
   type: pie
 contentType: chart
-description: null
+description: Share of all the pages ever read, by language
 metricQuery:
   additionalMetrics: []
   customDimensions: []
-  dimensions: *id001
+  dimensions:
+    - marts_books__read_language
   exploreName: marts_books__read
   filters: {}
   limit: 5000

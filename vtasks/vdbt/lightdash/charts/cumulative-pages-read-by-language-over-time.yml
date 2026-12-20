@@ -4,52 +4,56 @@ chartConfig:
       legend:
         show: true
       series:
-        - areaStyle: {}
-          color: '#E75454'
+        - areaStyle: &id001 {}
+          color: '#22C55E'
           encode:
             xRef:
               field: marts_books__monthly_by_language_trends_month_date_month
             yRef:
-              field: marts_books__monthly_by_language_trends_sum_trend
-              pivotValues:
-                - field: marts_books__monthly_by_language_trends_language
-                  value: Español
-          stack: stack
-          type: line
-        - areaStyle: {}
-          color: '#509EE3'
-          encode:
-            xRef:
-              field: marts_books__monthly_by_language_trends_month_date_month
-            yRef:
-              field: marts_books__monthly_by_language_trends_sum_trend
-              pivotValues:
-                - field: marts_books__monthly_by_language_trends_language
-                  value: Català
-          stack: stack
-          type: line
-        - areaStyle: {}
-          color: '#F7C41F'
-          encode:
-            xRef:
-              field: marts_books__monthly_by_language_trends_month_date_month
-            yRef:
-              field: marts_books__monthly_by_language_trends_sum_trend
-              pivotValues:
-                - field: marts_books__monthly_by_language_trends_language
-                  value: Italiano
-          stack: stack
-          type: line
-        - areaStyle: {}
-          color: '#88BF4D'
-          encode:
-            xRef:
-              field: marts_books__monthly_by_language_trends_month_date_month
-            yRef:
-              field: marts_books__monthly_by_language_trends_sum_trend
+              field: cumulative_pages
               pivotValues:
                 - field: marts_books__monthly_by_language_trends_language
                   value: English
+          showSymbol: false
+          stack: stack
+          type: line
+        - areaStyle: *id001
+          color: '#FF5722'
+          encode:
+            xRef:
+              field: marts_books__monthly_by_language_trends_month_date_month
+            yRef:
+              field: cumulative_pages
+              pivotValues:
+                - field: marts_books__monthly_by_language_trends_language
+                  value: Español
+          showSymbol: false
+          stack: stack
+          type: line
+        - areaStyle: *id001
+          color: '#3B82F6'
+          encode:
+            xRef:
+              field: marts_books__monthly_by_language_trends_month_date_month
+            yRef:
+              field: cumulative_pages
+              pivotValues:
+                - field: marts_books__monthly_by_language_trends_language
+                  value: Català
+          showSymbol: false
+          stack: stack
+          type: line
+        - areaStyle: *id001
+          color: '#FFC107'
+          encode:
+            xRef:
+              field: marts_books__monthly_by_language_trends_month_date_month
+            yRef:
+              field: cumulative_pages
+              pivotValues:
+                - field: marts_books__monthly_by_language_trends_language
+                  value: Italiano
+          showSymbol: false
           stack: stack
           type: line
     layout:
@@ -57,13 +61,13 @@ chartConfig:
       showGridX: false
       showGridY: true
       showIncompletePeriod: true
-      stack: true
+      stack: stack
       xField: marts_books__monthly_by_language_trends_month_date_month
       yField:
-        - marts_books__monthly_by_language_trends_sum_trend
+        - cumulative_pages
   type: cartesian
 contentType: chart
-description: null
+description: Running total of pages read, by language
 metricQuery:
   additionalMetrics: []
   customDimensions: []
@@ -74,34 +78,31 @@ metricQuery:
   filters:
     dimensions:
       and:
-        - id: ad255189-8ad7-5330-b58f-8c3af01833ca
+        - id: 9965114d-b976-5214-acf0-c72cfc7f0549
           operator: equals
           target:
             fieldId: marts_books__monthly_by_language_trends_metric
           values:
             - pages
-        - id: 6b963f4d-db5e-5ecd-83f6-defb9a7842b5
+        - id: 386d6144-1e58-5391-bb9c-4d6e39d02e2b
           operator: equals
           target:
-            fieldId: marts_books__monthly_by_language_trends_language
+            fieldId: marts_books__monthly_by_language_trends_is_total
           values:
-            - Català
-            - English
-            - Español
-            - Italiano
+            - false
   limit: 5000
   metricOverrides: {}
   metrics:
-    - marts_books__monthly_by_language_trends_sum_trend
+    - marts_books__monthly_by_language_trends_sum_value
   sorts:
     - descending: false
       fieldId: marts_books__monthly_by_language_trends_month_date_month
   tableCalculations:
-    - displayName: Cumulative trend
+    - displayName: Cumulative pages
       format:
         type: default
-      name: cum_trend
-      sql: SUM(${marts_books__monthly_by_language_trends.sum_trend}) OVER (PARTITION BY ${marts_books__monthly_by_language_trends.language}
+      name: cumulative_pages
+      sql: SUM(${marts_books__monthly_by_language_trends.sum_value}) OVER (PARTITION BY ${marts_books__monthly_by_language_trends.language}
         ORDER BY ${marts_books__monthly_by_language_trends.month_date_month} ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT
         ROW)
   timezone: project_timezone
@@ -115,7 +116,8 @@ tableConfig:
   columnOrder:
     - marts_books__monthly_by_language_trends_month_date_month
     - marts_books__monthly_by_language_trends_language
-    - marts_books__monthly_by_language_trends_sum_trend
+    - marts_books__monthly_by_language_trends_sum_value
+    - cumulative_pages
 tableName: marts_books__monthly_by_language_trends
 verification: null
 version: 1

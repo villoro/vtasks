@@ -1,5 +1,5 @@
 contentType: dashboard
-description: null
+description: How much I read over time, and in which languages
 filters:
   dimensions: []
   metrics: []
@@ -9,85 +9,121 @@ slug: books
 spaceSlug: books
 tabs: []
 tiles:
-  - h: 5
+  - h: 3
     properties:
-      chartSlug: total-books-read
-      title: Total books read
-    tileSlug: total-books-read
+      chartSlug: books-read-last-12-months
+      title: Books · last 12 months
+    tileSlug: books-read-last-12-months
     type: saved_chart
-    w: 9
+    w: 6
     x: 0
     y: 0
-  - h: 5
+  - h: 3
     properties:
-      chartSlug: total-pages-read
-      title: Total pages read
-    tileSlug: total-pages-read
+      chartSlug: pages-read-last-12-months
+      title: Pages · last 12 months
+    tileSlug: pages-read-last-12-months
     type: saved_chart
-    w: 9
-    x: 9
+    w: 6
+    x: 6
     y: 0
-  - h: 6
+  - h: 3
     properties:
-      chartSlug: total-pages-read-by-language
-      title: Total pages read by language
-    tileSlug: total-pages-read-by-language
+      chartSlug: hours-read-last-12-months
+      title: Hours · last 12 months
+    tileSlug: hours-read-last-12-months
     type: saved_chart
-    w: 12
+    w: 6
+    x: 12
+    y: 0
+  - h: 3
+    properties:
+      chartSlug: total-books-read
+      title: Books · all time
+    tileSlug: total-books-read
+    type: saved_chart
+    w: 6
     x: 18
     y: 0
-  - h: 5
+  - h: 3
+    properties:
+      chartSlug: total-pages-read
+      title: Pages · all time
+    tileSlug: total-pages-read
+    type: saved_chart
+    w: 6
+    x: 24
+    y: 0
+  - h: 3
     properties:
       chartSlug: total-years-books-history
-      title: Total years books history
+      title: Years of history
     tileSlug: total-years-books-history
     type: saved_chart
     w: 6
     x: 30
     y: 0
-  - h: 7
+  - h: 9
     properties:
       chartSlug: trend-of-pages-read-by-month-and-language
-      title: Trend of pages read by month and language
+      title: Pages read per month (trend)
     tileSlug: trend-of-pages-read-by-month-and-language
     type: saved_chart
     w: 36
     x: 0
-    y: 6
+    y: 3
   - h: 8
     properties:
       chartSlug: pages-read-by-year-and-language
-      title: Pages read by year and language
+      title: Pages read by year
     tileSlug: pages-read-by-year-and-language
     type: saved_chart
-    w: 36
+    w: 18
     x: 0
-    y: 13
+    y: 12
   - h: 8
     properties:
       chartSlug: percentage-read-by-language-and-year
-      title: Percentage read by language and year
+      title: Language share by year
     tileSlug: percentage-read-by-language-and-year
     type: saved_chart
-    w: 36
-    x: 0
-    y: 21
+    w: 18
+    x: 18
+    y: 12
   - h: 8
     properties:
       chartSlug: cumulative-pages-read-by-language-over-time
-      title: Cumulative pages read by language over time
+      title: Cumulative pages by language
     tileSlug: cumulative-pages-read-by-language-over-time
     type: saved_chart
-    w: 36
+    w: 24
     x: 0
-    y: 29
-  - h: 11
+    y: 20
+  - h: 8
+    properties:
+      chartSlug: total-pages-read-by-language
+      title: All-time pages by language
+    tileSlug: total-pages-read-by-language
+    type: saved_chart
+    w: 12
+    x: 24
+    y: 20
+  - h: 10
     properties:
       chartSlug: top-authors-by-pages
-      title: Top authors by pages
+      title: Top 20 authors by pages
     tileSlug: top-authors-by-pages
     type: saved_chart
-    w: 36
+    w: 18
     x: 0
-    y: 37
+    y: 28
+  - h: 10
+    properties:
+      chartSlug: books-read-by-year-and-language
+      title: Books read by year
+    tileSlug: books-read-by-year-and-language
+    type: saved_chart
+    w: 18
+    x: 18
+    y: 28
 version: 1

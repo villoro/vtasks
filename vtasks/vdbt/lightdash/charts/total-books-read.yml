@@ -11,7 +11,7 @@ metricQuery:
   dimensions: []
   exploreName: marts_books__read
   filters: {}
-  limit: 5000
+  limit: 1
   metricOverrides: {}
   metrics:
     - marts_books__read_books_read

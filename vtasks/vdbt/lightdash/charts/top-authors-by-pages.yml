@@ -4,16 +4,19 @@ chartConfig:
       legend:
         show: false
       series:
-        - encode:
+        - color: '#34495E'
+          encode:
             xRef:
               field: marts_books__read_author
             yRef:
               field: marts_books__read_pages_read
           type: bar
+      xAxis:
+        - inverse: true
     layout:
       flipAxes: true
-      showGridX: false
-      showGridY: true
+      showGridX: true
+      showGridY: false
       showIncompletePeriod: true
       xField: marts_books__read_author
       yField:
@@ -28,7 +31,7 @@ metricQuery:
     - marts_books__read_author
   exploreName: marts_books__read
   filters: {}
-  limit: 25
+  limit: 20
   metricOverrides: {}
   metrics:
     - marts_books__read_pages_read
