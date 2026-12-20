@@ -169,9 +169,10 @@ Things that fail silently (lint passes, the chart is just wrong):
 - A chart used in two tabs of a dashboard needs a different `tileSlug` in each tile.
 - **Sankey charts have no color options.** Nodes take the colors of the chart's palette by column (column 0 the
   first color, column 1 the second...) and every link takes the color of its source node. A palette is an
-  organization object (Settings > Appearance, admins only) and chart YAML can't reference one. Assign it to the chart
-  once in the UI or with the API (`PATCH /api/v1/saved/<chart uuid>` with `colorPaletteUuid`): `upload --force` keeps
-  it. Expensor's "Where the money goes" uses the palette **Expensor flows**: grey 300 `#C4C4C4` (income categories),
+  organization object (admins only), so palettes are code in the `vnas` repo (`stacks/lightdash/palettes.json`,
+  created by its `post-deploy.sh`), and chart YAML can't reference one. Assign it to the chart once in the UI or with
+  the API (`PATCH /api/v1/saved/<chart uuid>` with `colorPaletteUuid`, a developer can): `upload --force` keeps it.
+  Redo it if the chart is ever deleted and created again. Expensor's "Where the money goes" uses the palette **Expensor flows**: grey 300 `#C4C4C4` (income categories),
   green 500 `#22C55E` (Incomes), red 500 `#FF5722` (Expenses and Savings), red 200 `#FFBDA8` (expense categories).
 - Additional dimensions (`meta.additional_dimensions`) get the field id `<table>_<name>`.
 - "The last N periods, including the current one": an `or` group of `inThePast` N-1 (`completed: true`) and
