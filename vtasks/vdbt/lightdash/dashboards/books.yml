@@ -1,7 +1,25 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
 contentType: dashboard
 description: How much I read over time, and in which languages
 filters:
-  dimensions: []
+  dimensions:
+    - disabled: false
+      label: Language
+      operator: equals
+      required: false
+      target:
+        fieldId: marts_books__read_language
+        tableName: marts_books__read
+      tileTargets:
+        cumulative-pages-read-by-language-over-time:
+          fieldId: marts_books__monthly_by_language_trends_language
+          tableName: marts_books__monthly_by_language_trends
+        trend-of-pages-read-by-month-and-language:
+          fieldId: marts_books__monthly_by_language_trends_language
+          tableName: marts_books__monthly_by_language_trends
+      values: []
   metrics: []
   tableCalculations: []
 name: Books
