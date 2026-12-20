@@ -4,7 +4,7 @@ chartConfig:
       legend:
         show: true
       series:
-        - color: '#B71C1C'
+        - color: '#FFDCD1'
           encode:
             xRef:
               field: marts_expensor__monthly_trends_month_of_year
@@ -12,11 +12,11 @@ chartConfig:
               field: marts_expensor__monthly_trends_sum_trend_eur
               pivotValues:
                 - field: marts_expensor__monthly_trends_calendar_years_ago
-                  value: '0'
-          name: This year
+                  value: '9'
+          name: 9 years ago
           showSymbol: false
           type: line
-        - color: '#D32F2F'
+        - color: '#FFCCBC'
           encode:
             xRef:
               field: marts_expensor__monthly_trends_month_of_year
@@ -24,11 +24,11 @@ chartConfig:
               field: marts_expensor__monthly_trends_sum_trend_eur
               pivotValues:
                 - field: marts_expensor__monthly_trends_calendar_years_ago
-                  value: '1'
-          name: Last year
+                  value: '8'
+          name: 8 years ago
           showSymbol: false
           type: line
-        - color: '#F44336'
+        - color: '#FFBDA8'
           encode:
             xRef:
               field: marts_expensor__monthly_trends_month_of_year
@@ -36,11 +36,11 @@ chartConfig:
               field: marts_expensor__monthly_trends_sum_trend_eur
               pivotValues:
                 - field: marts_expensor__monthly_trends_calendar_years_ago
-                  value: '2'
-          name: 2 years ago
+                  value: '7'
+          name: 7 years ago
           showSymbol: false
           type: line
-        - color: '#E57373'
+        - color: '#FFAB91'
           encode:
             xRef:
               field: marts_expensor__monthly_trends_month_of_year
@@ -48,11 +48,23 @@ chartConfig:
               field: marts_expensor__monthly_trends_sum_trend_eur
               pivotValues:
                 - field: marts_expensor__monthly_trends_calendar_years_ago
-                  value: '3'
-          name: 3 years ago
+                  value: '6'
+          name: 6 years ago
           showSymbol: false
           type: line
-        - color: '#FFCDD2'
+        - color: '#FF997A'
+          encode:
+            xRef:
+              field: marts_expensor__monthly_trends_month_of_year
+            yRef:
+              field: marts_expensor__monthly_trends_sum_trend_eur
+              pivotValues:
+                - field: marts_expensor__monthly_trends_calendar_years_ago
+                  value: '5'
+          name: 5 years ago
+          showSymbol: false
+          type: line
+        - color: '#FF8864'
           encode:
             xRef:
               field: marts_expensor__monthly_trends_month_of_year
@@ -64,6 +76,54 @@ chartConfig:
           name: 4 years ago
           showSymbol: false
           type: line
+        - color: '#FF764D'
+          encode:
+            xRef:
+              field: marts_expensor__monthly_trends_month_of_year
+            yRef:
+              field: marts_expensor__monthly_trends_sum_trend_eur
+              pivotValues:
+                - field: marts_expensor__monthly_trends_calendar_years_ago
+                  value: '3'
+          name: 3 years ago
+          showSymbol: false
+          type: line
+        - color: '#FF6638'
+          encode:
+            xRef:
+              field: marts_expensor__monthly_trends_month_of_year
+            yRef:
+              field: marts_expensor__monthly_trends_sum_trend_eur
+              pivotValues:
+                - field: marts_expensor__monthly_trends_calendar_years_ago
+                  value: '2'
+          name: 2 years ago
+          showSymbol: false
+          type: line
+        - color: '#FF5722'
+          encode:
+            xRef:
+              field: marts_expensor__monthly_trends_month_of_year
+            yRef:
+              field: marts_expensor__monthly_trends_sum_trend_eur
+              pivotValues:
+                - field: marts_expensor__monthly_trends_calendar_years_ago
+                  value: '1'
+          name: Last year
+          showSymbol: false
+          type: line
+        - color: '#AD2800'
+          encode:
+            xRef:
+              field: marts_expensor__monthly_trends_month_of_year
+            yRef:
+              field: marts_expensor__monthly_trends_sum_trend_eur
+              pivotValues:
+                - field: marts_expensor__monthly_trends_calendar_years_ago
+                  value: '0'
+          name: This year
+          showSymbol: true
+          type: line
     layout:
       flipAxes: false
       showGridX: false
@@ -74,7 +134,7 @@ chartConfig:
         - marts_expensor__monthly_trends_sum_trend_eur
   type: cartesian
 contentType: chart
-description: 'Smoothed expenses by month of the year: one line per year, the current one darkest'
+description: 'Smoothed expenses by month of the year: one line per year, the current one darkest and on top'
 metricQuery:
   additionalMetrics: []
   customDimensions: []
@@ -91,12 +151,12 @@ metricQuery:
             fieldId: marts_expensor__monthly_trends_category
           values:
             - expenses
-        - id: 47e70bf5-b1c5-56e8-95d0-9c33ff7864c1
+        - id: 3d382b4a-94e6-5835-8542-906d25557688
           operator: lessThanOrEqual
           target:
             fieldId: marts_expensor__monthly_trends_calendar_years_ago
           values:
-            - 4
+            - 9
   limit: 5000
   metricOverrides: {}
   metrics:
@@ -106,7 +166,7 @@ metricQuery:
       fieldId: marts_expensor__monthly_trends_month_of_year
   tableCalculations: []
   timezone: project_timezone
-name: Expenses trend, this year vs the 4 before
+name: Expenses trend, this year vs the 9 before
 pivotConfig:
   columns:
     - marts_expensor__monthly_trends_calendar_years_ago

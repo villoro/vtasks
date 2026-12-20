@@ -195,20 +195,20 @@ tiles:
     w: 12
     x: 24
     y: 10
-  - h: 8
+  - h: 10
     properties:
       chartSlug: last-year-monthly-expenses-by-category
-      title: Expenses trend, this year vs the 4 before
+      title: Expenses trend, this year vs the 9 before
     tabUuid: b243d126-3711-5579-8f99-c7263a2ee24b
     tileSlug: last-year-monthly-expenses-by-category
     type: saved_chart
     w: 18
     x: 0
     y: 20
-  - h: 8
+  - h: 10
     properties:
       chartSlug: yearly-income-trend
-      title: Incomes trend, this year vs the 4 before
+      title: Incomes trend, this year vs the 9 before
     tabUuid: b243d126-3711-5579-8f99-c7263a2ee24b
     tileSlug: yearly-income-trend
     type: saved_chart
@@ -224,7 +224,7 @@ tiles:
     type: saved_chart
     w: 36
     x: 0
-    y: 28
+    y: 30
   - h: 9
     properties:
       chartSlug: incomes-by-year-and-category
@@ -234,7 +234,7 @@ tiles:
     type: saved_chart
     w: 24
     x: 0
-    y: 36
+    y: 38
   - h: 9
     properties:
       chartSlug: incomes-by-category-last-12-months
@@ -244,7 +244,7 @@ tiles:
     type: saved_chart
     w: 12
     x: 24
-    y: 36
+    y: 38
   - h: 8
     properties:
       chartSlug: salary-by-month
@@ -254,7 +254,7 @@ tiles:
     type: saved_chart
     w: 36
     x: 0
-    y: 45
+    y: 47
   - h: 3
     properties:
       chartSlug: total-worth-trend

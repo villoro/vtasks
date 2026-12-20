@@ -156,7 +156,11 @@ light grey (`#D4D4D4`), the trend has the calendar color.
 Things that fail silently (lint passes, the chart is just wrong):
 
 - **`layout.yField` must list every metric the series draw**, otherwise only the first one is drawn.
-- Series take `name`, `stack`, `areaStyle`, `showSymbol` and `smooth`, but not `lineStyle` or `step`.
+- Series take `name`, `stack`, `areaStyle`, `showSymbol` and `smooth`, but not `lineStyle` or `step`: there is no
+  line width. To highlight one line (the current year), show its points (`showSymbol: true`) and give it a shade far
+  from the rest.
+- **Series are drawn in the order they are listed**, the last one on top (also the legend order). Put the ones that
+  matter most last (year over year: the oldest first, so newer years cover older ones).
 - **Pivoted charts ignore metric sorts and limits** (the groups come out alphabetically). For a top N, use one series
   and put the group in a dimension instead (Fra Work's `studio_project`).
 - **Stacked areas break on missing rows**: a group without a row in some month becomes a null and the stack jumps.
