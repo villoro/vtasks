@@ -4,9 +4,7 @@ chartConfig:
       legend:
         show: true
       series:
-        - areaStyle:
-            opacity: 0.15
-          color: '#000000'
+        - color: '#000000'
           encode:
             xRef:
               field: marts_expensor__monthly_kpis_month_date_month

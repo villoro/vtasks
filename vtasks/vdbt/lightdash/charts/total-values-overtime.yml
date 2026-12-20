@@ -28,7 +28,7 @@ chartConfig:
               field: marts_expensor__monthly_kpis_sum_total_worth_eur
           showSymbol: false
           type: line
-        - color: '#795548'
+        - color: '#2326EB'
           encode:
             xRef:
               field: marts_expensor__monthly_kpis_month_date_month
@@ -36,7 +36,7 @@ chartConfig:
               field: marts_expensor__monthly_kpis_sum_financial_worth_eur
           showSymbol: false
           type: line
-        - color: '#F390C2'
+        - color: '#F06BAD'
           encode:
             xRef:
               field: marts_expensor__monthly_kpis_month_date_month
@@ -44,7 +44,7 @@ chartConfig:
               field: marts_expensor__monthly_kpis_sum_invested_eur
           showSymbol: false
           type: line
-        - color: '#34495E'
+        - color: '#0C6E63'
           encode:
             xRef:
               field: marts_expensor__monthly_kpis_month_date_month
@@ -52,7 +52,7 @@ chartConfig:
               field: marts_expensor__monthly_kpis_sum_home_equity_eur
           showSymbol: false
           type: line
-        - color: '#A0B5CA'
+        - color: '#91F3E8'
           encode:
             xRef:
               field: marts_expensor__monthly_kpis_month_date_month
@@ -100,7 +100,7 @@ metricQuery:
       fieldId: marts_expensor__monthly_kpis_month_date_month
   tableCalculations: []
   timezone: project_timezone
-name: Total values over time
+name: Earned and spent vs worth
 slug: total-values-overtime
 spaceSlug: expensor
 tableConfig:

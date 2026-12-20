@@ -25,7 +25,7 @@ chartConfig:
           stack: worth
           type: line
         - areaStyle: {}
-          color: '#34495E'
+          color: '#0C6E63'
           encode:
             xRef:
               field: marts_expensor__monthly_kpis_month_date_month
@@ -33,14 +33,6 @@ chartConfig:
               field: marts_expensor__monthly_kpis_sum_home_equity_eur
           showSymbol: false
           stack: worth
-          type: line
-        - color: '#F390C2'
-          encode:
-            xRef:
-              field: marts_expensor__monthly_kpis_month_date_month
-            yRef:
-              field: marts_expensor__monthly_kpis_sum_invested_eur
-          showSymbol: false
           type: line
     layout:
       flipAxes: false
@@ -52,10 +44,9 @@ chartConfig:
         - marts_expensor__monthly_kpis_sum_liquid_eur
         - marts_expensor__monthly_kpis_sum_investments_eur
         - marts_expensor__monthly_kpis_sum_home_equity_eur
-        - marts_expensor__monthly_kpis_sum_invested_eur
   type: cartesian
 contentType: chart
-description: Liquid, investments and home equity (stacked), and the money put into the investments (dashed)
+description: Liquid, investments and home equity (stacked)
 metricQuery:
   additionalMetrics: []
   customDimensions: []
@@ -69,7 +60,6 @@ metricQuery:
     - marts_expensor__monthly_kpis_sum_liquid_eur
     - marts_expensor__monthly_kpis_sum_investments_eur
     - marts_expensor__monthly_kpis_sum_home_equity_eur
-    - marts_expensor__monthly_kpis_sum_invested_eur
   sorts:
     - descending: false
       fieldId: marts_expensor__monthly_kpis_month_date_month
@@ -84,7 +74,6 @@ tableConfig:
     - marts_expensor__monthly_kpis_sum_liquid_eur
     - marts_expensor__monthly_kpis_sum_investments_eur
     - marts_expensor__monthly_kpis_sum_home_equity_eur
-    - marts_expensor__monthly_kpis_sum_invested_eur
 tableName: marts_expensor__monthly_kpis
 verification: null
 version: 1

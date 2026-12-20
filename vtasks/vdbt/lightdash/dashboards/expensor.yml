@@ -125,36 +125,6 @@ tiles:
     w: 6
     x: 30
     y: 0
-  - h: 9
-    properties:
-      chartSlug: expenses-and-incomes-trends-by-month
-      title: Incomes, expenses and result by month
-    tabUuid: 0d8ac282-943b-5cb2-904f-d9ffc35e9a89
-    tileSlug: expenses-and-incomes-trends-by-month
-    type: saved_chart
-    w: 36
-    x: 0
-    y: 3
-  - h: 9
-    properties:
-      chartSlug: expenses-vs-incomes-by-year
-      title: By year
-    tabUuid: 0d8ac282-943b-5cb2-904f-d9ffc35e9a89
-    tileSlug: expenses-vs-incomes-by-year
-    type: saved_chart
-    w: 18
-    x: 0
-    y: 12
-  - h: 9
-    properties:
-      chartSlug: expensor-total-worth
-      title: Total worth
-    tabUuid: 0d8ac282-943b-5cb2-904f-d9ffc35e9a89
-    tileSlug: expensor-total-worth
-    type: saved_chart
-    w: 18
-    x: 18
-    y: 12
   - h: 10
     properties:
       chartSlug: total-values-overtime
@@ -164,7 +134,37 @@ tiles:
     type: saved_chart
     w: 36
     x: 0
-    y: 21
+    y: 3
+  - h: 9
+    properties:
+      chartSlug: expenses-and-incomes-trends-by-month
+      title: Incomes, expenses and result by month
+    tabUuid: 0d8ac282-943b-5cb2-904f-d9ffc35e9a89
+    tileSlug: expenses-and-incomes-trends-by-month
+    type: saved_chart
+    w: 36
+    x: 0
+    y: 13
+  - h: 9
+    properties:
+      chartSlug: expenses-vs-incomes-by-year
+      title: By year
+    tabUuid: 0d8ac282-943b-5cb2-904f-d9ffc35e9a89
+    tileSlug: expenses-vs-incomes-by-year
+    type: saved_chart
+    w: 18
+    x: 0
+    y: 22
+  - h: 9
+    properties:
+      chartSlug: expensor-total-worth
+      title: Total worth
+    tabUuid: 0d8ac282-943b-5cb2-904f-d9ffc35e9a89
+    tileSlug: expensor-total-worth
+    type: saved_chart
+    w: 18
+    x: 18
+    y: 22
   - h: 10
     properties:
       chartSlug: expenses-trend-by-month-and-category

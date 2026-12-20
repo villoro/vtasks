@@ -129,6 +129,17 @@ models:
           sql: ${TABLE}.fire_years
           label: FIRE years
           round: 1
+        # The same ratios with the expenses of the month instead of the trend (noisy, drawn light behind the trend)
+        survival_months_period:
+          type: number
+          sql: ${sum_liquid_eur} / NULLIF(${sum_expenses_eur}, 0)
+          label: Survival months (month)
+          round: 1
+        fire_years_period:
+          type: number
+          sql: (${sum_liquid_eur} + ${sum_investments_eur}) / NULLIF(12 * ${sum_expenses_eur}, 0)
+          label: FIRE years (month)
+          round: 1
         sum_passive_income_3_eur:
           type: sum
           sql: ${TABLE}.passive_income_3_eur

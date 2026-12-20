@@ -4,9 +4,15 @@ chartConfig:
       legend:
         show: true
       series:
-        - areaStyle:
-            opacity: 0.3
-          color: '#3B82F6'
+        - color: '#B1CEFB'
+          encode:
+            xRef:
+              field: marts_expensor__monthly_kpis_month_date_month
+            yRef:
+              field: marts_expensor__monthly_kpis_survival_months_period
+          showSymbol: false
+          type: line
+        - color: '#3B82F6'
           encode:
             xRef:
               field: marts_expensor__monthly_kpis_month_date_month
@@ -21,10 +27,11 @@ chartConfig:
       showIncompletePeriod: true
       xField: marts_expensor__monthly_kpis_month_date_month
       yField:
+        - marts_expensor__monthly_kpis_survival_months_period
         - marts_expensor__monthly_kpis_avg_survival_months
   type: cartesian
 contentType: chart
-description: Months the liquid lasts at the expenses trend of each month
+description: Months the liquid lasts at the expenses of each month (light) and at the trend (strong)
 metricQuery:
   additionalMetrics: []
   customDimensions: []
@@ -42,6 +49,7 @@ metricQuery:
   limit: 5000
   metricOverrides: {}
   metrics:
+    - marts_expensor__monthly_kpis_survival_months_period
     - marts_expensor__monthly_kpis_avg_survival_months
   sorts:
     - descending: false
@@ -54,6 +62,7 @@ spaceSlug: expensor
 tableConfig:
   columnOrder:
     - marts_expensor__monthly_kpis_month_date_month
+    - marts_expensor__monthly_kpis_survival_months_period
     - marts_expensor__monthly_kpis_avg_survival_months
 tableName: marts_expensor__monthly_kpis
 verification: null
