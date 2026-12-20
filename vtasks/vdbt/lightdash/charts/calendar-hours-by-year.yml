@@ -4,84 +4,7 @@ chartConfig:
       legend:
         show: true
       series:
-        - color: '#227FD2'
-          encode:
-            xRef:
-              field: marts_gcal__daily_stats_start_day_year
-            yRef:
-              field: marts_gcal__daily_stats_sum_hours
-              pivotValues:
-                - field: marts_gcal__daily_stats_calendar_name
-                  value: 31_Leisure
-          showSymbol: false
-          type: line
-        - color: '#E75454'
-          encode:
-            xRef:
-              field: marts_gcal__daily_stats_start_day_year
-            yRef:
-              field: marts_gcal__daily_stats_sum_hours
-              pivotValues:
-                - field: marts_gcal__daily_stats_calendar_name
-                  value: 11_Paid work
-          showSymbol: false
-          type: line
-        - color: '#509EE3'
-          encode:
-            xRef:
-              field: marts_gcal__daily_stats_start_day_year
-            yRef:
-              field: marts_gcal__daily_stats_sum_hours
-              pivotValues:
-                - field: marts_gcal__daily_stats_calendar_name
-                  value: 32_Videogames
-          showSymbol: false
-          type: line
-        - color: '#A989C5'
-          encode:
-            xRef:
-              field: marts_gcal__daily_stats_start_day_year
-            yRef:
-              field: marts_gcal__daily_stats_sum_hours
-              pivotValues:
-                - field: marts_gcal__daily_stats_calendar_name
-                  value: 34_Books
-          showSymbol: false
-          type: line
-        - color: '#F7C41F'
-          encode:
-            xRef:
-              field: marts_gcal__daily_stats_start_day_year
-            yRef:
-              field: marts_gcal__daily_stats_sum_hours
-              pivotValues:
-                - field: marts_gcal__daily_stats_calendar_name
-                  value: 51_Exams
-          showSymbol: false
-          type: line
-        - color: '#88BF4D'
-          encode:
-            xRef:
-              field: marts_gcal__daily_stats_start_day_year
-            yRef:
-              field: marts_gcal__daily_stats_sum_hours
-              pivotValues:
-                - field: marts_gcal__daily_stats_calendar_name
-                  value: 23_Study
-          showSymbol: false
-          type: line
-        - color: '#A7D07C'
-          encode:
-            xRef:
-              field: marts_gcal__daily_stats_start_day_year
-            yRef:
-              field: marts_gcal__daily_stats_sum_hours
-              pivotValues:
-                - field: marts_gcal__daily_stats_calendar_name
-                  value: 22_Practices
-          showSymbol: false
-          type: line
-        - color: '#ED8535'
+        - color: '#F09300'
           encode:
             xRef:
               field: marts_gcal__daily_stats_start_day_year
@@ -90,9 +13,9 @@ chartConfig:
               pivotValues:
                 - field: marts_gcal__daily_stats_calendar_name
                   value: 05_Sport
-          showSymbol: false
-          type: line
-        - color: '#87BCEC'
+          stack: stack
+          type: bar
+        - color: '#D50000'
           encode:
             xRef:
               field: marts_gcal__daily_stats_start_day_year
@@ -100,43 +23,10 @@ chartConfig:
               field: marts_gcal__daily_stats_sum_hours
               pivotValues:
                 - field: marts_gcal__daily_stats_calendar_name
-                  value: 33_TV
-          showSymbol: false
-          type: line
-        - color: '#51528D'
-          encode:
-            xRef:
-              field: marts_gcal__daily_stats_start_day_year
-            yRef:
-              field: marts_gcal__daily_stats_sum_hours
-              pivotValues:
-                - field: marts_gcal__daily_stats_calendar_name
-                  value: villoro7
-          showSymbol: false
-          type: line
-        - color: '#F3F3F4'
-          encode:
-            xRef:
-              field: marts_gcal__daily_stats_start_day_year
-            yRef:
-              field: marts_gcal__daily_stats_sum_hours
-              pivotValues:
-                - field: marts_gcal__daily_stats_calendar_name
-                  value: 71_Other
-          showSymbol: false
-          type: line
-        - color: '#8A5EB0'
-          encode:
-            xRef:
-              field: marts_gcal__daily_stats_start_day_year
-            yRef:
-              field: marts_gcal__daily_stats_sum_hours
-              pivotValues:
-                - field: marts_gcal__daily_stats_calendar_name
-                  value: 41_CP
-          showSymbol: false
-          type: line
-        - color: '#EF8C8C'
+                  value: 11_Paid work
+          stack: stack
+          type: bar
+        - color: '#F06292'
           encode:
             xRef:
               field: marts_gcal__daily_stats_start_day_year
@@ -145,9 +35,9 @@ chartConfig:
               pivotValues:
                 - field: marts_gcal__daily_stats_calendar_name
                   value: 12_Work
-          showSymbol: false
-          type: line
-        - color: '#689636'
+          stack: stack
+          type: bar
+        - color: '#0B8043'
           encode:
             xRef:
               field: marts_gcal__daily_stats_start_day_year
@@ -156,9 +46,108 @@ chartConfig:
               pivotValues:
                 - field: marts_gcal__daily_stats_calendar_name
                   value: 21_Class
-          showSymbol: false
-          type: line
-        - color: '#DCDFE0'
+          stack: stack
+          type: bar
+        - color: '#33B679'
+          encode:
+            xRef:
+              field: marts_gcal__daily_stats_start_day_year
+            yRef:
+              field: marts_gcal__daily_stats_sum_hours
+              pivotValues:
+                - field: marts_gcal__daily_stats_calendar_name
+                  value: 22_Practices
+          stack: stack
+          type: bar
+        - color: '#7CB342'
+          encode:
+            xRef:
+              field: marts_gcal__daily_stats_start_day_year
+            yRef:
+              field: marts_gcal__daily_stats_sum_hours
+              pivotValues:
+                - field: marts_gcal__daily_stats_calendar_name
+                  value: 23_Study
+          stack: stack
+          type: bar
+        - color: '#3F51B5'
+          encode:
+            xRef:
+              field: marts_gcal__daily_stats_start_day_year
+            yRef:
+              field: marts_gcal__daily_stats_sum_hours
+              pivotValues:
+                - field: marts_gcal__daily_stats_calendar_name
+                  value: 31_Leisure
+          stack: stack
+          type: bar
+        - color: '#039BE5'
+          encode:
+            xRef:
+              field: marts_gcal__daily_stats_start_day_year
+            yRef:
+              field: marts_gcal__daily_stats_sum_hours
+              pivotValues:
+                - field: marts_gcal__daily_stats_calendar_name
+                  value: 32_Videogames
+          stack: stack
+          type: bar
+        - color: '#7986CB'
+          encode:
+            xRef:
+              field: marts_gcal__daily_stats_start_day_year
+            yRef:
+              field: marts_gcal__daily_stats_sum_hours
+              pivotValues:
+                - field: marts_gcal__daily_stats_calendar_name
+                  value: 33_TV
+          stack: stack
+          type: bar
+        - color: '#B39DDB'
+          encode:
+            xRef:
+              field: marts_gcal__daily_stats_start_day_year
+            yRef:
+              field: marts_gcal__daily_stats_sum_hours
+              pivotValues:
+                - field: marts_gcal__daily_stats_calendar_name
+                  value: 34_Books
+          stack: stack
+          type: bar
+        - color: '#8E24AA'
+          encode:
+            xRef:
+              field: marts_gcal__daily_stats_start_day_year
+            yRef:
+              field: marts_gcal__daily_stats_sum_hours
+              pivotValues:
+                - field: marts_gcal__daily_stats_calendar_name
+                  value: 41_CP
+          stack: stack
+          type: bar
+        - color: '#E4C441'
+          encode:
+            xRef:
+              field: marts_gcal__daily_stats_start_day_year
+            yRef:
+              field: marts_gcal__daily_stats_sum_hours
+              pivotValues:
+                - field: marts_gcal__daily_stats_calendar_name
+                  value: 51_Exams
+          stack: stack
+          type: bar
+        - color: '#C4C4C4'
+          encode:
+            xRef:
+              field: marts_gcal__daily_stats_start_day_year
+            yRef:
+              field: marts_gcal__daily_stats_sum_hours
+              pivotValues:
+                - field: marts_gcal__daily_stats_calendar_name
+                  value: 71_Other
+          stack: stack
+          type: bar
+        - color: '#795548'
           encode:
             xRef:
               field: marts_gcal__daily_stats_start_day_year
@@ -167,35 +156,42 @@ chartConfig:
               pivotValues:
                 - field: marts_gcal__daily_stats_calendar_name
                   value: 72_Meetings
-          showSymbol: false
-          type: line
+          stack: stack
+          type: bar
     layout:
       flipAxes: false
       showGridX: false
       showGridY: true
       showIncompletePeriod: true
+      stack: stack
       xField: marts_gcal__daily_stats_start_day_year
       yField:
         - marts_gcal__daily_stats_sum_hours
   type: cartesian
 contentType: chart
-description: null
+description: Hours logged each year, by calendar
 metricQuery:
   additionalMetrics: []
   customDimensions: []
   dimensions:
-    - marts_gcal__daily_stats_calendar_name
     - marts_gcal__daily_stats_start_day_year
+    - marts_gcal__daily_stats_calendar_name
   exploreName: marts_gcal__daily_stats
   filters:
     dimensions:
       and:
-        - id: 0e4b51fb-1f0f-5d04-b93b-7431e96aca3c
+        - id: d0ad89e8-1042-56bb-997f-a67f2b745799
           operator: equals
           target:
             fieldId: marts_gcal__daily_stats_is_personal
           values:
             - true
+        - id: cf15dc28-c5b2-5eb0-9d2f-e6f7be4e43b4
+          operator: notEquals
+          target:
+            fieldId: marts_gcal__daily_stats_calendar_name
+          values:
+            - villoro7
   limit: 5000
   metricOverrides: {}
   metrics:
@@ -213,8 +209,8 @@ slug: calendar-hours-by-year
 spaceSlug: calendar
 tableConfig:
   columnOrder:
-    - marts_gcal__daily_stats_calendar_name
     - marts_gcal__daily_stats_start_day_year
+    - marts_gcal__daily_stats_calendar_name
     - marts_gcal__daily_stats_sum_hours
 tableName: marts_gcal__daily_stats
 verification: null

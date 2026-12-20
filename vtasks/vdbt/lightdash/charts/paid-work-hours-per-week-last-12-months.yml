@@ -1,0 +1,50 @@
+chartConfig:
+  config:
+    comparisonFormat: percentage
+    comparisonLabel: vs previous 12 months
+    selectedField: marts_gcal__weekly_work_trends_avg_hours
+    showBigNumberLabel: false
+    showComparison: true
+  type: big_number
+contentType: chart
+description: Average hours per week in 11_Paid work over the last 52 closed weeks, compared with the 52 weeks before
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - marts_gcal__weekly_work_trends_blocks_of_52_weeks_ago
+  exploreName: marts_gcal__weekly_work_trends
+  filters:
+    dimensions:
+      and:
+        - id: e127f3a9-a59a-5e84-a9d1-0a4e1c2b5210
+          operator: equals
+          target:
+            fieldId: marts_gcal__weekly_work_trends_calendar_name
+          values:
+            - 11_Paid work
+        - id: 3895df74-4a11-54c7-af3d-003e09363b24
+          operator: lessThanOrEqual
+          target:
+            fieldId: marts_gcal__weekly_work_trends_blocks_of_52_weeks_ago
+          values:
+            - 1
+  limit: 2
+  metricOverrides: {}
+  metrics:
+    - marts_gcal__weekly_work_trends_avg_hours
+  sorts:
+    - descending: false
+      fieldId: marts_gcal__weekly_work_trends_blocks_of_52_weeks_ago
+  tableCalculations: []
+  timezone: project_timezone
+name: Paid work hours per week, last 12 months
+slug: paid-work-hours-per-week-last-12-months
+spaceSlug: calendar
+tableConfig:
+  columnOrder:
+    - marts_gcal__weekly_work_trends_blocks_of_52_weeks_ago
+    - marts_gcal__weekly_work_trends_avg_hours
+tableName: marts_gcal__weekly_work_trends
+verification: null
+version: 1

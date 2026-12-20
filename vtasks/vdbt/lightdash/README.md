@@ -86,6 +86,34 @@ it outside the repo when needed: `scripts/lightdash/cli.sh install-skills --path
 | Books | Italiano | amber 500 | `#FFC107` |
 | Any | Total | grey 900 | `#1F1F1F` |
 
+**Calendar** is the exception: it uses the Google Calendar default colors of each calendar, so the dashboard looks
+like the calendar itself. Where two related calendars look alike, the second one moves to a far-apart color of the same
+family (marked with *). Series follow the calendar list order (by prefix), the first one at the bottom of stacks and
+first in legends. The main calendar (`villoro7`) is left out of every chart. Raw weekly hours behind a trend line are
+light grey (`#D4D4D4`), the trend has the calendar color.
+
+| Calendar | Hex |
+|----------|-----------|
+| 05_Sport | `#F09300` |
+| 11_Paid work | `#D50000` |
+| 12_Work * | `#F06292` |
+| 21_Class | `#0B8043` |
+| 22_Practices | `#33B679` |
+| 23_Study | `#7CB342` |
+| 31_Leisure | `#3F51B5` |
+| 32_Videogames * | `#039BE5` |
+| 33_TV | `#7986CB` |
+| 34_Books | `#B39DDB` |
+| 41_CP * | `#8E24AA` |
+| 51_Exams | `#E4C441` |
+| 71_Other | `#C4C4C4` |
+| 72_Meetings * | `#795548` |
+
+- **Series order**: with time on the axis, put the less common series at the bottom of stacks (Books: Italiano,
+  Català, Español, English from bottom to top). The first pivot value is the bottom of the stack.
+- **Dashboard config**: set `isDateZoomDisabled: true` (yearly charts look broken at a lower grain) and add filters
+  with `tileTargets` for tiles that use other explores (`false` excludes a tile). Use tabs for separate pages.
+
 ## Differences from the Metabase dashboards
 
 - Smartscalars (big numbers with a comparison) compare the latest period with the previous one, but the "N periods

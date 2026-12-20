@@ -4,92 +4,8 @@ chartConfig:
       legend:
         show: true
       series:
-        - areaStyle: {}
-          color: '#227FD2'
-          encode:
-            xRef:
-              field: marts_gcal__monthly_trends_month_date_month
-            yRef:
-              field: marts_gcal__monthly_trends_sum_trend_hours
-              pivotValues:
-                - field: marts_gcal__monthly_trends_calendar_name
-                  value: 31_Leisure
-          stack: stack
-          type: line
-        - areaStyle: {}
-          color: '#E75454'
-          encode:
-            xRef:
-              field: marts_gcal__monthly_trends_month_date_month
-            yRef:
-              field: marts_gcal__monthly_trends_sum_trend_hours
-              pivotValues:
-                - field: marts_gcal__monthly_trends_calendar_name
-                  value: 11_Paid work
-          stack: stack
-          type: line
-        - areaStyle: {}
-          color: '#509EE3'
-          encode:
-            xRef:
-              field: marts_gcal__monthly_trends_month_date_month
-            yRef:
-              field: marts_gcal__monthly_trends_sum_trend_hours
-              pivotValues:
-                - field: marts_gcal__monthly_trends_calendar_name
-                  value: 32_Videogames
-          stack: stack
-          type: line
-        - areaStyle: {}
-          color: '#A989C5'
-          encode:
-            xRef:
-              field: marts_gcal__monthly_trends_month_date_month
-            yRef:
-              field: marts_gcal__monthly_trends_sum_trend_hours
-              pivotValues:
-                - field: marts_gcal__monthly_trends_calendar_name
-                  value: 34_Books
-          stack: stack
-          type: line
-        - areaStyle: {}
-          color: '#F7C41F'
-          encode:
-            xRef:
-              field: marts_gcal__monthly_trends_month_date_month
-            yRef:
-              field: marts_gcal__monthly_trends_sum_trend_hours
-              pivotValues:
-                - field: marts_gcal__monthly_trends_calendar_name
-                  value: 51_Exams
-          stack: stack
-          type: line
-        - areaStyle: {}
-          color: '#88BF4D'
-          encode:
-            xRef:
-              field: marts_gcal__monthly_trends_month_date_month
-            yRef:
-              field: marts_gcal__monthly_trends_sum_trend_hours
-              pivotValues:
-                - field: marts_gcal__monthly_trends_calendar_name
-                  value: 23_Study
-          stack: stack
-          type: line
-        - areaStyle: {}
-          color: '#A7D07C'
-          encode:
-            xRef:
-              field: marts_gcal__monthly_trends_month_date_month
-            yRef:
-              field: marts_gcal__monthly_trends_sum_trend_hours
-              pivotValues:
-                - field: marts_gcal__monthly_trends_calendar_name
-                  value: 22_Practices
-          stack: stack
-          type: line
-        - areaStyle: {}
-          color: '#ED8535'
+        - areaStyle: &id001 {}
+          color: '#F09300'
           encode:
             xRef:
               field: marts_gcal__monthly_trends_month_date_month
@@ -98,10 +14,11 @@ chartConfig:
               pivotValues:
                 - field: marts_gcal__monthly_trends_calendar_name
                   value: 05_Sport
+          showSymbol: false
           stack: stack
           type: line
-        - areaStyle: {}
-          color: '#87BCEC'
+        - areaStyle: *id001
+          color: '#D50000'
           encode:
             xRef:
               field: marts_gcal__monthly_trends_month_date_month
@@ -109,35 +26,12 @@ chartConfig:
               field: marts_gcal__monthly_trends_sum_trend_hours
               pivotValues:
                 - field: marts_gcal__monthly_trends_calendar_name
-                  value: 33_TV
+                  value: 11_Paid work
+          showSymbol: false
           stack: stack
           type: line
-        - areaStyle: {}
-          color: '#F3F3F4'
-          encode:
-            xRef:
-              field: marts_gcal__monthly_trends_month_date_month
-            yRef:
-              field: marts_gcal__monthly_trends_sum_trend_hours
-              pivotValues:
-                - field: marts_gcal__monthly_trends_calendar_name
-                  value: 71_Other
-          stack: stack
-          type: line
-        - areaStyle: {}
-          color: '#8A5EB0'
-          encode:
-            xRef:
-              field: marts_gcal__monthly_trends_month_date_month
-            yRef:
-              field: marts_gcal__monthly_trends_sum_trend_hours
-              pivotValues:
-                - field: marts_gcal__monthly_trends_calendar_name
-                  value: 41_CP
-          stack: stack
-          type: line
-        - areaStyle: {}
-          color: '#EF8C8C'
+        - areaStyle: *id001
+          color: '#F06292'
           encode:
             xRef:
               field: marts_gcal__monthly_trends_month_date_month
@@ -146,10 +40,11 @@ chartConfig:
               pivotValues:
                 - field: marts_gcal__monthly_trends_calendar_name
                   value: 12_Work
+          showSymbol: false
           stack: stack
           type: line
-        - areaStyle: {}
-          color: '#689636'
+        - areaStyle: *id001
+          color: '#0B8043'
           encode:
             xRef:
               field: marts_gcal__monthly_trends_month_date_month
@@ -158,10 +53,128 @@ chartConfig:
               pivotValues:
                 - field: marts_gcal__monthly_trends_calendar_name
                   value: 21_Class
+          showSymbol: false
           stack: stack
           type: line
-        - areaStyle: {}
-          color: '#DCDFE0'
+        - areaStyle: *id001
+          color: '#33B679'
+          encode:
+            xRef:
+              field: marts_gcal__monthly_trends_month_date_month
+            yRef:
+              field: marts_gcal__monthly_trends_sum_trend_hours
+              pivotValues:
+                - field: marts_gcal__monthly_trends_calendar_name
+                  value: 22_Practices
+          showSymbol: false
+          stack: stack
+          type: line
+        - areaStyle: *id001
+          color: '#7CB342'
+          encode:
+            xRef:
+              field: marts_gcal__monthly_trends_month_date_month
+            yRef:
+              field: marts_gcal__monthly_trends_sum_trend_hours
+              pivotValues:
+                - field: marts_gcal__monthly_trends_calendar_name
+                  value: 23_Study
+          showSymbol: false
+          stack: stack
+          type: line
+        - areaStyle: *id001
+          color: '#3F51B5'
+          encode:
+            xRef:
+              field: marts_gcal__monthly_trends_month_date_month
+            yRef:
+              field: marts_gcal__monthly_trends_sum_trend_hours
+              pivotValues:
+                - field: marts_gcal__monthly_trends_calendar_name
+                  value: 31_Leisure
+          showSymbol: false
+          stack: stack
+          type: line
+        - areaStyle: *id001
+          color: '#039BE5'
+          encode:
+            xRef:
+              field: marts_gcal__monthly_trends_month_date_month
+            yRef:
+              field: marts_gcal__monthly_trends_sum_trend_hours
+              pivotValues:
+                - field: marts_gcal__monthly_trends_calendar_name
+                  value: 32_Videogames
+          showSymbol: false
+          stack: stack
+          type: line
+        - areaStyle: *id001
+          color: '#7986CB'
+          encode:
+            xRef:
+              field: marts_gcal__monthly_trends_month_date_month
+            yRef:
+              field: marts_gcal__monthly_trends_sum_trend_hours
+              pivotValues:
+                - field: marts_gcal__monthly_trends_calendar_name
+                  value: 33_TV
+          showSymbol: false
+          stack: stack
+          type: line
+        - areaStyle: *id001
+          color: '#B39DDB'
+          encode:
+            xRef:
+              field: marts_gcal__monthly_trends_month_date_month
+            yRef:
+              field: marts_gcal__monthly_trends_sum_trend_hours
+              pivotValues:
+                - field: marts_gcal__monthly_trends_calendar_name
+                  value: 34_Books
+          showSymbol: false
+          stack: stack
+          type: line
+        - areaStyle: *id001
+          color: '#8E24AA'
+          encode:
+            xRef:
+              field: marts_gcal__monthly_trends_month_date_month
+            yRef:
+              field: marts_gcal__monthly_trends_sum_trend_hours
+              pivotValues:
+                - field: marts_gcal__monthly_trends_calendar_name
+                  value: 41_CP
+          showSymbol: false
+          stack: stack
+          type: line
+        - areaStyle: *id001
+          color: '#E4C441'
+          encode:
+            xRef:
+              field: marts_gcal__monthly_trends_month_date_month
+            yRef:
+              field: marts_gcal__monthly_trends_sum_trend_hours
+              pivotValues:
+                - field: marts_gcal__monthly_trends_calendar_name
+                  value: 51_Exams
+          showSymbol: false
+          stack: stack
+          type: line
+        - areaStyle: *id001
+          color: '#C4C4C4'
+          encode:
+            xRef:
+              field: marts_gcal__monthly_trends_month_date_month
+            yRef:
+              field: marts_gcal__monthly_trends_sum_trend_hours
+              pivotValues:
+                - field: marts_gcal__monthly_trends_calendar_name
+                  value: 71_Other
+          showSymbol: false
+          stack: stack
+          type: line
+        - areaStyle: *id001
+          color: '#795548'
           encode:
             xRef:
               field: marts_gcal__monthly_trends_month_date_month
@@ -170,6 +183,7 @@ chartConfig:
               pivotValues:
                 - field: marts_gcal__monthly_trends_calendar_name
                   value: 72_Meetings
+          showSymbol: false
           stack: stack
           type: line
     layout:
@@ -177,24 +191,24 @@ chartConfig:
       showGridX: false
       showGridY: true
       showIncompletePeriod: true
-      stack: true
+      stack: stack
       xField: marts_gcal__monthly_trends_month_date_month
       yField:
         - marts_gcal__monthly_trends_sum_trend_hours
   type: cartesian
 contentType: chart
-description: null
+description: Hours per month by calendar, smoothed (Gaussian kernel, the last months are provisional). Closed months only.
 metricQuery:
   additionalMetrics: []
   customDimensions: []
   dimensions:
-    - marts_gcal__monthly_trends_calendar_name
     - marts_gcal__monthly_trends_month_date_month
+    - marts_gcal__monthly_trends_calendar_name
   exploreName: marts_gcal__monthly_trends
   filters:
     dimensions:
       and:
-        - id: 6cdfd4cd-ada1-5225-8703-d4c6f3a502f3
+        - id: ae5fea0d-9209-5dce-b593-5c61dc220c80
           operator: notEquals
           target:
             fieldId: marts_gcal__monthly_trends_calendar_name
@@ -217,8 +231,8 @@ slug: calendar-hours-trend-by-month
 spaceSlug: calendar
 tableConfig:
   columnOrder:
-    - marts_gcal__monthly_trends_calendar_name
     - marts_gcal__monthly_trends_month_date_month
+    - marts_gcal__monthly_trends_calendar_name
     - marts_gcal__monthly_trends_sum_trend_hours
 tableName: marts_gcal__monthly_trends
 verification: null

@@ -9,6 +9,7 @@
 # Logs in with LIGHTDASH_EMAIL and LIGHTDASH_PASSWORD: the UI does not accept personal access tokens. LIGHTDASH_URL
 # defaults to http://vnas:5011. Uses the installed Google Chrome, or the Playwright Chromium
 # (`uvx playwright@1.49.1 install chromium`). Without slugs it takes every dashboard in vtasks/vdbt/lightdash.
+# Dashboards with tabs get one PNG per tab.
 import argparse
 import os
 import sys
@@ -83,15 +84,28 @@ def main():
 
         page = context.new_page()
         for slug in args.slugs or local_slugs():
-            page.goto(
-                f"{URL}/projects/{args.project}/dashboards/{slug}/view",
-                wait_until="networkidle",
-                timeout=90_000,
+            # One screenshot per tab (`<slug>-<tab>.png`), or `<slug>.png` for a dashboard without tabs
+            dashboard = context.request.get(
+                f"{URL}/api/v1/dashboards/{slug}", params={"projectUuid": args.project}
             )
-            load_every_tile(page, args.width, args.wait * 1000)
-            path = out / f"{slug}.png"
-            page.screenshot(path=path)
-            print(path)
+            if not dashboard.ok:
+                sys.exit(f"Dashboard {slug} not found ({dashboard.status})")
+            tabs = sorted(dashboard.json()["results"]["tabs"], key=lambda t: t["order"])
+            views = [
+                (f"/tabs/{t['uuid']}", f"{slug}-{t['name'].lower().replace(' ', '-')}")
+                for t in tabs
+            ]
+            for suffix, name in views or [("", slug)]:
+                page.set_viewport_size({"width": args.width, "height": 1000})
+                page.goto(
+                    f"{URL}/projects/{args.project}/dashboards/{slug}/view{suffix}",
+                    wait_until="networkidle",
+                    timeout=90_000,
+                )
+                load_every_tile(page, args.width, args.wait * 1000)
+                path = out / f"{name}.png"
+                page.screenshot(path=path)
+                print(path)
         browser.close()
 
 

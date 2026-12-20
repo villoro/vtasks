@@ -4,21 +4,21 @@ chartConfig:
       legend:
         show: true
       series:
-        - color: '#DCDFE0'
+        - color: '#D4D4D4'
           encode:
             xRef:
               field: marts_gcal__weekly_work_trends_week_date_week
             yRef:
               field: marts_gcal__weekly_work_trends_sum_hours
-          showSymbol: false
-          type: line
-        - color: '#E75454'
+          type: bar
+        - color: '#F06292'
           encode:
             xRef:
               field: marts_gcal__weekly_work_trends_week_date_week
             yRef:
               field: marts_gcal__weekly_work_trends_sum_trend_hours
           showSymbol: false
+          smooth: true
           type: line
     layout:
       flipAxes: false
@@ -31,7 +31,8 @@ chartConfig:
         - marts_gcal__weekly_work_trends_sum_trend_hours
   type: cartesian
 contentType: chart
-description: null
+description: Hours per week in 12_Work (bars) and their smoothed trend (line, Gaussian kernel of 4 weeks; the last weeks are
+  provisional)
 metricQuery:
   additionalMetrics: []
   customDimensions: []
@@ -41,7 +42,7 @@ metricQuery:
   filters:
     dimensions:
       and:
-        - id: 22e73758-d840-5cdc-9799-a8f5f92bb6e4
+        - id: 6c6d0b92-5a35-5d97-9b56-930bf2ffe3ca
           operator: equals
           target:
             fieldId: marts_gcal__weekly_work_trends_calendar_name
