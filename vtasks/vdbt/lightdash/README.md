@@ -87,6 +87,7 @@ it outside the repo when needed: `scripts/lightdash/cli.sh install-skills --path
 | Fra Work | MG | green 500 | `#22C55E` |
 | Fra Work | MQ | indigo 500 | `#6366F1` |
 | Fra Work | HZ22 | orange 500 | `#FF9800` |
+| Fra Work | Gestione | pink 500 | `#EC4899` |
 | Fra Work | Other | grey 300 | `#C4C4C4` |
 | Any | Total | grey 900 | `#1F1F1F` |
 

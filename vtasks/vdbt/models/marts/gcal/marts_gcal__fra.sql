@@ -34,6 +34,8 @@ split AS (
             WHEN regexp_matches(clean_title, '^M[GQ] ?-') THEN left(clean_title, 2)
             -- The same work, written H22, HZ22, HZ 22 or HZ
             WHEN regexp_matches(clean_title, '^HZ? ?(22)?\b') THEN 'HZ22'
+            -- General management, not tied to a studio
+            WHEN regexp_matches(clean_title, '^(?i)gestione\b') THEN 'Gestione'
             ELSE 'Other'
         END AS studio,
         -- Task codes are short: (P), (B), (VO), (Mv-P)... while '(Cassà)' is part of a name
@@ -45,9 +47,9 @@ split AS (
 parsed AS (
     SELECT
         *,
-        CASE studio
-            WHEN 'HZ22' THEN 'HZ22'
-            WHEN 'Other' THEN without_task
+        CASE
+            WHEN studio IN ('HZ22', 'Gestione') THEN studio
+            WHEN studio = 'Other' THEN without_task
             ELSE trim(regexp_replace(without_task, '^M[GQ] ?- ?', ''))
         END AS raw_project,
         -- In HZ22 the task can also be free text after the code ('H22 - Consulta amb tecnic')
