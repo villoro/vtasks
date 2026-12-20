@@ -86,6 +86,11 @@ async def stream_command(command, env, timeout):
                 logger.info(message)
         return await process.wait()
 
+    def kill_group():
+        # The group outlives its leader while any child is alive (for example one that still holds stdout)
+        with suppress(ProcessLookupError):
+            os.killpg(process.pid, signal.SIGKILL)
+
     try:
         try:
             status = await asyncio.wait_for(consume_output(), timeout=timeout)
@@ -94,14 +99,16 @@ async def stream_command(command, env, timeout):
         if status:
             raise RuntimeError(f"{label} exited with status {status}")
     except BaseException:
-        # A child can still hold stdout open after the group leader has exited.
-        with suppress(ProcessLookupError):
-            os.killpg(process.pid, signal.SIGKILL)
+        kill_group()
         try:
             await asyncio.wait_for(process.communicate(), timeout=5)
         except (asyncio.TimeoutError, OSError) as exc:
-            logger.warning(f"Could not finish cleaning up {label}: {exc}")
+            # asyncio.TimeoutError has no message: log the type too
+            logger.warning(f"Could not finish cleaning up {label}: {exc!r}")
         raise
+    else:
+        # Success: don't leave background children of the command running
+        kill_group()
 
 
 def command_env(motherduck_token=None):
