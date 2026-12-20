@@ -14,7 +14,7 @@ chartConfig:
               field: marts_expensor__monthly_kpis_sum_investments_eur
           showSymbol: false
           type: line
-        - color: '#F390C2'
+        - color: '#F06BAD'
           encode:
             xRef:
               field: marts_expensor__monthly_kpis_month_date_month

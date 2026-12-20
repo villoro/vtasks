@@ -4,7 +4,7 @@ chartConfig:
       legend:
         show: true
       series:
-        - color: '#34495E'
+        - color: '#0C6E63'
           encode:
             xRef:
               field: marts_expensor__monthly_kpis_month_date_month
@@ -12,7 +12,7 @@ chartConfig:
               field: marts_expensor__monthly_kpis_sum_home_equity_eur
           stack: home
           type: bar
-        - color: '#A0B5CA'
+        - color: '#91F3E8'
           encode:
             xRef:
               field: marts_expensor__monthly_kpis_month_date_month

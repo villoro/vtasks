@@ -93,7 +93,7 @@ chartConfig:
         - marts_expensor__accounts_values_sum_value_eur
   type: cartesian
 contentType: chart
-description: Share of each type in the investments
+description: Share of each type in the investments (since 2015-07, the first ones)
 metricQuery:
   additionalMetrics: []
   customDimensions: []
@@ -110,6 +110,12 @@ metricQuery:
             fieldId: marts_expensor__accounts_values_account_type
           values:
             - financial_assets
+        - id: d2f55d6d-6742-5e2b-b149-73898167aaf2
+          operator: greaterThanOrEqual
+          target:
+            fieldId: marts_expensor__accounts_values_change_date
+          values:
+            - '2015-07-01'
   limit: 5000
   metricOverrides: {}
   metrics:

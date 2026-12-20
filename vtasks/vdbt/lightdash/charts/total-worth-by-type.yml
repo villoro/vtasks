@@ -122,7 +122,7 @@ chartConfig:
           stack: stack
           type: line
         - areaStyle: *id001
-          color: '#34495E'
+          color: '#0C6E63'
           encode:
             xRef:
               field: marts_expensor__accounts_values_change_date_month
