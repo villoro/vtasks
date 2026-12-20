@@ -91,6 +91,12 @@ it outside the repo when needed: `scripts/lightdash/cli.sh install-skills --path
 | Fra Work | Other | grey 300 | `#C4C4C4` |
 | Any | Total | grey 900 | `#1F1F1F` |
 
+**Expensor and FraVi** keep the colors of the old expensor HTML reports (`2025_02.html`): incomes green `#22C55E`,
+expenses `#FF5722`, result amber `#FFC107` (the same hues, light, for raw months behind a trend), liquid blue `#3B82F6`,
+investments brown `#795548`, invested pink `#F390C2`, home asphalt `#34495E`, savings ratio purple `#A855F7`. Categories
+and investment types use the reports' palette too (the full list is in the charts, `groupColorOverrides` and series
+colors). Stacks put the big everyday categories (Rent, Utilities, Supermarket...) at the bottom.
+
 **Calendar** is the exception: it uses the Google Calendar default colors of each calendar, so the dashboard looks
 like the calendar itself. Where two related calendars look alike, the second one moves to a far-apart color of the same
 family (marked with *). Series follow the calendar list order (by prefix), the first one at the bottom of stacks and

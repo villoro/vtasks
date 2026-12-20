@@ -24,6 +24,15 @@ models:
       # -------- info
       - name: transaction_date
         description: The date of the transaction.
+        meta:
+          additional_dimensions:
+            years_ago:
+              type: number
+              label: Years ago (rolling)
+              description: >
+                Rolling years before today: 0 for the last 365 days, 1 for the 365 days before, etc. For "last 12
+                months vs the previous 12" comparisons.
+              sql: date_diff('day', ${TABLE}.transaction_date, current_date) // 365
       - name: total_amount
         description: The total absolute monetary value of the transaction.
       - name: personal_amount

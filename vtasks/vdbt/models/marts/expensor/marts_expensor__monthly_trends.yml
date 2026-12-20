@@ -35,6 +35,18 @@ models:
       - name: month_date
         description: First day of the month
         tests: [not_null]
+        meta:
+          additional_dimensions:
+            # For "this year vs the years before" charts: month of the year on the x axis, one line per year
+            month_of_year:
+              type: number
+              label: Month of the year
+              sql: month(${TABLE}.month_date)
+            calendar_years_ago:
+              type: number
+              label: Calendar years ago
+              description: 0 for the current year, 1 for the year before, etc.
+              sql: year(current_date) - year(${TABLE}.month_date)
       - name: category
         description: Type of transaction, plus the derived `result`
         tests:

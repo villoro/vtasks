@@ -1,0 +1,84 @@
+chartConfig:
+  config:
+    groupColorOverrides:
+      Bar: '#FFD699'
+      Clothes: '#E63600'
+      Furniture: '#FF5722'
+      Gas: '#E1EA8A'
+      Health: '#BADB94'
+      Leisure: '#9ADBF9'
+      Objects: '#8183F4'
+      Other Exp: '#B3B3B3'
+      Other Expense: '#D9D9D9'
+      Presents: '#EEDDFD'
+      Rent: '#FFFBD6'
+      Restaurant: '#FFAD33'
+      Services: '#59EDDC'
+      Software: '#C2C3FA'
+      Study: '#8BC34A'
+      Subscriptions: '#FFF38A'
+      Supermarket: '#FFEB3B'
+      Transport: '#CDDC39'
+      Travel: '#3AB8F3'
+      Utilities: '#FFF7B3'
+      Vehicles: '#FF997A'
+    groupFieldIds:
+      - marts_expensor__transactions_category
+    isDonut: true
+    metricId: marts_expensor__transactions_sum_total_amount
+    showLegend: true
+    showPercentage: true
+    showValue: false
+    valueLabel: hidden
+  type: pie
+contentType: chart
+description: Share of each category in the shared expenses of the last 12 closed months
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - marts_expensor__transactions_category
+  exploreName: marts_expensor__transactions
+  filters:
+    dimensions:
+      and:
+        - id: 6cddb69e-1b49-5dc2-a343-a48b62632f3a
+          operator: equals
+          target:
+            fieldId: marts_expensor__transactions_account
+          values:
+            - FraVi
+        - id: 4d2b8065-438e-5964-9ec3-5b711bb006cf
+          operator: equals
+          target:
+            fieldId: marts_expensor__transactions_transaction_type
+          values:
+            - expenses
+        - id: 691985d9-9f33-52a5-8c26-2c0ef6e32846
+          operator: inThePast
+          settings:
+            completed: true
+            unitOfTime: months
+          target:
+            fieldId: marts_expensor__transactions_transaction_date_month
+          values:
+            - 12
+  limit: 5000
+  metricOverrides: {}
+  metrics:
+    - marts_expensor__transactions_sum_total_amount
+  sorts:
+    - descending: true
+      fieldId: marts_expensor__transactions_sum_total_amount
+  tableCalculations: []
+  timezone: project_timezone
+name: FraVi expenses by category, last 12 months
+slug: fravi-expenses-by-category-last-12-months
+spaceSlug: fravi
+tableConfig:
+  columnOrder:
+    - marts_expensor__transactions_category
+    - marts_expensor__transactions_sum_total_amount
+tableName: marts_expensor__transactions
+verification: null
+version: 1

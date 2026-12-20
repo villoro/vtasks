@@ -1,0 +1,70 @@
+chartConfig:
+  config:
+    eChartsConfig:
+      legend:
+        show: true
+      series:
+        - color: '#34495E'
+          encode:
+            xRef:
+              field: marts_expensor__monthly_kpis_month_date_month
+            yRef:
+              field: marts_expensor__monthly_kpis_sum_home_equity_eur
+          stack: home
+          type: bar
+        - color: '#A0B5CA'
+          encode:
+            xRef:
+              field: marts_expensor__monthly_kpis_month_date_month
+            yRef:
+              field: marts_expensor__monthly_kpis_sum_home_debt_eur
+          stack: home
+          type: bar
+    layout:
+      flipAxes: false
+      showGridX: false
+      showGridY: true
+      showIncompletePeriod: true
+      xField: marts_expensor__monthly_kpis_month_date_month
+      yField:
+        - marts_expensor__monthly_kpis_sum_home_equity_eur
+        - marts_expensor__monthly_kpis_sum_home_debt_eur
+  type: cartesian
+contentType: chart
+description: Home value split into equity (dark) and the remaining mortgage (light)
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - marts_expensor__monthly_kpis_month_date_month
+  exploreName: marts_expensor__monthly_kpis
+  filters:
+    dimensions:
+      and:
+        - id: 6992daae-3412-5cec-8587-88ecf02ac0e2
+          operator: greaterThan
+          target:
+            fieldId: marts_expensor__monthly_kpis_home_equity_eur
+          values:
+            - 0
+  limit: 5000
+  metricOverrides: {}
+  metrics:
+    - marts_expensor__monthly_kpis_sum_home_equity_eur
+    - marts_expensor__monthly_kpis_sum_home_debt_eur
+  sorts:
+    - descending: false
+      fieldId: marts_expensor__monthly_kpis_month_date_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Home equity and debt
+slug: expensor-home
+spaceSlug: expensor
+tableConfig:
+  columnOrder:
+    - marts_expensor__monthly_kpis_month_date_month
+    - marts_expensor__monthly_kpis_sum_home_equity_eur
+    - marts_expensor__monthly_kpis_sum_home_debt_eur
+tableName: marts_expensor__monthly_kpis
+verification: null
+version: 1

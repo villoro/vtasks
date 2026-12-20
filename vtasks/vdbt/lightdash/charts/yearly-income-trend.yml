@@ -1,50 +1,122 @@
 chartConfig:
   config:
-    comparisonFormat: percentage
-    flipColors: false
-    selectedField: marts_expensor__transactions_sum_personal_amount
-    showBigNumberLabel: false
-    showComparison: true
-  type: big_number
+    eChartsConfig:
+      legend:
+        show: true
+      series:
+        - color: '#1B5E20'
+          encode:
+            xRef:
+              field: marts_expensor__monthly_trends_month_of_year
+            yRef:
+              field: marts_expensor__monthly_trends_sum_trend_eur
+              pivotValues:
+                - field: marts_expensor__monthly_trends_calendar_years_ago
+                  value: '0'
+          name: This year
+          showSymbol: false
+          type: line
+        - color: '#388E3C'
+          encode:
+            xRef:
+              field: marts_expensor__monthly_trends_month_of_year
+            yRef:
+              field: marts_expensor__monthly_trends_sum_trend_eur
+              pivotValues:
+                - field: marts_expensor__monthly_trends_calendar_years_ago
+                  value: '1'
+          name: Last year
+          showSymbol: false
+          type: line
+        - color: '#4CAF50'
+          encode:
+            xRef:
+              field: marts_expensor__monthly_trends_month_of_year
+            yRef:
+              field: marts_expensor__monthly_trends_sum_trend_eur
+              pivotValues:
+                - field: marts_expensor__monthly_trends_calendar_years_ago
+                  value: '2'
+          name: 2 years ago
+          showSymbol: false
+          type: line
+        - color: '#81C784'
+          encode:
+            xRef:
+              field: marts_expensor__monthly_trends_month_of_year
+            yRef:
+              field: marts_expensor__monthly_trends_sum_trend_eur
+              pivotValues:
+                - field: marts_expensor__monthly_trends_calendar_years_ago
+                  value: '3'
+          name: 3 years ago
+          showSymbol: false
+          type: line
+        - color: '#C8E6C9'
+          encode:
+            xRef:
+              field: marts_expensor__monthly_trends_month_of_year
+            yRef:
+              field: marts_expensor__monthly_trends_sum_trend_eur
+              pivotValues:
+                - field: marts_expensor__monthly_trends_calendar_years_ago
+                  value: '4'
+          name: 4 years ago
+          showSymbol: false
+          type: line
+    layout:
+      flipAxes: false
+      showGridX: false
+      showGridY: true
+      showIncompletePeriod: true
+      xField: marts_expensor__monthly_trends_month_of_year
+      yField:
+        - marts_expensor__monthly_trends_sum_trend_eur
+  type: cartesian
 contentType: chart
-description: null
+description: 'Smoothed incomes by month of the year: one line per year, the current one darkest'
 metricQuery:
   additionalMetrics: []
   customDimensions: []
   dimensions:
-    - marts_expensor__transactions_transaction_date_year
-  exploreName: marts_expensor__transactions
+    - marts_expensor__monthly_trends_month_of_year
+    - marts_expensor__monthly_trends_calendar_years_ago
+  exploreName: marts_expensor__monthly_trends
   filters:
     dimensions:
       and:
-        - id: 8859ffb7-51f4-55e8-a5e2-57b1d2e8456e
+        - id: 15a16e9a-7789-55f4-9cff-1b5c22fe69e2
           operator: equals
           target:
-            fieldId: marts_expensor__transactions_transaction_type
+            fieldId: marts_expensor__monthly_trends_category
           values:
             - incomes
-        - id: dcaa4846-8d17-5275-9e0c-45c1c97948a7
-          operator: equals
+        - id: 47e70bf5-b1c5-56e8-95d0-9c33ff7864c1
+          operator: lessThanOrEqual
           target:
-            fieldId: marts_expensor__transactions_is_excluded
+            fieldId: marts_expensor__monthly_trends_calendar_years_ago
           values:
-            - false
-  limit: 2
+            - 4
+  limit: 5000
   metricOverrides: {}
   metrics:
-    - marts_expensor__transactions_sum_personal_amount
+    - marts_expensor__monthly_trends_sum_trend_eur
   sorts:
-    - descending: true
-      fieldId: marts_expensor__transactions_transaction_date_year
+    - descending: false
+      fieldId: marts_expensor__monthly_trends_month_of_year
   tableCalculations: []
   timezone: project_timezone
-name: Yearly income trend
+name: Incomes trend, this year vs the 4 before
+pivotConfig:
+  columns:
+    - marts_expensor__monthly_trends_calendar_years_ago
 slug: yearly-income-trend
 spaceSlug: expensor
 tableConfig:
   columnOrder:
-    - marts_expensor__transactions_transaction_date_year
-    - marts_expensor__transactions_sum_personal_amount
-tableName: marts_expensor__transactions
+    - marts_expensor__monthly_trends_month_of_year
+    - marts_expensor__monthly_trends_calendar_years_ago
+    - marts_expensor__monthly_trends_sum_trend_eur
+tableName: marts_expensor__monthly_trends
 verification: null
 version: 1
