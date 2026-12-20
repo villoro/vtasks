@@ -9,9 +9,20 @@ in the `vnas` repo). It replaces Metabase.
   `macros/generate_schema_name.sql` keeps the real schema names `_marts__*`).
 - **Charts and dashboards as code**: `charts/`, `dashboards/` and `spaces/` here. One space and dashboard per
   topic: Books, Calendar, Expensor, Fra Work. They were migrated from the Metabase export.
-- **Publishing**: `./deploy.sh` (needs `LIGHTDASH_API_KEY`, see the header). Run it after changing a model's YAML
-  or anything in this folder. UI edits to this content are overwritten, so edit the YAML (or edit in the UI, then
-  `npx @lightdash/cli download` and commit the result).
+- **Publishing** (`vtasks/vdbt/python/lightdash.py`, runs on the NAS worker only):
+  - The hourly flow runs `lightdash.deploy` as part of `post_dbt`, even if dbt fails (the hourly run still reports the
+    dbt failure). It hashes the tracked dbt and Lightdash publishing inputs, including the committed dbt package lock,
+    plus the destination project, URL, and CLI version. The hash ignores generated files and the dbt release version.
+    A publish starts by removing `/mnt/duckdb/.lightdash-published` and restores it only once both commands succeed.
+    The next hourly run retries a failed or partial publish.
+  - The unscheduled deployment `lightdash.deploy/lightdash.deploy` always publishes (`force=true`). Use it after
+    upgrading Lightdash or restoring its database, since those don't change anything in git.
+  - It does nothing in CI or locally, and on the NAS until `LIGHTDASH_API_KEY` is set (vnas repo,
+    `docs/lightdash.md`). One publish at a time (a run waits up to 5 minutes for another one), each command has a
+    timeout (deps 2, deploy 5, upload 2 minutes) and the CLI's own telemetry is off.
+  - `./deploy.sh` remains available for setup and for use from a machine that can reach Lightdash.
+  - UI edits to Git-managed content are overwritten the next time it is published, so edit the YAML (or edit in the
+    UI, then `npx @lightdash/cli download` and commit the result).
 
 Differences from the Metabase dashboards:
 
