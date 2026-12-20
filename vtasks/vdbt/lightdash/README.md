@@ -50,11 +50,32 @@ The commands below run from the repo root.
    checkout, with the production MotherDuck connection and all the content in this folder. It prints the dashboard
    URLs. Production is not touched.
 4. Look at it: `uv run --script scripts/lightdash/screenshot.py <preview uuid> books` (or open the URLs).
-5. Open the PR with the preview link. Merging publishes to production at the next hourly run.
-6. `scripts/lightdash/preview.sh stop` (previews also expire after 30 days).
+5. Open the PR with the preview link. **Mandatory** for any change to the content or to the models behind it (only a
+   really tiny change, like a typo in a title, can skip it): the dashboard URLs, and screenshots of every tab that
+   changed (before and after when it is a redesign). The repo is public and the dashboards show personal data: never
+   attach the screenshots to the PR, link a private page with them (agents: a private claude.ai artifact).
+   Merging publishes to production at the next hourly run.
+6. After merging, delete by hand in production the charts the PR removed or renamed: `upload` adds and updates, it
+   never deletes. List them in the PR.
+7. `scripts/lightdash/preview.sh stop` once merged (previews also expire after 30 days).
 
 Editing in the UI of a preview is fine to explore: download it with
 `scripts/lightdash/cli.sh download --project <preview uuid> --dashboards <slug> --path <scratch dir>` and copy what you want back here.
+
+### dbt changes that are not in MotherDuck yet
+
+A preview reads the production warehouse, so a new model or column only exists there after the PR merges and dbt runs.
+To preview it before (without writing to MotherDuck), temporarily point the model at its compiled SQL on the tables
+that do exist: add `meta.sql_from: "(<compiled SELECT>)"` to the model YAML (refs replaced by
+`villoro._marts__<domain>.<table>`, Jinja rendered), run `preview.sh`, and restore the YAML. **Never commit
+`sql_from`.** Without warehouse credentials the preview types the columns of a new model as strings, so give them
+`meta.dimension.type` (`date`, `number`...) in the YAML; `data_type` is not enough.
+
+### Proposals
+
+For taste decisions (colors, layout), show options instead of asking in the abstract: generate the variants as extra
+charts and a temporary dashboard (slugs starting with `zz-`, one tab per option) next to the real content, preview,
+screenshot, and delete them before committing. The author picks from the screenshots or the live preview.
 
 Credentials (environment variables):
 
@@ -122,10 +143,32 @@ light grey (`#D4D4D4`), the trend has the calendar color.
 | 71_Other | `#C4C4C4` |
 | 72_Meetings * | `#795548` |
 
+- **Lines vs areas**: ratios and anything that is not a part of a whole are lines, not areas. A raw series goes light
+  behind its trend, in the same hue. Lines on one chart must stay apart from the black total (dark greys, asphalt and
+  brown were too close).
 - **Series order**: with time on the axis, put the less common series at the bottom of stacks (Books: Italiano,
   Català, Español, English from bottom to top). The first pivot value is the bottom of the stack.
 - **Dashboard config**: set `isDateZoomDisabled: true` (yearly charts look broken at a lower grain) and add filters
   with `tileTargets` for tiles that use other explores (`false` excludes a tile). Use tabs for separate pages.
+
+## Gotchas
+
+Things that fail silently (lint passes, the chart is just wrong):
+
+- **`layout.yField` must list every metric the series draw**, otherwise only the first one is drawn.
+- Series take `name`, `stack`, `areaStyle`, `showSymbol` and `smooth`, but not `lineStyle` or `step`.
+- **Pivoted charts ignore metric sorts and limits** (the groups come out alphabetically). For a top N, use one series
+  and put the group in a dimension instead (Fra Work's `studio_project`).
+- **Stacked areas break on missing rows**: a group without a row in some month becomes a null and the stack jumps.
+  Densify in dbt (a row per group and month, 0 when empty), as `marts_expensor__accounts_values` does. Lightdash has
+  no option to fill with zeros.
+- A chart used in two tabs of a dashboard needs a different `tileSlug` in each tile.
+- Additional dimensions (`meta.additional_dimensions`) get the field id `<table>_<name>`.
+- "The last N periods, including the current one": an `or` group of `inThePast` N-1 (`completed: true`) and
+  `inTheCurrent` (`values: [1]`, `completed: false`). With `completed: true` alone the current period is left out,
+  with `completed: false` it is a rolling window that cuts the first period.
+- Big numbers compare row 1 with row 2: sort by the date descending and set `limit: 2`.
+- Check string filter values against the data: a wrong case returns nothing, without errors.
 
 ## Differences from the Metabase dashboards
 

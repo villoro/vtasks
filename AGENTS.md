@@ -99,7 +99,12 @@ workflow, credentials and the style guide (grid, vtint colors). The essentials:
 - **Never publish to production yourself.** Merging to `main` publishes at the next hourly run. To try a change, use a
   preview project: `scripts/lightdash/preview.sh` (create/update, named after the branch) and
   `preview.sh stop`, then look at it with `uv run --script scripts/lightdash/screenshot.py <preview uuid> <slug>`
-  and read the PNGs. Put the preview link in the PR.
+  and read the PNGs.
+- **Every PR that changes Lightdash content (or the models behind it) links its preview**: the dashboard URLs that
+  `preview.sh` prints, and screenshots of what changed. Only a really tiny change (a typo in a title) can skip it. The
+  repo is public and the dashboards show personal data, so never attach screenshots to the PR: link a private page
+  (agents: a private claude.ai artifact) and keep the preview alive until the PR is merged.
+- Read the README's "Gotchas" before writing chart YAML: several options fail silently.
 - Use `scripts/lightdash/cli.sh` for every Lightdash CLI call: it is pinned to the server version and turns the
   CLI telemetry off. `cli.sh lint --path vtasks/vdbt/lightdash` validates the YAML (also a prek hook);
   `cli.sh sql "..."` queries the warehouse through Lightdash.
@@ -194,6 +199,26 @@ uv run prefect --no-prompt deploy --all
 ```
 
 Deployments and their schedules are defined in `prefect.yaml`.
+
+## Working here
+
+How the author likes changes done (learned over several PRs):
+
+- **One PR per topic**, opened by the agent and left for the author to review and merge (squash). Don't merge or enable
+  auto-merge unless told to.
+- **Every PR bumps the version exactly once** (`uvx bump-my-version bump patch`, then `uv lock`). CI's
+  `check_version` wants the version one step above `main`: no bump fails, and so do two. With two PRs open at once,
+  the second one to merge has to rebase, take `main`'s version files and bump once again.
+- **Run the hooks twice** before committing (`prek run`, `git add -A`, `prek run`): yamlfmt and ruff rewrite files on
+  the first pass.
+- `gh pr edit` fails on this repo (classic Projects deprecation): change PR titles and bodies with
+  `gh api -X PATCH repos/villoro/vtasks/pulls/<n> -F body=@file`.
+- **Fix data at the source.** No seeds or CASEs in dbt to rename typos or aliases: a wrong name should show up wrong in
+  the dashboards, so it gets fixed where it was entered.
+- **Ask with options.** For taste decisions (colors, layouts) build two or three proposals and show them (see the
+  Lightdash README) instead of asking in the abstract.
+- **Write down what you learn**: a gotcha or a convention that took time to find goes in this file or in the README of
+  the folder it is about, in the same PR.
 
 ## Gotchas for agents
 
