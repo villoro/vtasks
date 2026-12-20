@@ -5,7 +5,7 @@ chartConfig:
         show: true
       series:
         - areaStyle: &id001 {}
-          color: '#22C55E'
+          color: '#FFC107'
           encode:
             xRef:
               field: marts_books__monthly_by_language_trends_month_date_month
@@ -13,20 +13,7 @@ chartConfig:
               field: cumulative_pages
               pivotValues:
                 - field: marts_books__monthly_by_language_trends_language
-                  value: English
-          showSymbol: false
-          stack: stack
-          type: line
-        - areaStyle: *id001
-          color: '#FF5722'
-          encode:
-            xRef:
-              field: marts_books__monthly_by_language_trends_month_date_month
-            yRef:
-              field: cumulative_pages
-              pivotValues:
-                - field: marts_books__monthly_by_language_trends_language
-                  value: Español
+                  value: Italiano
           showSymbol: false
           stack: stack
           type: line
@@ -44,7 +31,7 @@ chartConfig:
           stack: stack
           type: line
         - areaStyle: *id001
-          color: '#FFC107'
+          color: '#FF5722'
           encode:
             xRef:
               field: marts_books__monthly_by_language_trends_month_date_month
@@ -52,7 +39,20 @@ chartConfig:
               field: cumulative_pages
               pivotValues:
                 - field: marts_books__monthly_by_language_trends_language
-                  value: Italiano
+                  value: Español
+          showSymbol: false
+          stack: stack
+          type: line
+        - areaStyle: *id001
+          color: '#22C55E'
+          encode:
+            xRef:
+              field: marts_books__monthly_by_language_trends_month_date_month
+            yRef:
+              field: cumulative_pages
+              pivotValues:
+                - field: marts_books__monthly_by_language_trends_language
+                  value: English
           showSymbol: false
           stack: stack
           type: line

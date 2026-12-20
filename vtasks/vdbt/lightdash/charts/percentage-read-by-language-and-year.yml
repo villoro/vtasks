@@ -4,7 +4,7 @@ chartConfig:
       legend:
         show: true
       series:
-        - color: '#22C55E'
+        - color: '#FFC107'
           encode:
             xRef:
               field: marts_books__read_read_date_year
@@ -12,18 +12,7 @@ chartConfig:
               field: marts_books__read_pages_read
               pivotValues:
                 - field: marts_books__read_language
-                  value: English
-          stack: stack
-          type: bar
-        - color: '#FF5722'
-          encode:
-            xRef:
-              field: marts_books__read_read_date_year
-            yRef:
-              field: marts_books__read_pages_read
-              pivotValues:
-                - field: marts_books__read_language
-                  value: Español
+                  value: Italiano
           stack: stack
           type: bar
         - color: '#3B82F6'
@@ -37,7 +26,7 @@ chartConfig:
                   value: Català
           stack: stack
           type: bar
-        - color: '#FFC107'
+        - color: '#FF5722'
           encode:
             xRef:
               field: marts_books__read_read_date_year
@@ -45,7 +34,18 @@ chartConfig:
               field: marts_books__read_pages_read
               pivotValues:
                 - field: marts_books__read_language
-                  value: Italiano
+                  value: Español
+          stack: stack
+          type: bar
+        - color: '#22C55E'
+          encode:
+            xRef:
+              field: marts_books__read_read_date_year
+            yRef:
+              field: marts_books__read_pages_read
+              pivotValues:
+                - field: marts_books__read_language
+                  value: English
           stack: stack
           type: bar
     layout:
