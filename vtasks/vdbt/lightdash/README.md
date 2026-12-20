@@ -179,6 +179,13 @@ Things that fail silently (lint passes, the chart is just wrong):
   `inTheCurrent` (`values: [1]`, `completed: false`). With `completed: true` alone the current period is left out,
   with `completed: false` it is a rolling window that cuts the first period.
 - Big numbers compare row 1 with row 2: sort by the date descending and set `limit: 2`.
+- A model that is only right for one value of a dimension at a time (Expensor flows, netted per `period`) gets a
+  **required** dashboard filter with a default value (`required: true`, `values: [Last 12 months]`) and
+  `tileTargets: false` for the other tiles. A default that names a fixed date goes stale: give the model a rolling
+  value instead ("Last 12 months").
+- Big redesigns are easier with a throwaway Python script that writes the YAML (constants for the colors, helpers for
+  series and tiles). Keep it out of the repo: the committed YAML is the source of truth, and small changes are edited
+  in place.
 - Check string filter values against the data: a wrong case returns nothing, without errors.
 
 ## Differences from the Metabase dashboards

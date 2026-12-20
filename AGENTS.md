@@ -189,6 +189,10 @@ uvx bump-my-version bump [major|minor|patch]
 - `integration_tests` — installs deps and **runs the actual hourly flow end-to-end**
   (gated to changes under `vtasks/**`). There are **no unit tests** — this run is the test.
 
+`integration_tests` hits live APIs, so it fails now and then for reasons unrelated to the PR (CoinGecko answering 429,
+for example). Read the failed log before changing anything: if dbt passed and only an external call failed, rerun it
+with `gh run rerun <run id> --failed`.
+
 ## Deployment
 
 Manual, by design (the author does not give GitHub Actions access to the NAS):
