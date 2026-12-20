@@ -4,7 +4,7 @@ chartConfig:
       legend:
         show: true
       series:
-        - color: '#F0A6A6'
+        - color: '#D4D4D4'
           encode:
             xRef:
               field: marts_gcal__weekly_work_trends_week_date_week

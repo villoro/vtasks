@@ -15,7 +15,7 @@ chartConfig:
                   value: 11_Paid work
           stack: stack
           type: bar
-        - color: '#D81B60'
+        - color: '#F06292'
           encode:
             xRef:
               field: marts_gcal__weekly_work_trends_week_date_week

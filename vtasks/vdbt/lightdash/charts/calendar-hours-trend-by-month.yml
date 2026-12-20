@@ -5,19 +5,6 @@ chartConfig:
         show: true
       series:
         - areaStyle: &id001 {}
-          color: '#000000'
-          encode:
-            xRef:
-              field: marts_gcal__monthly_trends_month_date_month
-            yRef:
-              field: marts_gcal__monthly_trends_sum_trend_hours
-              pivotValues:
-                - field: marts_gcal__monthly_trends_calendar_name
-                  value: villoro7
-          showSymbol: false
-          stack: stack
-          type: line
-        - areaStyle: *id001
           color: '#F09300'
           encode:
             xRef:
@@ -44,7 +31,7 @@ chartConfig:
           stack: stack
           type: line
         - areaStyle: *id001
-          color: '#D81B60'
+          color: '#F06292'
           encode:
             xRef:
               field: marts_gcal__monthly_trends_month_date_month
@@ -109,7 +96,7 @@ chartConfig:
           stack: stack
           type: line
         - areaStyle: *id001
-          color: '#4285F4'
+          color: '#039BE5'
           encode:
             xRef:
               field: marts_gcal__monthly_trends_month_date_month
@@ -148,7 +135,7 @@ chartConfig:
           stack: stack
           type: line
         - areaStyle: *id001
-          color: '#9E69AF'
+          color: '#8E24AA'
           encode:
             xRef:
               field: marts_gcal__monthly_trends_month_date_month
@@ -187,7 +174,7 @@ chartConfig:
           stack: stack
           type: line
         - areaStyle: *id001
-          color: '#A79B8E'
+          color: '#795548'
           encode:
             xRef:
               field: marts_gcal__monthly_trends_month_date_month
@@ -218,7 +205,15 @@ metricQuery:
     - marts_gcal__monthly_trends_month_date_month
     - marts_gcal__monthly_trends_calendar_name
   exploreName: marts_gcal__monthly_trends
-  filters: {}
+  filters:
+    dimensions:
+      and:
+        - id: ae5fea0d-9209-5dce-b593-5c61dc220c80
+          operator: notEquals
+          target:
+            fieldId: marts_gcal__monthly_trends_calendar_name
+          values:
+            - villoro7
   limit: 5000
   metricOverrides: {}
   metrics:

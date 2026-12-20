@@ -4,17 +4,6 @@ chartConfig:
       legend:
         show: true
       series:
-        - color: '#000000'
-          encode:
-            xRef:
-              field: marts_gcal__daily_stats_start_day_month
-            yRef:
-              field: marts_gcal__daily_stats_sum_hours
-              pivotValues:
-                - field: marts_gcal__daily_stats_calendar_name
-                  value: villoro7
-          stack: stack
-          type: bar
         - color: '#F09300'
           encode:
             xRef:
@@ -37,7 +26,7 @@ chartConfig:
                   value: 11_Paid work
           stack: stack
           type: bar
-        - color: '#D81B60'
+        - color: '#F06292'
           encode:
             xRef:
               field: marts_gcal__daily_stats_start_day_month
@@ -92,7 +81,7 @@ chartConfig:
                   value: 31_Leisure
           stack: stack
           type: bar
-        - color: '#4285F4'
+        - color: '#039BE5'
           encode:
             xRef:
               field: marts_gcal__daily_stats_start_day_month
@@ -125,7 +114,7 @@ chartConfig:
                   value: 34_Books
           stack: stack
           type: bar
-        - color: '#9E69AF'
+        - color: '#8E24AA'
           encode:
             xRef:
               field: marts_gcal__daily_stats_start_day_month
@@ -158,7 +147,7 @@ chartConfig:
                   value: 71_Other
           stack: stack
           type: bar
-        - color: '#A79B8E'
+        - color: '#795548'
           encode:
             xRef:
               field: marts_gcal__daily_stats_start_day_month
@@ -206,6 +195,12 @@ metricQuery:
             fieldId: marts_gcal__daily_stats_is_personal
           values:
             - true
+        - id: cf15dc28-c5b2-5eb0-9d2f-e6f7be4e43b4
+          operator: notEquals
+          target:
+            fieldId: marts_gcal__daily_stats_calendar_name
+          values:
+            - villoro7
   limit: 5000
   metricOverrides: {}
   metrics:

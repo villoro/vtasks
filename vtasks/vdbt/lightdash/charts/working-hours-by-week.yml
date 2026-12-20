@@ -4,14 +4,14 @@ chartConfig:
       legend:
         show: true
       series:
-        - color: '#F1AFC7'
+        - color: '#D4D4D4'
           encode:
             xRef:
               field: marts_gcal__weekly_work_trends_week_date_week
             yRef:
               field: marts_gcal__weekly_work_trends_sum_hours
           type: bar
-        - color: '#D81B60'
+        - color: '#F06292'
           encode:
             xRef:
               field: marts_gcal__weekly_work_trends_week_date_week

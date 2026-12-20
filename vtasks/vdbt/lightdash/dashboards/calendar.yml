@@ -24,6 +24,31 @@ filters:
         work-hours-per-week-last-4-weeks: false
         working-hours-by-week: false
       values: []
+    - disabled: false
+      label: Dates
+      operator: inBetween
+      required: false
+      target:
+        fieldId: marts_gcal__daily_stats_start_day_day
+        tableName: marts_gcal__daily_stats
+      tileTargets:
+        calendar-hours-last-month-by-week: false
+        calendar-hours-last-year-by-month: false
+        calendar-hours-trend-by-month:
+          fieldId: marts_gcal__monthly_trends_month_date_day
+          tableName: marts_gcal__monthly_trends
+        paid-work-hours-per-week-last-12-months: false
+        paid-work-hours-per-week-last-4-weeks: false
+        paid-working-hours-by-week:
+          fieldId: marts_gcal__weekly_work_trends_week_date_day
+          tableName: marts_gcal__weekly_work_trends
+        work-hours-last-year-by-week: false
+        work-hours-per-week-last-12-months: false
+        work-hours-per-week-last-4-weeks: false
+        working-hours-by-week:
+          fieldId: marts_gcal__weekly_work_trends_week_date_day
+          tableName: marts_gcal__weekly_work_trends
+      values: []
   metrics: []
   tableCalculations: []
 name: Calendar
