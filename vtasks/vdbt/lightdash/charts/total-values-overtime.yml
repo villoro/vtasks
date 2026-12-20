@@ -4,81 +4,42 @@ chartConfig:
       legend:
         show: true
       series:
-        - color: '#F7C4C4'
+        - areaStyle: {}
+          color: '#3B82F6'
           encode:
             xRef:
-              field: marts_expensor__totals_change_date_month
+              field: marts_expensor__monthly_kpis_month_date_month
             yRef:
-              field: marts_expensor__totals_sum_value_eur
-              pivotValues:
-                - field: marts_expensor__totals_category
-                  value: home_debt
+              field: marts_expensor__monthly_kpis_sum_liquid_eur
           showSymbol: false
+          stack: worth
           type: line
-        - color: '#87BCEC'
+        - areaStyle: {}
+          color: '#795548'
           encode:
             xRef:
-              field: marts_expensor__totals_change_date_month
+              field: marts_expensor__monthly_kpis_month_date_month
             yRef:
-              field: marts_expensor__totals_sum_value_eur
-              pivotValues:
-                - field: marts_expensor__totals_category
-                  value: financial_assets
+              field: marts_expensor__monthly_kpis_sum_investments_eur
           showSymbol: false
+          stack: worth
           type: line
-        - color: '#51528D'
+        - areaStyle: {}
+          color: '#34495E'
           encode:
             xRef:
-              field: marts_expensor__totals_change_date_month
+              field: marts_expensor__monthly_kpis_month_date_month
             yRef:
-              field: marts_expensor__totals_sum_value_eur
-              pivotValues:
-                - field: marts_expensor__totals_category
-                  value: total_worth
+              field: marts_expensor__monthly_kpis_sum_home_equity_eur
           showSymbol: false
+          stack: worth
           type: line
-        - color: '#88BF4D'
+        - color: '#F390C2'
           encode:
             xRef:
-              field: marts_expensor__totals_change_date_month
+              field: marts_expensor__monthly_kpis_month_date_month
             yRef:
-              field: marts_expensor__totals_sum_value_eur
-              pivotValues:
-                - field: marts_expensor__totals_category
-                  value: incomes
-          showSymbol: false
-          type: line
-        - color: '#E75454'
-          encode:
-            xRef:
-              field: marts_expensor__totals_change_date_month
-            yRef:
-              field: marts_expensor__totals_sum_value_eur
-              pivotValues:
-                - field: marts_expensor__totals_category
-                  value: expenses
-          showSymbol: false
-          type: line
-        - color: '#C7EAEA'
-          encode:
-            xRef:
-              field: marts_expensor__totals_change_date_month
-            yRef:
-              field: marts_expensor__totals_sum_value_eur
-              pivotValues:
-                - field: marts_expensor__totals_category
-                  value: financial_invested
-          showSymbol: false
-          type: line
-        - color: '#F7C41F'
-          encode:
-            xRef:
-              field: marts_expensor__totals_change_date_month
-            yRef:
-              field: marts_expensor__totals_sum_value_eur
-              pivotValues:
-                - field: marts_expensor__totals_category
-                  value: home_equity
+              field: marts_expensor__monthly_kpis_sum_invested_eur
           showSymbol: false
           type: line
     layout:
@@ -86,40 +47,44 @@ chartConfig:
       showGridX: false
       showGridY: true
       showIncompletePeriod: true
-      xField: marts_expensor__totals_change_date_month
+      xField: marts_expensor__monthly_kpis_month_date_month
       yField:
-        - marts_expensor__totals_sum_value_eur
+        - marts_expensor__monthly_kpis_sum_liquid_eur
+        - marts_expensor__monthly_kpis_sum_investments_eur
+        - marts_expensor__monthly_kpis_sum_home_equity_eur
+        - marts_expensor__monthly_kpis_sum_invested_eur
   type: cartesian
 contentType: chart
-description: null
+description: Liquid, investments and home equity (stacked), and the money put into the investments (dashed)
 metricQuery:
   additionalMetrics: []
   customDimensions: []
   dimensions:
-    - marts_expensor__totals_change_date_month
-    - marts_expensor__totals_category
-  exploreName: marts_expensor__totals
+    - marts_expensor__monthly_kpis_month_date_month
+  exploreName: marts_expensor__monthly_kpis
   filters: {}
   limit: 5000
   metricOverrides: {}
   metrics:
-    - marts_expensor__totals_sum_value_eur
+    - marts_expensor__monthly_kpis_sum_liquid_eur
+    - marts_expensor__monthly_kpis_sum_investments_eur
+    - marts_expensor__monthly_kpis_sum_home_equity_eur
+    - marts_expensor__monthly_kpis_sum_invested_eur
   sorts:
     - descending: false
-      fieldId: marts_expensor__totals_change_date_month
+      fieldId: marts_expensor__monthly_kpis_month_date_month
   tableCalculations: []
   timezone: project_timezone
-name: Total values overtime
-pivotConfig:
-  columns:
-    - marts_expensor__totals_category
+name: Total worth
 slug: total-values-overtime
 spaceSlug: expensor
 tableConfig:
   columnOrder:
-    - marts_expensor__totals_change_date_month
-    - marts_expensor__totals_category
-    - marts_expensor__totals_sum_value_eur
-tableName: marts_expensor__totals
+    - marts_expensor__monthly_kpis_month_date_month
+    - marts_expensor__monthly_kpis_sum_liquid_eur
+    - marts_expensor__monthly_kpis_sum_investments_eur
+    - marts_expensor__monthly_kpis_sum_home_equity_eur
+    - marts_expensor__monthly_kpis_sum_invested_eur
+tableName: marts_expensor__monthly_kpis
 verification: null
 version: 1

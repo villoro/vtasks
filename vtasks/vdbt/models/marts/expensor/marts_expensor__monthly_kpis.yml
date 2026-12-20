@@ -1,0 +1,254 @@
+version: 2
+
+models:
+  - name: marts_expensor__monthly_kpis
+    description: >
+      One row per month with the flows (incomes, expenses, result and their trends), the stocks (liquid, investments,
+      home) and the ratios built from them. Stocks are the account values at the start of the month. Ratios use the
+      trends, since single months are too noisy. The current month has stocks but no flows yet.
+
+    # Lightdash: one row per month, so a monthly chart can use any aggregation. `sum` for money, `average` for ratios
+    meta:
+      metrics:
+        sum_incomes_eur:
+          type: sum
+          sql: ${TABLE}.incomes_eur
+          label: Incomes
+          format: eur
+          round: 0
+        sum_expenses_eur:
+          type: sum
+          sql: ${TABLE}.expenses_eur
+          label: Expenses
+          format: eur
+          round: 0
+        sum_result_eur:
+          type: sum
+          sql: ${TABLE}.result_eur
+          label: Result
+          format: eur
+          round: 0
+        sum_incomes_trend_eur:
+          type: sum
+          sql: ${TABLE}.incomes_trend_eur
+          label: Incomes trend
+          format: eur
+          round: 0
+        sum_expenses_trend_eur:
+          type: sum
+          sql: ${TABLE}.expenses_trend_eur
+          label: Expenses trend
+          format: eur
+          round: 0
+        sum_result_trend_eur:
+          type: sum
+          sql: ${TABLE}.result_trend_eur
+          label: Result trend
+          format: eur
+          round: 0
+        sum_liquid_eur:
+          type: sum
+          sql: ${TABLE}.liquid_eur
+          label: Liquid
+          format: eur
+          round: 0
+        sum_investments_eur:
+          type: sum
+          sql: ${TABLE}.investments_eur
+          label: Investments
+          format: eur
+          round: 0
+        sum_invested_eur:
+          type: sum
+          sql: ${TABLE}.invested_eur
+          label: Invested
+          format: eur
+          round: 0
+        sum_home_equity_eur:
+          type: sum
+          sql: ${TABLE}.home_equity_eur
+          label: Home equity
+          format: eur
+          round: 0
+        sum_home_debt_eur:
+          type: sum
+          sql: ${TABLE}.home_debt_eur
+          label: Home debt
+          format: eur
+          round: 0
+        sum_financial_worth_eur:
+          type: sum
+          sql: ${TABLE}.financial_worth_eur
+          label: Financial worth
+          format: eur
+          round: 0
+        sum_total_worth_eur:
+          type: sum
+          sql: ${TABLE}.total_worth_eur
+          label: Total worth
+          format: eur
+          round: 0
+        # Result / incomes of whatever the chart groups by (a month, a year), not an average of monthly ratios
+        savings_ratio_period:
+          type: number
+          sql: ${sum_result_eur} / NULLIF(${sum_incomes_eur}, 0)
+          label: Savings ratio (period)
+          format: percent
+          round: 0
+        avg_savings_ratio:
+          type: average
+          sql: ${TABLE}.savings_ratio
+          label: Savings ratio
+          format: percent
+          round: 0
+        avg_survival_months:
+          type: average
+          sql: ${TABLE}.survival_months
+          label: Survival months
+          round: 1
+        avg_fire_years:
+          type: average
+          sql: ${TABLE}.fire_years
+          label: FIRE years
+          round: 1
+        sum_passive_income_3_eur:
+          type: sum
+          sql: ${TABLE}.passive_income_3_eur
+          label: Passive income 3%
+          format: eur
+          round: 0
+        sum_passive_income_4_eur:
+          type: sum
+          sql: ${TABLE}.passive_income_4_eur
+          label: Passive income 4%
+          format: eur
+          round: 0
+        sum_passive_income_5_eur:
+          type: sum
+          sql: ${TABLE}.passive_income_5_eur
+          label: Passive income 5%
+          format: eur
+          round: 0
+
+    columns:
+      - name: month_date
+        data_type: date
+        meta:
+          dimension:
+            type: date
+        description: First day of the month
+        tests: [not_null, unique]
+      - name: incomes_eur
+        data_type: double
+        meta:
+          dimension:
+            type: number
+        description: Incomes of the month (personal amounts)
+      - name: expenses_eur
+        data_type: double
+        meta:
+          dimension:
+            type: number
+        description: Expenses of the month (personal amounts)
+      - name: result_eur
+        data_type: double
+        meta:
+          dimension:
+            type: number
+        description: Incomes minus expenses
+      - name: incomes_trend_eur
+        data_type: double
+        meta:
+          dimension:
+            type: number
+        description: Smoothed incomes (see `marts_expensor__monthly_trends`)
+      - name: expenses_trend_eur
+        data_type: double
+        meta:
+          dimension:
+            type: number
+        description: Smoothed expenses
+      - name: result_trend_eur
+        data_type: double
+        meta:
+          dimension:
+            type: number
+        description: Smoothed result
+      - name: liquid_eur
+        data_type: double
+        meta:
+          dimension:
+            type: number
+        description: Value of the liquid accounts at the start of the month
+      - name: investments_eur
+        data_type: double
+        meta:
+          dimension:
+            type: number
+        description: Value of the investments (financial assets, without liquid)
+      - name: invested_eur
+        data_type: double
+        meta:
+          dimension:
+            type: number
+        description: Money put into the investments (without liquid)
+      - name: home_equity_eur
+        data_type: double
+        meta:
+          dimension:
+            type: number
+        description: Home value minus the debt
+      - name: home_debt_eur
+        data_type: double
+        meta:
+          dimension:
+            type: number
+        description: Remaining mortgage
+      - name: financial_worth_eur
+        data_type: double
+        meta:
+          dimension:
+            type: number
+        description: Liquid plus investments
+      - name: total_worth_eur
+        data_type: double
+        meta:
+          dimension:
+            type: number
+        description: Liquid plus investments plus home equity
+      - name: savings_ratio
+        data_type: double
+        meta:
+          dimension:
+            type: number
+        description: Result trend / incomes trend
+      - name: survival_months
+        data_type: double
+        meta:
+          dimension:
+            type: number
+        description: Months the liquid lasts at the current expenses trend
+      - name: fire_years
+        data_type: double
+        meta:
+          dimension:
+            type: number
+        description: Years liquid plus investments last at the current expenses trend
+      - name: passive_income_3_eur
+        data_type: double
+        meta:
+          dimension:
+            type: number
+        description: Monthly income from withdrawing 3% a year of liquid plus investments
+      - name: passive_income_4_eur
+        data_type: double
+        meta:
+          dimension:
+            type: number
+        description: Same with 4%
+      - name: passive_income_5_eur
+        data_type: double
+        meta:
+          dimension:
+            type: number
+        description: Same with 5%

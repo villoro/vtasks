@@ -4,92 +4,92 @@ chartConfig:
       legend:
         show: true
       series:
-        - color: '#689636'
+        - color: '#FFF7B3'
           encode:
             xRef:
-              field: marts_expensor__transactions_transaction_date_year
+              field: marts_expensor__monthly_by_category_trends_month_date_year
             yRef:
-              field: marts_expensor__transactions_sum_personal_amount
+              field: marts_expensor__monthly_by_category_trends_sum_value_eur
               pivotValues:
-                - field: marts_expensor__transactions_category
-                  value: Craftsmanship
+                - field: marts_expensor__monthly_by_category_trends_category
+                  value: Payroll
           stack: stack
           type: bar
-        - color: '#F7C41F'
+        - color: '#FFEB3B'
           encode:
             xRef:
-              field: marts_expensor__transactions_transaction_date_year
+              field: marts_expensor__monthly_by_category_trends_month_date_year
             yRef:
-              field: marts_expensor__transactions_sum_personal_amount
+              field: marts_expensor__monthly_by_category_trends_sum_value_eur
               pivotValues:
-                - field: marts_expensor__transactions_category
+                - field: marts_expensor__monthly_by_category_trends_category
                   value: Bonus
           stack: stack
           type: bar
-        - color: '#A7D07C'
+        - color: '#FFAD33'
           encode:
             xRef:
-              field: marts_expensor__transactions_transaction_date_year
+              field: marts_expensor__monthly_by_category_trends_month_date_year
             yRef:
-              field: marts_expensor__transactions_sum_personal_amount
+              field: marts_expensor__monthly_by_category_trends_sum_value_eur
               pivotValues:
-                - field: marts_expensor__transactions_category
-                  value: Classes
-          stack: stack
-          type: bar
-        - color: '#ED8535'
-          encode:
-            xRef:
-              field: marts_expensor__transactions_transaction_date_year
-            yRef:
-              field: marts_expensor__transactions_sum_personal_amount
-              pivotValues:
-                - field: marts_expensor__transactions_category
+                - field: marts_expensor__monthly_by_category_trends_category
                   value: Gestkom
           stack: stack
           type: bar
-        - color: '#E75454'
+        - color: '#BADB94'
           encode:
             xRef:
-              field: marts_expensor__transactions_transaction_date_year
+              field: marts_expensor__monthly_by_category_trends_month_date_year
             yRef:
-              field: marts_expensor__transactions_sum_personal_amount
+              field: marts_expensor__monthly_by_category_trends_sum_value_eur
               pivotValues:
-                - field: marts_expensor__transactions_category
+                - field: marts_expensor__monthly_by_category_trends_category
+                  value: Classes
+          stack: stack
+          type: bar
+        - color: '#8BC34A'
+          encode:
+            xRef:
+              field: marts_expensor__monthly_by_category_trends_month_date_year
+            yRef:
+              field: marts_expensor__monthly_by_category_trends_sum_value_eur
+              pivotValues:
+                - field: marts_expensor__monthly_by_category_trends_category
+                  value: Craftsmanship
+          stack: stack
+          type: bar
+        - color: '#FF5722'
+          encode:
+            xRef:
+              field: marts_expensor__monthly_by_category_trends_month_date_year
+            yRef:
+              field: marts_expensor__monthly_by_category_trends_sum_value_eur
+              pivotValues:
+                - field: marts_expensor__monthly_by_category_trends_category
                   value: Family
           stack: stack
           type: bar
-        - color: '#C7EAEA'
+        - color: '#9ADBF9'
           encode:
             xRef:
-              field: marts_expensor__transactions_transaction_date_year
+              field: marts_expensor__monthly_by_category_trends_month_date_year
             yRef:
-              field: marts_expensor__transactions_sum_personal_amount
+              field: marts_expensor__monthly_by_category_trends_sum_value_eur
               pivotValues:
-                - field: marts_expensor__transactions_category
+                - field: marts_expensor__monthly_by_category_trends_category
                   value: Selling Objects
           stack: stack
           type: bar
-        - color: '#F3F3F4'
+        - color: '#B3B3B3'
           encode:
             xRef:
-              field: marts_expensor__transactions_transaction_date_year
+              field: marts_expensor__monthly_by_category_trends_month_date_year
             yRef:
-              field: marts_expensor__transactions_sum_personal_amount
+              field: marts_expensor__monthly_by_category_trends_sum_value_eur
               pivotValues:
-                - field: marts_expensor__transactions_category
+                - field: marts_expensor__monthly_by_category_trends_category
                   value: Other Inc
-          stack: stack
-          type: bar
-        - color: '#FBE499'
-          encode:
-            xRef:
-              field: marts_expensor__transactions_transaction_date_year
-            yRef:
-              field: marts_expensor__transactions_sum_personal_amount
-              pivotValues:
-                - field: marts_expensor__transactions_category
-                  value: Payroll
           stack: stack
           type: bar
     layout:
@@ -97,55 +97,55 @@ chartConfig:
       showGridX: false
       showGridY: true
       showIncompletePeriod: true
-      stack: true
-      xField: marts_expensor__transactions_transaction_date_year
+      stack: stack
+      xField: marts_expensor__monthly_by_category_trends_month_date_year
       yField:
-        - marts_expensor__transactions_sum_personal_amount
+        - marts_expensor__monthly_by_category_trends_sum_value_eur
   type: cartesian
 contentType: chart
-description: null
+description: Incomes of each year by category (the current year is hatched)
 metricQuery:
   additionalMetrics: []
   customDimensions: []
   dimensions:
-    - marts_expensor__transactions_category
-    - marts_expensor__transactions_transaction_date_year
-  exploreName: marts_expensor__transactions
+    - marts_expensor__monthly_by_category_trends_month_date_year
+    - marts_expensor__monthly_by_category_trends_category
+  exploreName: marts_expensor__monthly_by_category_trends
   filters:
     dimensions:
       and:
-        - id: 8859ffb7-51f4-55e8-a5e2-57b1d2e8456e
+        - id: 5fabede1-7af5-5c69-b06c-c48923b593ea
           operator: equals
           target:
-            fieldId: marts_expensor__transactions_transaction_type
+            fieldId: marts_expensor__monthly_by_category_trends_transaction_type
           values:
             - incomes
-        - id: dcaa4846-8d17-5275-9e0c-45c1c97948a7
+        - id: 510215a2-0fb0-5246-b60c-5103ec6c0c02
           operator: equals
           target:
-            fieldId: marts_expensor__transactions_is_excluded
+            fieldId: marts_expensor__monthly_by_category_trends_is_total
           values:
             - false
   limit: 5000
   metricOverrides: {}
   metrics:
-    - marts_expensor__transactions_sum_personal_amount
+    - marts_expensor__monthly_by_category_trends_sum_value_eur
   sorts:
     - descending: false
-      fieldId: marts_expensor__transactions_transaction_date_year
+      fieldId: marts_expensor__monthly_by_category_trends_month_date_year
   tableCalculations: []
   timezone: project_timezone
 name: Incomes by year and category
 pivotConfig:
   columns:
-    - marts_expensor__transactions_category
+    - marts_expensor__monthly_by_category_trends_category
 slug: incomes-by-year-and-category
 spaceSlug: expensor
 tableConfig:
   columnOrder:
-    - marts_expensor__transactions_category
-    - marts_expensor__transactions_transaction_date_year
-    - marts_expensor__transactions_sum_personal_amount
-tableName: marts_expensor__transactions
+    - marts_expensor__monthly_by_category_trends_month_date_year
+    - marts_expensor__monthly_by_category_trends_category
+    - marts_expensor__monthly_by_category_trends_sum_value_eur
+tableName: marts_expensor__monthly_by_category_trends
 verification: null
 version: 1

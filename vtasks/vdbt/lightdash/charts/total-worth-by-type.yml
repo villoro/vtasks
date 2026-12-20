@@ -4,73 +4,8 @@ chartConfig:
       legend:
         show: true
       series:
-        - color: '#DCDFE0'
-          encode:
-            xRef:
-              field: marts_expensor__accounts_values_change_date_month
-            yRef:
-              field: marts_expensor__accounts_values_sum_value_eur
-              pivotValues:
-                - field: marts_expensor__accounts_values_account_subtype
-                  value: Home
-          stack: stack
-          type: bar
-        - color: '#E75454'
-          encode:
-            xRef:
-              field: marts_expensor__accounts_values_change_date_month
-            yRef:
-              field: marts_expensor__accounts_values_sum_value_eur
-              pivotValues:
-                - field: marts_expensor__accounts_values_account_subtype
-                  value: P2P
-          stack: stack
-          type: bar
-        - color: '#F2A86F'
-          encode:
-            xRef:
-              field: marts_expensor__accounts_values_change_date_month
-            yRef:
-              field: marts_expensor__accounts_values_sum_value_eur
-              pivotValues:
-                - field: marts_expensor__accounts_values_account_subtype
-                  value: Crypto
-          stack: stack
-          type: bar
-        - color: '#8A5EB0'
-          encode:
-            xRef:
-              field: marts_expensor__accounts_values_change_date_month
-            yRef:
-              field: marts_expensor__accounts_values_sum_value_eur
-              pivotValues:
-                - field: marts_expensor__accounts_values_account_subtype
-                  value: PP
-          stack: stack
-          type: bar
-        - color: '#689636'
-          encode:
-            xRef:
-              field: marts_expensor__accounts_values_change_date_month
-            yRef:
-              field: marts_expensor__accounts_values_sum_value_eur
-              pivotValues:
-                - field: marts_expensor__accounts_values_account_subtype
-                  value: Funds
-          stack: stack
-          type: bar
-        - color: '#A7D07C'
-          encode:
-            xRef:
-              field: marts_expensor__accounts_values_change_date_month
-            yRef:
-              field: marts_expensor__accounts_values_sum_value_eur
-              pivotValues:
-                - field: marts_expensor__accounts_values_account_subtype
-                  value: ETF
-          stack: stack
-          type: bar
-        - color: '#227FD2'
+        - areaStyle: &id001 {}
+          color: '#3B82F6'
           encode:
             xRef:
               field: marts_expensor__accounts_values_change_date_month
@@ -79,9 +14,11 @@ chartConfig:
               pivotValues:
                 - field: marts_expensor__accounts_values_account_subtype
                   value: Liquid
+          showSymbol: false
           stack: stack
-          type: bar
-        - color: '#509EE3'
+          type: line
+        - areaStyle: *id001
+          color: '#8AB5FA'
           encode:
             xRef:
               field: marts_expensor__accounts_values_change_date_month
@@ -90,20 +27,11 @@ chartConfig:
               pivotValues:
                 - field: marts_expensor__accounts_values_account_subtype
                   value: Savings
+          showSymbol: false
           stack: stack
-          type: bar
-        - color: '#F7C41F'
-          encode:
-            xRef:
-              field: marts_expensor__accounts_values_change_date_month
-            yRef:
-              field: marts_expensor__accounts_values_sum_value_eur
-              pivotValues:
-                - field: marts_expensor__accounts_values_account_subtype
-                  value: Stocks
-          stack: stack
-          type: bar
-        - color: '#87BCEC'
+          type: line
+        - areaStyle: *id001
+          color: '#D8E6FD'
           encode:
             xRef:
               field: marts_expensor__accounts_values_change_date_month
@@ -112,20 +40,112 @@ chartConfig:
               pivotValues:
                 - field: marts_expensor__accounts_values_account_subtype
                   value: Deposit
+          showSymbol: false
           stack: stack
-          type: bar
+          type: line
+        - areaStyle: *id001
+          color: '#CFF7DE'
+          encode:
+            xRef:
+              field: marts_expensor__accounts_values_change_date_month
+            yRef:
+              field: marts_expensor__accounts_values_sum_value_eur
+              pivotValues:
+                - field: marts_expensor__accounts_values_account_subtype
+                  value: Funds
+          showSymbol: false
+          stack: stack
+          type: line
+        - areaStyle: *id001
+          color: '#6FE69B'
+          encode:
+            xRef:
+              field: marts_expensor__accounts_values_change_date_month
+            yRef:
+              field: marts_expensor__accounts_values_sum_value_eur
+              pivotValues:
+                - field: marts_expensor__accounts_values_account_subtype
+                  value: ETF
+          showSymbol: false
+          stack: stack
+          type: line
+        - areaStyle: *id001
+          color: '#FFF38A'
+          encode:
+            xRef:
+              field: marts_expensor__accounts_values_change_date_month
+            yRef:
+              field: marts_expensor__accounts_values_sum_value_eur
+              pivotValues:
+                - field: marts_expensor__accounts_values_account_subtype
+                  value: Stocks
+          showSymbol: false
+          stack: stack
+          type: line
+        - areaStyle: *id001
+          color: '#FFC266'
+          encode:
+            xRef:
+              field: marts_expensor__accounts_values_change_date_month
+            yRef:
+              field: marts_expensor__accounts_values_sum_value_eur
+              pivotValues:
+                - field: marts_expensor__accounts_values_account_subtype
+                  value: Crypto
+          showSymbol: false
+          stack: stack
+          type: line
+        - areaStyle: *id001
+          color: '#FF997A'
+          encode:
+            xRef:
+              field: marts_expensor__accounts_values_change_date_month
+            yRef:
+              field: marts_expensor__accounts_values_sum_value_eur
+              pivotValues:
+                - field: marts_expensor__accounts_values_account_subtype
+                  value: P2P
+          showSymbol: false
+          stack: stack
+          type: line
+        - areaStyle: *id001
+          color: '#CB99FA'
+          encode:
+            xRef:
+              field: marts_expensor__accounts_values_change_date_month
+            yRef:
+              field: marts_expensor__accounts_values_sum_value_eur
+              pivotValues:
+                - field: marts_expensor__accounts_values_account_subtype
+                  value: PP
+          showSymbol: false
+          stack: stack
+          type: line
+        - areaStyle: *id001
+          color: '#34495E'
+          encode:
+            xRef:
+              field: marts_expensor__accounts_values_change_date_month
+            yRef:
+              field: marts_expensor__accounts_values_sum_value_eur
+              pivotValues:
+                - field: marts_expensor__accounts_values_account_subtype
+                  value: Home
+          showSymbol: false
+          stack: stack
+          type: line
     layout:
       flipAxes: false
       showGridX: false
       showGridY: true
       showIncompletePeriod: true
-      stack: true
+      stack: stack
       xField: marts_expensor__accounts_values_change_date_month
       yField:
         - marts_expensor__accounts_values_sum_value_eur
   type: cartesian
 contentType: chart
-description: null
+description: Liquid (blues), investments by type and home equity
 metricQuery:
   additionalMetrics: []
   customDimensions: []
@@ -136,19 +156,21 @@ metricQuery:
   filters:
     dimensions:
       and:
-        - id: e3b70193-8346-5abd-be8c-ef0a6a54f5c7
-          operator: notEquals
-          target:
-            fieldId: marts_expensor__accounts_values_account_type
-          values:
-            - financial_invested
-        - id: 37cd0d88-9ed2-5124-9d65-2524f0c44d9e
-          operator: notEquals
-          target:
-            fieldId: marts_expensor__accounts_values_account_name
-          values:
-            - home_debt
-            - home_value
+        - id: 1684869a-13e3-5394-a019-2415446631a1
+          or:
+            - id: 6a4a1807-6fd3-5d9b-92f7-df79f7ed6215
+              operator: equals
+              target:
+                fieldId: marts_expensor__accounts_values_account_type
+              values:
+                - liquid
+                - financial_assets
+            - id: 151a159e-5cdc-5691-a2d7-3d74dd8b4f1f
+              operator: equals
+              target:
+                fieldId: marts_expensor__accounts_values_account_name
+              values:
+                - home_equity
   limit: 5000
   metricOverrides: {}
   metrics:

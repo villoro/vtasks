@@ -4,18 +4,7 @@ chartConfig:
       legend:
         show: true
       series:
-        - color: '#FBE499'
-          encode:
-            xRef:
-              field: marts_expensor__salaries_change_date_month
-            yRef:
-              field: marts_expensor__salaries_sum_value_eur
-              pivotValues:
-                - field: marts_expensor__salaries_trace
-                  value: bonus
-          showSymbol: false
-          type: line
-        - color: '#227FD2'
+        - color: '#9FEFBC'
           encode:
             xRef:
               field: marts_expensor__salaries_change_date_month
@@ -24,20 +13,10 @@ chartConfig:
               pivotValues:
                 - field: marts_expensor__salaries_trace
                   value: gross_fixed_salary
+          name: Gross fixed
           showSymbol: false
           type: line
-        - color: '#E75454'
-          encode:
-            xRef:
-              field: marts_expensor__salaries_change_date_month
-            yRef:
-              field: marts_expensor__salaries_sum_value_eur
-              pivotValues:
-                - field: marts_expensor__salaries_trace
-                  value: eags
-          showSymbol: false
-          type: line
-        - color: '#F7C4C4'
+        - color: '#22C55E'
           encode:
             xRef:
               field: marts_expensor__salaries_change_date_month
@@ -46,9 +25,10 @@ chartConfig:
               pivotValues:
                 - field: marts_expensor__salaries_trace
                   value: total_gross_salary
+          name: Total gross
           showSymbol: false
           type: line
-        - color: '#88BF4D'
+        - color: '#147538'
           encode:
             xRef:
               field: marts_expensor__salaries_change_date_month
@@ -57,6 +37,31 @@ chartConfig:
               pivotValues:
                 - field: marts_expensor__salaries_trace
                   value: total_net_salary
+          name: Total net
+          showSymbol: false
+          type: line
+        - color: '#FFC107'
+          encode:
+            xRef:
+              field: marts_expensor__salaries_change_date_month
+            yRef:
+              field: marts_expensor__salaries_sum_value_eur
+              pivotValues:
+                - field: marts_expensor__salaries_trace
+                  value: bonus
+          name: Bonus
+          showSymbol: false
+          type: line
+        - color: '#000000'
+          encode:
+            xRef:
+              field: marts_expensor__salaries_change_date_month
+            yRef:
+              field: marts_expensor__salaries_sum_value_eur
+              pivotValues:
+                - field: marts_expensor__salaries_trace
+                  value: eags
+          name: Full-time equivalent
           showSymbol: false
           type: line
     layout:
@@ -69,7 +74,7 @@ chartConfig:
         - marts_expensor__salaries_sum_value_eur
   type: cartesian
 contentType: chart
-description: null
+description: 'Yearly salary: fixed, total gross (with bonus) and net, and the full-time equivalent'
 metricQuery:
   additionalMetrics: []
   customDimensions: []
@@ -87,7 +92,7 @@ metricQuery:
       fieldId: marts_expensor__salaries_change_date_month
   tableCalculations: []
   timezone: project_timezone
-name: Salary by month
+name: Salary
 pivotConfig:
   columns:
     - marts_expensor__salaries_trace

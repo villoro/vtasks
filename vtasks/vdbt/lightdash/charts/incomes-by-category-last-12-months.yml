@@ -1,0 +1,71 @@
+chartConfig:
+  config:
+    groupColorOverrides:
+      Bonus: '#FFEB3B'
+      Classes: '#BADB94'
+      Craftsmanship: '#8BC34A'
+      Family: '#FF5722'
+      Gestkom: '#FFAD33'
+      Other Inc: '#B3B3B3'
+      Payroll: '#FFF7B3'
+      Selling Objects: '#9ADBF9'
+    groupFieldIds:
+      - marts_expensor__monthly_by_category_trends_category
+    isDonut: true
+    metricId: marts_expensor__monthly_by_category_trends_sum_value_eur
+    showLegend: true
+    showPercentage: true
+    showValue: false
+    valueLabel: hidden
+  type: pie
+contentType: chart
+description: Share of each category in the incomes of the last 12 closed months
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - marts_expensor__monthly_by_category_trends_category
+  exploreName: marts_expensor__monthly_by_category_trends
+  filters:
+    dimensions:
+      and:
+        - id: 5fabede1-7af5-5c69-b06c-c48923b593ea
+          operator: equals
+          target:
+            fieldId: marts_expensor__monthly_by_category_trends_transaction_type
+          values:
+            - incomes
+        - id: 510215a2-0fb0-5246-b60c-5103ec6c0c02
+          operator: equals
+          target:
+            fieldId: marts_expensor__monthly_by_category_trends_is_total
+          values:
+            - false
+        - id: a4b6d886-c412-550b-b68b-2af7e45b87ad
+          operator: inThePast
+          settings:
+            completed: true
+            unitOfTime: months
+          target:
+            fieldId: marts_expensor__monthly_by_category_trends_month_date_month
+          values:
+            - 12
+  limit: 5000
+  metricOverrides: {}
+  metrics:
+    - marts_expensor__monthly_by_category_trends_sum_value_eur
+  sorts:
+    - descending: true
+      fieldId: marts_expensor__monthly_by_category_trends_sum_value_eur
+  tableCalculations: []
+  timezone: project_timezone
+name: Incomes by category, last 12 months
+slug: incomes-by-category-last-12-months
+spaceSlug: expensor
+tableConfig:
+  columnOrder:
+    - marts_expensor__monthly_by_category_trends_category
+    - marts_expensor__monthly_by_category_trends_sum_value_eur
+tableName: marts_expensor__monthly_by_category_trends
+verification: null
+version: 1

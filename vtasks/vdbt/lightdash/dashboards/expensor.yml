@@ -1,237 +1,426 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
 contentType: dashboard
-description: null
+description: Personal incomes, expenses and worth (FraVi shared expenses have their own dashboard)
 filters:
-  dimensions: []
+  dimensions:
+    - disabled: false
+      label: Category
+      operator: equals
+      required: false
+      target:
+        fieldId: marts_expensor__monthly_by_category_trends_category
+        tableName: marts_expensor__monthly_by_category_trends
+      tileTargets:
+        expenses-and-incomes-trends-by-month: false
+        expenses-vs-incomes-by-year: false
+        expensor-fire-years: false
+        expensor-fire-years-by-month: false
+        expensor-home: false
+        expensor-investments-vs-invested: false
+        expensor-liquid: false
+        expensor-liquid-by-type: false
+        expensor-liquid-wealth: false
+        expensor-passive-income: false
+        expensor-passive-income-4: false
+        expensor-result-last-month: false
+        expensor-savings-ratio: false
+        expensor-savings-ratio-by-month: false
+        expensor-savings-ratio-by-year: false
+        expensor-savings-ratio-fire: false
+        expensor-survival-months: false
+        expensor-survival-months-by-month: false
+        financial-assets-trend: false
+        home-equity-trend: false
+        last-year-monthly-expenses-by-category: false
+        monthly-expenses-trend: false
+        monthly-income-trend: false
+        salary-by-month: false
+        total-values-overtime: false
+        total-worth-by-type: false
+        total-worth-by-type-share: false
+        total-worth-trend: false
+        total-worth-trend-wealth: false
+        yearly-income-trend: false
+      values: []
   metrics: []
   tableCalculations: []
 name: Expensor
 slug: expensor
 spaceSlug: expensor
-tabs: []
+tabs:
+  - name: Overview
+    order: 0
+    uuid: 0d8ac282-943b-5cb2-904f-d9ffc35e9a89
+  - name: Expenses & incomes
+    order: 1
+    uuid: b243d126-3711-5579-8f99-c7263a2ee24b
+  - name: Wealth
+    order: 2
+    uuid: d86105c5-435f-55f9-9908-39949e61426a
+  - name: FIRE
+    order: 3
+    uuid: cea0b73f-5fc7-5e73-9ecc-e7afc2fea424
 tiles:
-  - h: 5
+  - h: 3
     properties:
-      chartSlug: monthly-expenses-trend-fravi
-      title: Monthly expenses trend [fravi]
-    tileSlug: monthly-expenses-trend-fravi
+      chartSlug: monthly-income-trend
+      title: Incomes last month
+    tabUuid: 0d8ac282-943b-5cb2-904f-d9ffc35e9a89
+    tileSlug: monthly-income-trend
     type: saved_chart
-    w: 9
+    w: 6
     x: 0
+    y: 0
+  - h: 3
+    properties:
+      chartSlug: monthly-expenses-trend
+      title: Expenses last month
+    tabUuid: 0d8ac282-943b-5cb2-904f-d9ffc35e9a89
+    tileSlug: monthly-expenses-trend
+    type: saved_chart
+    w: 6
+    x: 6
+    y: 0
+  - h: 3
+    properties:
+      chartSlug: expensor-result-last-month
+      title: Result last month
+    tabUuid: 0d8ac282-943b-5cb2-904f-d9ffc35e9a89
+    tileSlug: expensor-result-last-month
+    type: saved_chart
+    w: 6
+    x: 12
+    y: 0
+  - h: 3
+    properties:
+      chartSlug: expensor-savings-ratio
+      title: Savings ratio
+    tabUuid: 0d8ac282-943b-5cb2-904f-d9ffc35e9a89
+    tileSlug: expensor-savings-ratio
+    type: saved_chart
+    w: 6
+    x: 18
+    y: 0
+  - h: 3
+    properties:
+      chartSlug: expensor-liquid
+      title: Liquid
+    tabUuid: 0d8ac282-943b-5cb2-904f-d9ffc35e9a89
+    tileSlug: expensor-liquid
+    type: saved_chart
+    w: 6
+    x: 24
+    y: 0
+  - h: 3
+    properties:
+      chartSlug: total-worth-trend
+      title: Total worth
+    tabUuid: 0d8ac282-943b-5cb2-904f-d9ffc35e9a89
+    tileSlug: total-worth-trend
+    type: saved_chart
+    w: 6
+    x: 30
     y: 0
   - h: 9
     properties:
-      chartSlug: salary-by-month
-      title: Salary by month
-    tileSlug: salary-by-month
-    type: saved_chart
-    w: 36
-    x: 0
-    y: 5
-  - h: 4
-    properties:
-      chartSlug: total-worth-trend
-      title: Total worth trend
-    tileSlug: total-worth-trend
-    type: saved_chart
-    w: 9
-    x: 0
-    y: 14
-  - h: 6
-    properties:
-      chartSlug: expenses-by-month-fravi
-      title: Expenses by month [fravi]
-    tileSlug: expenses-by-month-fravi
-    type: saved_chart
-    w: 18
-    x: 9
-    y: 14
-  - h: 4
-    properties:
-      chartSlug: financial-assets-trend
-      title: Financial assets trend
-    tileSlug: financial-assets-trend
-    type: saved_chart
-    w: 9
-    x: 9
-    y: 20
-  - h: 4
-    properties:
-      chartSlug: financial-invested-trend
-      title: Financial invested trend
-    tileSlug: financial-invested-trend
-    type: saved_chart
-    w: 9
-    x: 18
-    y: 20
-  - h: 5
-    properties:
-      chartSlug: yearly-expenses-trend-fravi
-      title: Yearly expenses trend [fravi]
-    tileSlug: yearly-expenses-trend-fravi
-    type: saved_chart
-    w: 9
-    x: 27
-    y: 14
-  - h: 4
-    properties:
-      chartSlug: home-equity-trend
-      title: Home equity trend
-    tileSlug: home-equity-trend
-    type: saved_chart
-    w: 9
-    x: 27
-    y: 19
-  - h: 4
-    properties:
-      chartSlug: monthly-expenses-trend
-      title: Monthly expenses trend
-    tileSlug: monthly-expenses-trend
-    type: saved_chart
-    w: 9
-    x: 0
-    y: 18
-  - h: 4
-    properties:
-      chartSlug: monthly-income-trend
-      title: Monthly income trend
-    tileSlug: monthly-income-trend
-    type: saved_chart
-    w: 9
-    x: 9
-    y: 24
-  - h: 4
-    properties:
-      chartSlug: yearly-expenses-trend
-      title: Yearly expenses trend
-    tileSlug: yearly-expenses-trend
-    type: saved_chart
-    w: 9
-    x: 18
-    y: 24
-  - h: 4
-    properties:
-      chartSlug: yearly-income-trend
-      title: Yearly income trend
-    tileSlug: yearly-income-trend
-    type: saved_chart
-    w: 9
-    x: 27
-    y: 23
-  - h: 8
-    properties:
-      chartSlug: total-values-overtime
-      title: Total values overtime
-    tileSlug: total-values-overtime
-    type: saved_chart
-    w: 36
-    x: 0
-    y: 28
-  - h: 11
-    properties:
-      chartSlug: expenses-by-month-and-category-fravi
-      title: Expenses by month and category [fravi]
-    tileSlug: expenses-by-month-and-category-fravi
-    type: saved_chart
-    w: 36
-    x: 0
-    y: 36
-  - h: 7
-    properties:
       chartSlug: expenses-and-incomes-trends-by-month
-      title: Expenses and incomes trends by month
+      title: Incomes, expenses and result by month
+    tabUuid: 0d8ac282-943b-5cb2-904f-d9ffc35e9a89
     tileSlug: expenses-and-incomes-trends-by-month
     type: saved_chart
     w: 36
     x: 0
-    y: 47
-  - h: 8
+    y: 3
+  - h: 9
     properties:
-      chartSlug: total-worth-by-type
-      title: Total worth by type
-    tileSlug: total-worth-by-type
+      chartSlug: expenses-vs-incomes-by-year
+      title: By year
+    tabUuid: 0d8ac282-943b-5cb2-904f-d9ffc35e9a89
+    tileSlug: expenses-vs-incomes-by-year
     type: saved_chart
-    w: 36
+    w: 18
     x: 0
-    y: 54
-  - h: 12
+    y: 12
+  - h: 9
+    properties:
+      chartSlug: total-values-overtime
+      title: Total worth
+    tabUuid: 0d8ac282-943b-5cb2-904f-d9ffc35e9a89
+    tileSlug: total-values-overtime
+    type: saved_chart
+    w: 18
+    x: 18
+    y: 12
+  - h: 10
     properties:
       chartSlug: expenses-trend-by-month-and-category
-      title: Expenses trend by month and category
+      title: Expenses by month and category (trend)
+    tabUuid: b243d126-3711-5579-8f99-c7263a2ee24b
     tileSlug: expenses-trend-by-month-and-category
     type: saved_chart
     w: 36
     x: 0
-    y: 62
-  - h: 11
-    properties:
-      chartSlug: last-year-monthly-expenses-by-category-fravi
-      title: Last year monthly expenses by category [fravi]
-    tileSlug: last-year-monthly-expenses-by-category-fravi
-    type: saved_chart
-    w: 36
-    x: 0
-    y: 74
-  - h: 8
-    properties:
-      chartSlug: total-worth-by-type-share
-      title: Total worth by type (share)
-    tileSlug: total-worth-by-type-share
-    type: saved_chart
-    w: 36
-    x: 0
-    y: 85
-  - h: 7
-    properties:
-      chartSlug: incomes-trend-by-month-and-category
-      title: Incomes trend by month and category
-    tileSlug: incomes-trend-by-month-and-category
-    type: saved_chart
-    w: 36
-    x: 0
-    y: 93
-  - h: 7
-    properties:
-      chartSlug: expenses-vs-incomes-by-year
-      title: Expenses vs incomes by year
-    tileSlug: expenses-vs-incomes-by-year
-    type: saved_chart
-    w: 36
-    x: 0
-    y: 100
-  - h: 12
+    y: 0
+  - h: 10
     properties:
       chartSlug: expenses-by-year-and-category
       title: Expenses by year and category
+    tabUuid: b243d126-3711-5579-8f99-c7263a2ee24b
     tileSlug: expenses-by-year-and-category
     type: saved_chart
-    w: 36
+    w: 24
     x: 0
-    y: 107
+    y: 10
+  - h: 10
+    properties:
+      chartSlug: yearly-expenses-by-category
+      title: Expenses, last 12 months
+    tabUuid: b243d126-3711-5579-8f99-c7263a2ee24b
+    tileSlug: yearly-expenses-by-category
+    type: saved_chart
+    w: 12
+    x: 24
+    y: 10
   - h: 8
     properties:
-      chartSlug: incomes-by-year-and-category
-      title: Incomes by year and category
-    tileSlug: incomes-by-year-and-category
-    type: saved_chart
-    w: 36
-    x: 0
-    y: 119
-  - h: 13
-    properties:
       chartSlug: last-year-monthly-expenses-by-category
-      title: Last year monthly expenses by category
+      title: Expenses trend, this year vs the 4 before
+    tabUuid: b243d126-3711-5579-8f99-c7263a2ee24b
     tileSlug: last-year-monthly-expenses-by-category
     type: saved_chart
     w: 18
     x: 0
-    y: 127
-  - h: 13
+    y: 20
+  - h: 8
     properties:
-      chartSlug: yearly-expenses-by-category
-      title: Yearly expenses by category
-    tileSlug: yearly-expenses-by-category
+      chartSlug: yearly-income-trend
+      title: Incomes trend, this year vs the 4 before
+    tabUuid: b243d126-3711-5579-8f99-c7263a2ee24b
+    tileSlug: yearly-income-trend
     type: saved_chart
     w: 18
     x: 18
-    y: 127
+    y: 20
+  - h: 8
+    properties:
+      chartSlug: incomes-trend-by-month-and-category
+      title: Incomes by month and category (trend)
+    tabUuid: b243d126-3711-5579-8f99-c7263a2ee24b
+    tileSlug: incomes-trend-by-month-and-category
+    type: saved_chart
+    w: 36
+    x: 0
+    y: 28
+  - h: 9
+    properties:
+      chartSlug: incomes-by-year-and-category
+      title: Incomes by year and category
+    tabUuid: b243d126-3711-5579-8f99-c7263a2ee24b
+    tileSlug: incomes-by-year-and-category
+    type: saved_chart
+    w: 24
+    x: 0
+    y: 36
+  - h: 9
+    properties:
+      chartSlug: incomes-by-category-last-12-months
+      title: Incomes, last 12 months
+    tabUuid: b243d126-3711-5579-8f99-c7263a2ee24b
+    tileSlug: incomes-by-category-last-12-months
+    type: saved_chart
+    w: 12
+    x: 24
+    y: 36
+  - h: 8
+    properties:
+      chartSlug: salary-by-month
+      title: Salary
+    tabUuid: b243d126-3711-5579-8f99-c7263a2ee24b
+    tileSlug: salary-by-month
+    type: saved_chart
+    w: 36
+    x: 0
+    y: 45
+  - h: 3
+    properties:
+      chartSlug: total-worth-trend
+      title: Total worth
+    tabUuid: d86105c5-435f-55f9-9908-39949e61426a
+    tileSlug: total-worth-trend-wealth
+    type: saved_chart
+    w: 9
+    x: 0
+    y: 0
+  - h: 3
+    properties:
+      chartSlug: expensor-liquid
+      title: Liquid
+    tabUuid: d86105c5-435f-55f9-9908-39949e61426a
+    tileSlug: expensor-liquid-wealth
+    type: saved_chart
+    w: 9
+    x: 9
+    y: 0
+  - h: 3
+    properties:
+      chartSlug: financial-assets-trend
+      title: Investments
+    tabUuid: d86105c5-435f-55f9-9908-39949e61426a
+    tileSlug: financial-assets-trend
+    type: saved_chart
+    w: 9
+    x: 18
+    y: 0
+  - h: 3
+    properties:
+      chartSlug: home-equity-trend
+      title: Home equity
+    tabUuid: d86105c5-435f-55f9-9908-39949e61426a
+    tileSlug: home-equity-trend
+    type: saved_chart
+    w: 9
+    x: 27
+    y: 0
+  - h: 10
+    properties:
+      chartSlug: total-worth-by-type
+      title: Total worth by type
+    tabUuid: d86105c5-435f-55f9-9908-39949e61426a
+    tileSlug: total-worth-by-type
+    type: saved_chart
+    w: 36
+    x: 0
+    y: 3
+  - h: 9
+    properties:
+      chartSlug: expensor-investments-vs-invested
+      title: Investments vs invested
+    tabUuid: d86105c5-435f-55f9-9908-39949e61426a
+    tileSlug: expensor-investments-vs-invested
+    type: saved_chart
+    w: 18
+    x: 0
+    y: 13
+  - h: 9
+    properties:
+      chartSlug: total-worth-by-type-share
+      title: Investments by type (share)
+    tabUuid: d86105c5-435f-55f9-9908-39949e61426a
+    tileSlug: total-worth-by-type-share
+    type: saved_chart
+    w: 18
+    x: 18
+    y: 13
+  - h: 8
+    properties:
+      chartSlug: expensor-liquid-by-type
+      title: Liquid by type
+    tabUuid: d86105c5-435f-55f9-9908-39949e61426a
+    tileSlug: expensor-liquid-by-type
+    type: saved_chart
+    w: 18
+    x: 0
+    y: 22
+  - h: 8
+    properties:
+      chartSlug: expensor-home
+      title: Home equity and debt
+    tabUuid: d86105c5-435f-55f9-9908-39949e61426a
+    tileSlug: expensor-home
+    type: saved_chart
+    w: 18
+    x: 18
+    y: 22
+  - h: 3
+    properties:
+      chartSlug: expensor-savings-ratio
+      title: Savings ratio
+    tabUuid: cea0b73f-5fc7-5e73-9ecc-e7afc2fea424
+    tileSlug: expensor-savings-ratio-fire
+    type: saved_chart
+    w: 9
+    x: 0
+    y: 0
+  - h: 3
+    properties:
+      chartSlug: expensor-survival-months
+      title: Survival months
+    tabUuid: cea0b73f-5fc7-5e73-9ecc-e7afc2fea424
+    tileSlug: expensor-survival-months
+    type: saved_chart
+    w: 9
+    x: 9
+    y: 0
+  - h: 3
+    properties:
+      chartSlug: expensor-fire-years
+      title: FIRE years
+    tabUuid: cea0b73f-5fc7-5e73-9ecc-e7afc2fea424
+    tileSlug: expensor-fire-years
+    type: saved_chart
+    w: 9
+    x: 18
+    y: 0
+  - h: 3
+    properties:
+      chartSlug: expensor-passive-income-4
+      title: Passive income 4%
+    tabUuid: cea0b73f-5fc7-5e73-9ecc-e7afc2fea424
+    tileSlug: expensor-passive-income-4
+    type: saved_chart
+    w: 9
+    x: 27
+    y: 0
+  - h: 9
+    properties:
+      chartSlug: expensor-savings-ratio-by-month
+      title: Savings ratio by month
+    tabUuid: cea0b73f-5fc7-5e73-9ecc-e7afc2fea424
+    tileSlug: expensor-savings-ratio-by-month
+    type: saved_chart
+    w: 24
+    x: 0
+    y: 3
+  - h: 9
+    properties:
+      chartSlug: expensor-savings-ratio-by-year
+      title: Savings ratio by year
+    tabUuid: cea0b73f-5fc7-5e73-9ecc-e7afc2fea424
+    tileSlug: expensor-savings-ratio-by-year
+    type: saved_chart
+    w: 12
+    x: 24
+    y: 3
+  - h: 9
+    properties:
+      chartSlug: expensor-passive-income
+      title: Passive income vs expenses
+    tabUuid: cea0b73f-5fc7-5e73-9ecc-e7afc2fea424
+    tileSlug: expensor-passive-income
+    type: saved_chart
+    w: 36
+    x: 0
+    y: 12
+  - h: 8
+    properties:
+      chartSlug: expensor-fire-years-by-month
+      title: FIRE years
+    tabUuid: cea0b73f-5fc7-5e73-9ecc-e7afc2fea424
+    tileSlug: expensor-fire-years-by-month
+    type: saved_chart
+    w: 18
+    x: 0
+    y: 21
+  - h: 8
+    properties:
+      chartSlug: expensor-survival-months-by-month
+      title: Survival months
+    tabUuid: cea0b73f-5fc7-5e73-9ecc-e7afc2fea424
+    tileSlug: expensor-survival-months-by-month
+    type: saved_chart
+    w: 18
+    x: 18
+    y: 21
 version: 1

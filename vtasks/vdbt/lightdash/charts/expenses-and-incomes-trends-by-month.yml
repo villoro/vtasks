@@ -4,37 +4,52 @@ chartConfig:
       legend:
         show: true
       series:
-        - color: '#F9D45C'
+        - color: '#CFF7DE'
           encode:
             xRef:
-              field: marts_expensor__monthly_trends_month_date_month
+              field: marts_expensor__monthly_kpis_month_date_month
             yRef:
-              field: marts_expensor__monthly_trends_sum_trend_eur
-              pivotValues:
-                - field: marts_expensor__monthly_trends_category
-                  value: result
+              field: marts_expensor__monthly_kpis_sum_incomes_eur
           showSymbol: false
           type: line
-        - color: '#E75454'
+        - color: '#FFDCD1'
           encode:
             xRef:
-              field: marts_expensor__monthly_trends_month_date_month
+              field: marts_expensor__monthly_kpis_month_date_month
             yRef:
-              field: marts_expensor__monthly_trends_sum_trend_eur
-              pivotValues:
-                - field: marts_expensor__monthly_trends_category
-                  value: expenses
+              field: marts_expensor__monthly_kpis_sum_expenses_eur
           showSymbol: false
           type: line
-        - color: '#88BF4D'
+        - color: '#FFF2CC'
           encode:
             xRef:
-              field: marts_expensor__monthly_trends_month_date_month
+              field: marts_expensor__monthly_kpis_month_date_month
             yRef:
-              field: marts_expensor__monthly_trends_sum_trend_eur
-              pivotValues:
-                - field: marts_expensor__monthly_trends_category
-                  value: incomes
+              field: marts_expensor__monthly_kpis_sum_result_eur
+          showSymbol: false
+          type: line
+        - color: '#22C55E'
+          encode:
+            xRef:
+              field: marts_expensor__monthly_kpis_month_date_month
+            yRef:
+              field: marts_expensor__monthly_kpis_sum_incomes_trend_eur
+          showSymbol: false
+          type: line
+        - color: '#FF5722'
+          encode:
+            xRef:
+              field: marts_expensor__monthly_kpis_month_date_month
+            yRef:
+              field: marts_expensor__monthly_kpis_sum_expenses_trend_eur
+          showSymbol: false
+          type: line
+        - color: '#FFC107'
+          encode:
+            xRef:
+              field: marts_expensor__monthly_kpis_month_date_month
+            yRef:
+              field: marts_expensor__monthly_kpis_sum_result_trend_eur
           showSymbol: false
           type: line
     layout:
@@ -42,40 +57,57 @@ chartConfig:
       showGridX: false
       showGridY: true
       showIncompletePeriod: true
-      xField: marts_expensor__monthly_trends_month_date_month
+      xField: marts_expensor__monthly_kpis_month_date_month
       yField:
-        - marts_expensor__monthly_trends_sum_trend_eur
+        - marts_expensor__monthly_kpis_sum_incomes_eur
+        - marts_expensor__monthly_kpis_sum_expenses_eur
+        - marts_expensor__monthly_kpis_sum_result_eur
+        - marts_expensor__monthly_kpis_sum_incomes_trend_eur
+        - marts_expensor__monthly_kpis_sum_expenses_trend_eur
+        - marts_expensor__monthly_kpis_sum_result_trend_eur
   type: cartesian
 contentType: chart
-description: null
+description: Each month (light) and its trend (strong)
 metricQuery:
   additionalMetrics: []
   customDimensions: []
   dimensions:
-    - marts_expensor__monthly_trends_month_date_month
-    - marts_expensor__monthly_trends_category
-  exploreName: marts_expensor__monthly_trends
-  filters: {}
+    - marts_expensor__monthly_kpis_month_date_month
+  exploreName: marts_expensor__monthly_kpis
+  filters:
+    dimensions:
+      and:
+        - id: a578c363-7dfe-5ecb-aa19-49ed50ea194c
+          operator: notNull
+          target:
+            fieldId: marts_expensor__monthly_kpis_incomes_eur
+          values: []
   limit: 5000
   metricOverrides: {}
   metrics:
-    - marts_expensor__monthly_trends_sum_trend_eur
+    - marts_expensor__monthly_kpis_sum_incomes_eur
+    - marts_expensor__monthly_kpis_sum_incomes_trend_eur
+    - marts_expensor__monthly_kpis_sum_expenses_eur
+    - marts_expensor__monthly_kpis_sum_expenses_trend_eur
+    - marts_expensor__monthly_kpis_sum_result_eur
+    - marts_expensor__monthly_kpis_sum_result_trend_eur
   sorts:
     - descending: false
-      fieldId: marts_expensor__monthly_trends_month_date_month
+      fieldId: marts_expensor__monthly_kpis_month_date_month
   tableCalculations: []
   timezone: project_timezone
-name: Expenses and incomes trends by month
-pivotConfig:
-  columns:
-    - marts_expensor__monthly_trends_category
+name: Incomes, expenses and result by month
 slug: expenses-and-incomes-trends-by-month
 spaceSlug: expensor
 tableConfig:
   columnOrder:
-    - marts_expensor__monthly_trends_month_date_month
-    - marts_expensor__monthly_trends_category
-    - marts_expensor__monthly_trends_sum_trend_eur
-tableName: marts_expensor__monthly_trends
+    - marts_expensor__monthly_kpis_month_date_month
+    - marts_expensor__monthly_kpis_sum_incomes_eur
+    - marts_expensor__monthly_kpis_sum_incomes_trend_eur
+    - marts_expensor__monthly_kpis_sum_expenses_eur
+    - marts_expensor__monthly_kpis_sum_expenses_trend_eur
+    - marts_expensor__monthly_kpis_sum_result_eur
+    - marts_expensor__monthly_kpis_sum_result_trend_eur
+tableName: marts_expensor__monthly_kpis
 verification: null
 version: 1

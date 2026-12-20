@@ -1,49 +1,56 @@
 chartConfig:
   config:
     comparisonFormat: percentage
+    comparisonLabel: vs the 12 months before
     flipColors: true
     selectedField: marts_expensor__transactions_sum_total_amount
     showBigNumberLabel: false
     showComparison: true
   type: big_number
 contentType: chart
-description: null
+description: Shared expenses in the last 12 months (rolling), compared with the 12 months before
 metricQuery:
   additionalMetrics: []
   customDimensions: []
   dimensions:
-    - marts_expensor__transactions_transaction_date_year
+    - marts_expensor__transactions_years_ago
   exploreName: marts_expensor__transactions
   filters:
     dimensions:
       and:
-        - id: 50d1ad94-db79-5a68-a70c-5f9ae1250048
-          operator: equals
-          target:
-            fieldId: marts_expensor__transactions_transaction_type
-          values:
-            - expenses
-        - id: ceb2ee0d-8619-5702-9d74-dd20aa2bff01
+        - id: 6cddb69e-1b49-5dc2-a343-a48b62632f3a
           operator: equals
           target:
             fieldId: marts_expensor__transactions_account
           values:
             - FraVi
+        - id: 4d2b8065-438e-5964-9ec3-5b711bb006cf
+          operator: equals
+          target:
+            fieldId: marts_expensor__transactions_transaction_type
+          values:
+            - expenses
+        - id: 113ac28e-a996-573a-8a4c-d900a3cc41c5
+          operator: lessThanOrEqual
+          target:
+            fieldId: marts_expensor__transactions_years_ago
+          values:
+            - 1
   limit: 2
   metricOverrides: {}
   metrics:
     - marts_expensor__transactions_sum_total_amount
   sorts:
-    - descending: true
-      fieldId: marts_expensor__transactions_transaction_date_year
+    - descending: false
+      fieldId: marts_expensor__transactions_years_ago
   tableCalculations: []
   timezone: project_timezone
-name: Yearly expenses trend [fravi]
+name: FraVi expenses last 12 months
 slug: yearly-expenses-trend-fravi
-spaceSlug: expensor
+spaceSlug: fravi
 tableConfig:
   columnOrder:
-    - marts_expensor__transactions_transaction_date_year
+    - marts_expensor__transactions_years_ago
     - marts_expensor__transactions_sum_total_amount
 tableName: marts_expensor__transactions
 verification: null

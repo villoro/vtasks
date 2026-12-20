@@ -4,309 +4,119 @@ chartConfig:
       legend:
         show: true
       series:
-        - color: '#DCDFE0'
+        - color: '#B71C1C'
           encode:
             xRef:
-              field: marts_expensor__transactions_transaction_date_month
+              field: marts_expensor__monthly_trends_month_of_year
             yRef:
-              field: pct
+              field: marts_expensor__monthly_trends_sum_trend_eur
               pivotValues:
-                - field: marts_expensor__transactions_category
-                  value: Other Expense
-          stack: stack
-          type: bar
-        - color: '#227FD2'
+                - field: marts_expensor__monthly_trends_calendar_years_ago
+                  value: '0'
+          name: This year
+          showSymbol: false
+          type: line
+        - color: '#D32F2F'
           encode:
             xRef:
-              field: marts_expensor__transactions_transaction_date_month
+              field: marts_expensor__monthly_trends_month_of_year
             yRef:
-              field: pct
+              field: marts_expensor__monthly_trends_sum_trend_eur
               pivotValues:
-                - field: marts_expensor__transactions_category
-                  value: Travel
-          stack: stack
-          type: bar
-        - color: '#A7D07C'
+                - field: marts_expensor__monthly_trends_calendar_years_ago
+                  value: '1'
+          name: Last year
+          showSymbol: false
+          type: line
+        - color: '#F44336'
           encode:
             xRef:
-              field: marts_expensor__transactions_transaction_date_month
+              field: marts_expensor__monthly_trends_month_of_year
             yRef:
-              field: pct
+              field: marts_expensor__monthly_trends_sum_trend_eur
               pivotValues:
-                - field: marts_expensor__transactions_category
-                  value: Gas
-          stack: stack
-          type: bar
-        - color: '#EF8C8C'
+                - field: marts_expensor__monthly_trends_calendar_years_ago
+                  value: '2'
+          name: 2 years ago
+          showSymbol: false
+          type: line
+        - color: '#E57373'
           encode:
             xRef:
-              field: marts_expensor__transactions_transaction_date_month
+              field: marts_expensor__monthly_trends_month_of_year
             yRef:
-              field: pct
+              field: marts_expensor__monthly_trends_sum_trend_eur
               pivotValues:
-                - field: marts_expensor__transactions_category
-                  value: Furniture
-          stack: stack
-          type: bar
-        - color: '#F3F3F4'
+                - field: marts_expensor__monthly_trends_calendar_years_ago
+                  value: '3'
+          name: 3 years ago
+          showSymbol: false
+          type: line
+        - color: '#FFCDD2'
           encode:
             xRef:
-              field: marts_expensor__transactions_transaction_date_month
+              field: marts_expensor__monthly_trends_month_of_year
             yRef:
-              field: pct
+              field: marts_expensor__monthly_trends_sum_trend_eur
               pivotValues:
-                - field: marts_expensor__transactions_category
-                  value: Other Exp
-          stack: stack
-          type: bar
-        - color: '#C7EAEA'
-          encode:
-            xRef:
-              field: marts_expensor__transactions_transaction_date_month
-            yRef:
-              field: pct
-              pivotValues:
-                - field: marts_expensor__transactions_category
-                  value: Study
-          stack: stack
-          type: bar
-        - color: '#689636'
-          encode:
-            xRef:
-              field: marts_expensor__transactions_transaction_date_month
-            yRef:
-              field: pct
-              pivotValues:
-                - field: marts_expensor__transactions_category
-                  value: Transport
-          stack: stack
-          type: bar
-        - color: '#F9D45C'
-          encode:
-            xRef:
-              field: marts_expensor__transactions_transaction_date_month
-            yRef:
-              field: pct
-              pivotValues:
-                - field: marts_expensor__transactions_category
-                  value: Utilities
-          stack: stack
-          type: bar
-        - color: '#87BCEC'
-          encode:
-            xRef:
-              field: marts_expensor__transactions_transaction_date_month
-            yRef:
-              field: pct
-              pivotValues:
-                - field: marts_expensor__transactions_category
-                  value: Leisure
-          stack: stack
-          type: bar
-        - color: '#8A5EB0'
-          encode:
-            xRef:
-              field: marts_expensor__transactions_transaction_date_month
-            yRef:
-              field: pct
-              pivotValues:
-                - field: marts_expensor__transactions_category
-                  value: Objects
-          stack: stack
-          type: bar
-        - color: '#F7CBA9'
-          encode:
-            xRef:
-              field: marts_expensor__transactions_transaction_date_month
-            yRef:
-              field: pct
-              pivotValues:
-                - field: marts_expensor__transactions_category
-                  value: Supermarket
-          stack: stack
-          type: bar
-        - color: '#FBE499'
-          encode:
-            xRef:
-              field: marts_expensor__transactions_transaction_date_month
-            yRef:
-              field: pct
-              pivotValues:
-                - field: marts_expensor__transactions_category
-                  value: Rent
-          stack: stack
-          type: bar
-        - color: '#A989C5'
-          encode:
-            xRef:
-              field: marts_expensor__transactions_transaction_date_month
-            yRef:
-              field: pct
-              pivotValues:
-                - field: marts_expensor__transactions_category
-                  value: Software
-          stack: stack
-          type: bar
-        - color: '#F2A86F'
-          encode:
-            xRef:
-              field: marts_expensor__transactions_transaction_date_month
-            yRef:
-              field: pct
-              pivotValues:
-                - field: marts_expensor__transactions_category
-                  value: Restaurant
-          stack: stack
-          type: bar
-        - color: '#ED8535'
-          encode:
-            xRef:
-              field: marts_expensor__transactions_transaction_date_month
-            yRef:
-              field: pct
-              pivotValues:
-                - field: marts_expensor__transactions_category
-                  value: Bar
-          stack: stack
-          type: bar
-        - color: '#E75454'
-          encode:
-            xRef:
-              field: marts_expensor__transactions_transaction_date_month
-            yRef:
-              field: pct
-              pivotValues:
-                - field: marts_expensor__transactions_category
-                  value: Clothes
-          stack: stack
-          type: bar
-        - color: '#C8B4DA'
-          encode:
-            xRef:
-              field: marts_expensor__transactions_transaction_date_month
-            yRef:
-              field: pct
-              pivotValues:
-                - field: marts_expensor__transactions_category
-                  value: Presents
-          stack: stack
-          type: bar
-        - color: '#F7C41F'
-          encode:
-            xRef:
-              field: marts_expensor__transactions_transaction_date_month
-            yRef:
-              field: pct
-              pivotValues:
-                - field: marts_expensor__transactions_category
-                  value: Subscriptions
-          stack: stack
-          type: bar
-        - color: '#F7C4C4'
-          encode:
-            xRef:
-              field: marts_expensor__transactions_transaction_date_month
-            yRef:
-              field: pct
-              pivotValues:
-                - field: marts_expensor__transactions_category
-                  value: Vehicles
-          stack: stack
-          type: bar
-        - color: '#69C8C8'
-          encode:
-            xRef:
-              field: marts_expensor__transactions_transaction_date_month
-            yRef:
-              field: pct
-              pivotValues:
-                - field: marts_expensor__transactions_category
-                  value: Health
-          stack: stack
-          type: bar
-        - encode:
-            xRef:
-              field: marts_expensor__transactions_transaction_date_month
-            yRef:
-              field: pct
-              pivotValues:
-                - field: marts_expensor__transactions_category
-                  value: Services
-          stack: stack
-          type: bar
-      yAxis:
-        - max: 1
+                - field: marts_expensor__monthly_trends_calendar_years_ago
+                  value: '4'
+          name: 4 years ago
+          showSymbol: false
+          type: line
     layout:
-      flipAxes: true
+      flipAxes: false
       showGridX: false
       showGridY: true
       showIncompletePeriod: true
-      stack: true
-      xField: marts_expensor__transactions_transaction_date_month
+      xField: marts_expensor__monthly_trends_month_of_year
       yField:
-        - pct
+        - marts_expensor__monthly_trends_sum_trend_eur
   type: cartesian
 contentType: chart
-description: null
+description: 'Smoothed expenses by month of the year: one line per year, the current one darkest'
 metricQuery:
   additionalMetrics: []
   customDimensions: []
   dimensions:
-    - marts_expensor__transactions_category
-    - marts_expensor__transactions_transaction_date_month
-  exploreName: marts_expensor__transactions
+    - marts_expensor__monthly_trends_month_of_year
+    - marts_expensor__monthly_trends_calendar_years_ago
+  exploreName: marts_expensor__monthly_trends
   filters:
     dimensions:
       and:
-        - id: e05ba701-bc75-54fa-81da-97be09539805
-          operator: inThePast
-          settings:
-            completed: true
-            unitOfTime: months
-          target:
-            fieldId: marts_expensor__transactions_transaction_date_month
-          values:
-            - 12
-        - id: 50d1ad94-db79-5a68-a70c-5f9ae1250048
+        - id: 285e6333-8c99-5ef3-939d-6861d1982464
           operator: equals
           target:
-            fieldId: marts_expensor__transactions_transaction_type
+            fieldId: marts_expensor__monthly_trends_category
           values:
             - expenses
-        - id: dcaa4846-8d17-5275-9e0c-45c1c97948a7
-          operator: equals
+        - id: 47e70bf5-b1c5-56e8-95d0-9c33ff7864c1
+          operator: lessThanOrEqual
           target:
-            fieldId: marts_expensor__transactions_is_excluded
+            fieldId: marts_expensor__monthly_trends_calendar_years_ago
           values:
-            - false
+            - 4
   limit: 5000
   metricOverrides: {}
   metrics:
-    - marts_expensor__transactions_sum_personal_amount
+    - marts_expensor__monthly_trends_sum_trend_eur
   sorts:
-    - descending: true
-      fieldId: marts_expensor__transactions_transaction_date_month
-  tableCalculations:
-    - displayName: '% of total'
-      format:
-        round: 1
-        type: percent
-      name: pct
-      sql: ${marts_expensor__transactions.sum_personal_amount} / NULLIF(SUM(${marts_expensor__transactions.sum_personal_amount})
-        OVER (PARTITION BY ${marts_expensor__transactions.transaction_date_month}), 0)
+    - descending: false
+      fieldId: marts_expensor__monthly_trends_month_of_year
+  tableCalculations: []
   timezone: project_timezone
-name: Last year monthly expenses by category
+name: Expenses trend, this year vs the 4 before
 pivotConfig:
   columns:
-    - marts_expensor__transactions_category
+    - marts_expensor__monthly_trends_calendar_years_ago
 slug: last-year-monthly-expenses-by-category
 spaceSlug: expensor
 tableConfig:
   columnOrder:
-    - marts_expensor__transactions_category
-    - marts_expensor__transactions_transaction_date_month
-    - pct
-    - marts_expensor__transactions_sum_personal_amount
-tableName: marts_expensor__transactions
+    - marts_expensor__monthly_trends_month_of_year
+    - marts_expensor__monthly_trends_calendar_years_ago
+    - marts_expensor__monthly_trends_sum_trend_eur
+tableName: marts_expensor__monthly_trends
 verification: null
 version: 1

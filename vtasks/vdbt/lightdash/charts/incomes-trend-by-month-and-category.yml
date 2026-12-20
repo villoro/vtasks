@@ -4,92 +4,8 @@ chartConfig:
       legend:
         show: true
       series:
-        - areaStyle: {}
-          color: '#689636'
-          encode:
-            xRef:
-              field: marts_expensor__monthly_by_category_trends_month_date_month
-            yRef:
-              field: marts_expensor__monthly_by_category_trends_sum_trend_eur
-              pivotValues:
-                - field: marts_expensor__monthly_by_category_trends_category
-                  value: Craftsmanship
-          stack: stack
-          type: line
-        - areaStyle: {}
-          color: '#F7C41F'
-          encode:
-            xRef:
-              field: marts_expensor__monthly_by_category_trends_month_date_month
-            yRef:
-              field: marts_expensor__monthly_by_category_trends_sum_trend_eur
-              pivotValues:
-                - field: marts_expensor__monthly_by_category_trends_category
-                  value: Bonus
-          stack: stack
-          type: line
-        - areaStyle: {}
-          color: '#A7D07C'
-          encode:
-            xRef:
-              field: marts_expensor__monthly_by_category_trends_month_date_month
-            yRef:
-              field: marts_expensor__monthly_by_category_trends_sum_trend_eur
-              pivotValues:
-                - field: marts_expensor__monthly_by_category_trends_category
-                  value: Classes
-          stack: stack
-          type: line
-        - areaStyle: {}
-          color: '#ED8535'
-          encode:
-            xRef:
-              field: marts_expensor__monthly_by_category_trends_month_date_month
-            yRef:
-              field: marts_expensor__monthly_by_category_trends_sum_trend_eur
-              pivotValues:
-                - field: marts_expensor__monthly_by_category_trends_category
-                  value: Gestkom
-          stack: stack
-          type: line
-        - areaStyle: {}
-          color: '#E75454'
-          encode:
-            xRef:
-              field: marts_expensor__monthly_by_category_trends_month_date_month
-            yRef:
-              field: marts_expensor__monthly_by_category_trends_sum_trend_eur
-              pivotValues:
-                - field: marts_expensor__monthly_by_category_trends_category
-                  value: Family
-          stack: stack
-          type: line
-        - areaStyle: {}
-          color: '#C7EAEA'
-          encode:
-            xRef:
-              field: marts_expensor__monthly_by_category_trends_month_date_month
-            yRef:
-              field: marts_expensor__monthly_by_category_trends_sum_trend_eur
-              pivotValues:
-                - field: marts_expensor__monthly_by_category_trends_category
-                  value: Selling Objects
-          stack: stack
-          type: line
-        - areaStyle: {}
-          color: '#F3F3F4'
-          encode:
-            xRef:
-              field: marts_expensor__monthly_by_category_trends_month_date_month
-            yRef:
-              field: marts_expensor__monthly_by_category_trends_sum_trend_eur
-              pivotValues:
-                - field: marts_expensor__monthly_by_category_trends_category
-                  value: Other Inc
-          stack: stack
-          type: line
-        - areaStyle: {}
-          color: '#FBE499'
+        - areaStyle: &id001 {}
+          color: '#FFF7B3'
           encode:
             xRef:
               field: marts_expensor__monthly_by_category_trends_month_date_month
@@ -98,6 +14,98 @@ chartConfig:
               pivotValues:
                 - field: marts_expensor__monthly_by_category_trends_category
                   value: Payroll
+          showSymbol: false
+          stack: stack
+          type: line
+        - areaStyle: *id001
+          color: '#FFEB3B'
+          encode:
+            xRef:
+              field: marts_expensor__monthly_by_category_trends_month_date_month
+            yRef:
+              field: marts_expensor__monthly_by_category_trends_sum_trend_eur
+              pivotValues:
+                - field: marts_expensor__monthly_by_category_trends_category
+                  value: Bonus
+          showSymbol: false
+          stack: stack
+          type: line
+        - areaStyle: *id001
+          color: '#FFAD33'
+          encode:
+            xRef:
+              field: marts_expensor__monthly_by_category_trends_month_date_month
+            yRef:
+              field: marts_expensor__monthly_by_category_trends_sum_trend_eur
+              pivotValues:
+                - field: marts_expensor__monthly_by_category_trends_category
+                  value: Gestkom
+          showSymbol: false
+          stack: stack
+          type: line
+        - areaStyle: *id001
+          color: '#BADB94'
+          encode:
+            xRef:
+              field: marts_expensor__monthly_by_category_trends_month_date_month
+            yRef:
+              field: marts_expensor__monthly_by_category_trends_sum_trend_eur
+              pivotValues:
+                - field: marts_expensor__monthly_by_category_trends_category
+                  value: Classes
+          showSymbol: false
+          stack: stack
+          type: line
+        - areaStyle: *id001
+          color: '#8BC34A'
+          encode:
+            xRef:
+              field: marts_expensor__monthly_by_category_trends_month_date_month
+            yRef:
+              field: marts_expensor__monthly_by_category_trends_sum_trend_eur
+              pivotValues:
+                - field: marts_expensor__monthly_by_category_trends_category
+                  value: Craftsmanship
+          showSymbol: false
+          stack: stack
+          type: line
+        - areaStyle: *id001
+          color: '#FF5722'
+          encode:
+            xRef:
+              field: marts_expensor__monthly_by_category_trends_month_date_month
+            yRef:
+              field: marts_expensor__monthly_by_category_trends_sum_trend_eur
+              pivotValues:
+                - field: marts_expensor__monthly_by_category_trends_category
+                  value: Family
+          showSymbol: false
+          stack: stack
+          type: line
+        - areaStyle: *id001
+          color: '#9ADBF9'
+          encode:
+            xRef:
+              field: marts_expensor__monthly_by_category_trends_month_date_month
+            yRef:
+              field: marts_expensor__monthly_by_category_trends_sum_trend_eur
+              pivotValues:
+                - field: marts_expensor__monthly_by_category_trends_category
+                  value: Selling Objects
+          showSymbol: false
+          stack: stack
+          type: line
+        - areaStyle: *id001
+          color: '#B3B3B3'
+          encode:
+            xRef:
+              field: marts_expensor__monthly_by_category_trends_month_date_month
+            yRef:
+              field: marts_expensor__monthly_by_category_trends_sum_trend_eur
+              pivotValues:
+                - field: marts_expensor__monthly_by_category_trends_category
+                  value: Other Inc
+          showSymbol: false
           stack: stack
           type: line
     layout:
@@ -105,13 +113,13 @@ chartConfig:
       showGridX: false
       showGridY: true
       showIncompletePeriod: true
-      stack: true
+      stack: stack
       xField: marts_expensor__monthly_by_category_trends_month_date_month
       yField:
         - marts_expensor__monthly_by_category_trends_sum_trend_eur
   type: cartesian
 contentType: chart
-description: null
+description: Smoothed incomes per month, by category
 metricQuery:
   additionalMetrics: []
   customDimensions: []
@@ -122,13 +130,13 @@ metricQuery:
   filters:
     dimensions:
       and:
-        - id: 1a1caab3-93b9-5135-a55c-cbeb37993c22
+        - id: 5fabede1-7af5-5c69-b06c-c48923b593ea
           operator: equals
           target:
             fieldId: marts_expensor__monthly_by_category_trends_transaction_type
           values:
             - incomes
-        - id: 12c26151-faa3-55a7-9b42-4680eaeb5296
+        - id: 510215a2-0fb0-5246-b60c-5103ec6c0c02
           operator: equals
           target:
             fieldId: marts_expensor__monthly_by_category_trends_is_total
@@ -143,7 +151,7 @@ metricQuery:
       fieldId: marts_expensor__monthly_by_category_trends_month_date_month
   tableCalculations: []
   timezone: project_timezone
-name: Incomes trend by month and category
+name: Incomes by month and category (trend)
 pivotConfig:
   columns:
     - marts_expensor__monthly_by_category_trends_category

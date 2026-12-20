@@ -1,0 +1,89 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: Shared expenses (the FraVi account), full amounts
+filters:
+  dimensions:
+    - disabled: false
+      label: Category
+      operator: equals
+      required: false
+      target:
+        fieldId: marts_expensor__transactions_category
+        tableName: marts_expensor__transactions
+      values: []
+    - disabled: false
+      label: Dates
+      operator: inBetween
+      required: false
+      target:
+        fieldId: marts_expensor__transactions_transaction_date_day
+        tableName: marts_expensor__transactions
+      tileTargets:
+        expenses-by-month-fravi: false
+        monthly-expenses-trend-fravi: false
+        yearly-expenses-trend-fravi: false
+      values: []
+  metrics: []
+  tableCalculations: []
+name: FraVi
+slug: fravi
+spaceSlug: fravi
+tabs: []
+tiles:
+  - h: 3
+    properties:
+      chartSlug: monthly-expenses-trend-fravi
+      title: Expenses last month
+    tileSlug: monthly-expenses-trend-fravi
+    type: saved_chart
+    w: 12
+    x: 0
+    y: 0
+  - h: 3
+    properties:
+      chartSlug: yearly-expenses-trend-fravi
+      title: Expenses last 12 months
+    tileSlug: yearly-expenses-trend-fravi
+    type: saved_chart
+    w: 12
+    x: 12
+    y: 0
+  - h: 3
+    properties:
+      chartSlug: expenses-by-month-fravi
+      title: Expenses this year
+    tileSlug: expenses-by-month-fravi
+    type: saved_chart
+    w: 12
+    x: 24
+    y: 0
+  - h: 10
+    properties:
+      chartSlug: expenses-by-month-and-category-fravi
+      title: Expenses by month and category
+    tileSlug: expenses-by-month-and-category-fravi
+    type: saved_chart
+    w: 36
+    x: 0
+    y: 3
+  - h: 11
+    properties:
+      chartSlug: last-year-monthly-expenses-by-category-fravi
+      title: Expenses by category, last 12 months
+    tileSlug: last-year-monthly-expenses-by-category-fravi
+    type: saved_chart
+    w: 24
+    x: 0
+    y: 13
+  - h: 11
+    properties:
+      chartSlug: fravi-expenses-by-category-last-12-months
+      title: Share by category, last 12 months
+    tileSlug: fravi-expenses-by-category-last-12-months
+    type: saved_chart
+    w: 12
+    x: 24
+    y: 13
+version: 1
