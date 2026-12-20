@@ -36,7 +36,10 @@ joined AS (
         coalesce(s.investments_eur, 0) AS investments_eur,
         coalesce(s.invested_eur, 0) AS invested_eur,
         coalesce(s.home_equity_eur, 0) AS home_equity_eur,
-        coalesce(s.home_debt_eur, 0) AS home_debt_eur
+        coalesce(s.home_debt_eur, 0) AS home_debt_eur,
+        -- Everything earned and spent so far (the current month has no flows yet, so it keeps the last total)
+        sum(coalesce(f.incomes_eur, 0)) OVER (ORDER BY coalesce(f.month_date, s.month_date)) AS cum_incomes_eur,
+        sum(coalesce(f.expenses_eur, 0)) OVER (ORDER BY coalesce(f.month_date, s.month_date)) AS cum_expenses_eur
     FROM flows AS f
     FULL OUTER JOIN stocks AS s
         ON f.month_date = s.month_date
@@ -63,11 +66,15 @@ final AS (
         round(home_debt_eur, 2) AS home_debt_eur,
         round(liquid_eur + investments_eur, 2) AS financial_worth_eur,
         round(liquid_eur + investments_eur + home_equity_eur, 2) AS total_worth_eur,
+        round(cum_incomes_eur, 2) AS cum_incomes_eur,
+        round(cum_expenses_eur, 2) AS cum_expenses_eur,
 
         -------- ratios (on the trends, the raw months are too noisy)
         round(result_trend_eur / nullif(incomes_trend_eur, 0), 4) AS savings_ratio,
         round(liquid_eur / nullif(expenses_trend_eur, 0), 2) AS survival_months,
         round((liquid_eur + investments_eur) / nullif(12 * expenses_trend_eur, 0), 2) AS fire_years,
+        -- How much of everything earned is still there
+        round((liquid_eur + investments_eur + home_equity_eur) / nullif(cum_incomes_eur, 0), 4) AS worth_to_incomes,
         {% for rate in passive_rates %}
         round((liquid_eur + investments_eur) * {{ rate }} / 100 / 12, 2) AS passive_income_{{ rate }}_eur,
         {% endfor %}

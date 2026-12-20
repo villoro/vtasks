@@ -95,6 +95,24 @@ models:
           label: Savings ratio (period)
           format: percent
           round: 0
+        sum_cum_incomes_eur:
+          type: sum
+          sql: ${TABLE}.cum_incomes_eur
+          label: Incomes (cumulative)
+          format: eur
+          round: 0
+        sum_cum_expenses_eur:
+          type: sum
+          sql: ${TABLE}.cum_expenses_eur
+          label: Expenses (cumulative)
+          format: eur
+          round: 0
+        avg_worth_to_incomes:
+          type: average
+          sql: ${TABLE}.worth_to_incomes
+          label: Worth / all incomes
+          format: percent
+          round: 0
         avg_savings_ratio:
           type: average
           sql: ${TABLE}.savings_ratio
@@ -216,12 +234,30 @@ models:
           dimension:
             type: number
         description: Liquid plus investments plus home equity
+      - name: cum_incomes_eur
+        data_type: double
+        meta:
+          dimension:
+            type: number
+        description: All incomes up to this month
+      - name: cum_expenses_eur
+        data_type: double
+        meta:
+          dimension:
+            type: number
+        description: All expenses up to this month
       - name: savings_ratio
         data_type: double
         meta:
           dimension:
             type: number
         description: Result trend / incomes trend
+      - name: worth_to_incomes
+        data_type: double
+        meta:
+          dimension:
+            type: number
+        description: "Total worth / all incomes so far: how much of everything earned is still there"
       - name: survival_months
         data_type: double
         meta:

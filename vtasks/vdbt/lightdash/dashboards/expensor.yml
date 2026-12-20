@@ -31,6 +31,8 @@ filters:
         expensor-savings-ratio-fire: false
         expensor-survival-months: false
         expensor-survival-months-by-month: false
+        expensor-total-worth: false
+        expensor-worth-to-incomes: false
         financial-assets-trend: false
         home-equity-trend: false
         last-year-monthly-expenses-by-category: false
@@ -145,14 +147,24 @@ tiles:
     y: 12
   - h: 9
     properties:
-      chartSlug: total-values-overtime
+      chartSlug: expensor-total-worth
       title: Total worth
     tabUuid: 0d8ac282-943b-5cb2-904f-d9ffc35e9a89
-    tileSlug: total-values-overtime
+    tileSlug: expensor-total-worth
     type: saved_chart
     w: 18
     x: 18
     y: 12
+  - h: 10
+    properties:
+      chartSlug: total-values-overtime
+      title: Earned and spent vs worth
+    tabUuid: 0d8ac282-943b-5cb2-904f-d9ffc35e9a89
+    tileSlug: total-values-overtime
+    type: saved_chart
+    w: 36
+    x: 0
+    y: 21
   - h: 10
     properties:
       chartSlug: expenses-trend-by-month-and-category
@@ -423,4 +435,14 @@ tiles:
     w: 18
     x: 18
     y: 21
+  - h: 8
+    properties:
+      chartSlug: expensor-worth-to-incomes
+      title: Worth / all incomes
+    tabUuid: cea0b73f-5fc7-5e73-9ecc-e7afc2fea424
+    tileSlug: expensor-worth-to-incomes
+    type: saved_chart
+    w: 36
+    x: 0
+    y: 29
 version: 1

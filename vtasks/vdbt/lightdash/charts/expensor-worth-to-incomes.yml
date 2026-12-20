@@ -1,0 +1,62 @@
+chartConfig:
+  config:
+    eChartsConfig:
+      legend:
+        show: true
+      series:
+        - areaStyle:
+            opacity: 0.15
+          color: '#000000'
+          encode:
+            xRef:
+              field: marts_expensor__monthly_kpis_month_date_month
+            yRef:
+              field: marts_expensor__monthly_kpis_avg_worth_to_incomes
+          showSymbol: false
+          type: line
+    layout:
+      flipAxes: false
+      showGridX: false
+      showGridY: true
+      showIncompletePeriod: true
+      xField: marts_expensor__monthly_kpis_month_date_month
+      yField:
+        - marts_expensor__monthly_kpis_avg_worth_to_incomes
+  type: cartesian
+contentType: chart
+description: 'Total worth / everything earned so far: how much of all the incomes is still there (since 2014, the first years
+  are tiny numbers)'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - marts_expensor__monthly_kpis_month_date_month
+  exploreName: marts_expensor__monthly_kpis
+  filters:
+    dimensions:
+      and:
+        - id: 5eeab0af-4703-53bf-a652-9608581e3fb1
+          operator: greaterThanOrEqual
+          target:
+            fieldId: marts_expensor__monthly_kpis_month_date
+          values:
+            - '2014-01-01'
+  limit: 5000
+  metricOverrides: {}
+  metrics:
+    - marts_expensor__monthly_kpis_avg_worth_to_incomes
+  sorts:
+    - descending: false
+      fieldId: marts_expensor__monthly_kpis_month_date_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Worth / all incomes
+slug: expensor-worth-to-incomes
+spaceSlug: expensor
+tableConfig:
+  columnOrder:
+    - marts_expensor__monthly_kpis_month_date_month
+    - marts_expensor__monthly_kpis_avg_worth_to_incomes
+tableName: marts_expensor__monthly_kpis
+verification: null
+version: 1
