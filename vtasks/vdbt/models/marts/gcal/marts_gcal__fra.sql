@@ -5,10 +5,6 @@ WITH events AS (
     WHERE NOT is_personal AND NOT is_whole_day_event
 ),
 
-aliases AS (
-    SELECT * FROM {{ ref('fra_aliases') }}
-),
-
 daily_stats AS (
     SELECT
         -------- dims
@@ -66,24 +62,20 @@ parsed AS (
 final AS (
     SELECT
         -------- dims
-        p.start_day,
-        p.title,
-        p.studio,
-        coalesce(a_project.clean, p.raw_project) AS project,
-        coalesce(a_task.clean, p.raw_task_or_text) AS task,
+        start_day,
+        title,
+        studio,
+        raw_project AS project,
+        raw_task_or_text AS task,
 
         -------- measures
-        p.duration_hours,
+        duration_hours,
 
         -------- time related
-        DATE_TRUNC('week', p.start_day) AS week,
-        STRFTIME(DATE_TRUNC('month', p.start_day), '%Y-%m') AS month
-    FROM parsed AS p
-    LEFT JOIN aliases AS a_project
-        ON a_project.field = 'project' AND p.raw_project = a_project.raw
-    LEFT JOIN aliases AS a_task
-        ON a_task.field = 'task' AND p.raw_task_or_text = a_task.raw
-    ORDER BY p.start_day, p.title
+        DATE_TRUNC('week', start_day) AS week,
+        STRFTIME(DATE_TRUNC('month', start_day), '%Y-%m') AS month
+    FROM parsed
+    ORDER BY start_day, title
 )
 
 SELECT * FROM final

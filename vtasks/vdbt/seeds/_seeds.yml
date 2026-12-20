@@ -1,5 +1,0 @@
-version: 2
-
-seeds:
-  - name: fra_aliases
-    description: Fixes for typos in Fra's event titles (`marts_gcal__fra`). `field` is `project` or `task`.

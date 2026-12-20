@@ -4,8 +4,8 @@ models:
   - name: marts_gcal__fra
     description: >
       Fra's billed hours (the `fra.work` calendar) by day and event title. Titles look like `MQ - Puigsoler (P)`:
-      the studio code, what she did there (a project or a task of one) and an optional task code. Typos are fixed with
-      the `fra_aliases` seed.
+      the studio code, what she did there (a project or a task of one) and an optional task code. Typos are not fixed
+      here (fix them in the calendar), so they show up in the dashboard.
 
     # Lightdash: metrics (the time intervals of the date columns are generated automatically)
     meta:

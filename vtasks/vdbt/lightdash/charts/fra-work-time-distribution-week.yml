@@ -4,7 +4,7 @@ chartConfig:
       legend:
         show: true
       series:
-        - color: '#14B8A6'
+        - color: '#22C55E'
           encode:
             xRef:
               field: marts_gcal__fra_start_day_week
