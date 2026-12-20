@@ -4,64 +4,62 @@ chartConfig:
       legend:
         show: true
       series:
-        - color: '#F7C41F'
+        - color: '#FFC107'
           encode:
             xRef:
               field: marts_books__read_read_date_year
             yRef:
-              field: pct
+              field: marts_books__read_pages_read
               pivotValues:
                 - field: marts_books__read_language
                   value: Italiano
           stack: stack
           type: bar
-        - color: '#509EE3'
+        - color: '#3B82F6'
           encode:
             xRef:
               field: marts_books__read_read_date_year
             yRef:
-              field: pct
+              field: marts_books__read_pages_read
               pivotValues:
                 - field: marts_books__read_language
                   value: Català
           stack: stack
           type: bar
-        - color: '#E75454'
+        - color: '#FF5722'
           encode:
             xRef:
               field: marts_books__read_read_date_year
             yRef:
-              field: pct
+              field: marts_books__read_pages_read
               pivotValues:
                 - field: marts_books__read_language
                   value: Español
           stack: stack
           type: bar
-        - color: '#88BF4D'
+        - color: '#22C55E'
           encode:
             xRef:
               field: marts_books__read_read_date_year
             yRef:
-              field: pct
+              field: marts_books__read_pages_read
               pivotValues:
                 - field: marts_books__read_language
                   value: English
           stack: stack
           type: bar
-      yAxis:
-        - max: 1
     layout:
       flipAxes: false
       showGridX: false
       showGridY: true
       showIncompletePeriod: true
-      stack: true
+      stack: stack100
       xField: marts_books__read_read_date_year
       yField:
-        - pct
+        - marts_books__read_pages_read
   type: cartesian
 contentType: chart
-description: null
+description: Share of the pages read each year, by language
 metricQuery:
   additionalMetrics: []
   customDimensions: []
@@ -77,14 +75,7 @@ metricQuery:
   sorts:
     - descending: false
       fieldId: marts_books__read_read_date_year
-  tableCalculations:
-    - displayName: '% of total'
-      format:
-        round: 1
-        type: percent
-      name: pct
-      sql: ${marts_books__read.pages_read} / NULLIF(SUM(${marts_books__read.pages_read}) OVER (PARTITION BY ${marts_books__read.read_date_year}),
-        0)
+  tableCalculations: []
   timezone: project_timezone
 name: Percentage read by language and year
 pivotConfig:
@@ -96,7 +87,6 @@ tableConfig:
   columnOrder:
     - marts_books__read_read_date_year
     - marts_books__read_language
-    - pct
     - marts_books__read_pages_read
 tableName: marts_books__read
 verification: null

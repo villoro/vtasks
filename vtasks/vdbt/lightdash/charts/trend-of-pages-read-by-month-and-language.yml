@@ -4,18 +4,7 @@ chartConfig:
       legend:
         show: true
       series:
-        - color: '#DCDFE0'
-          encode:
-            xRef:
-              field: marts_books__monthly_by_language_trends_month_date_month
-            yRef:
-              field: marts_books__monthly_by_language_trends_sum_trend
-              pivotValues:
-                - field: marts_books__monthly_by_language_trends_language
-                  value: Total
-          showSymbol: false
-          type: line
-        - color: '#F7C41F'
+        - color: '#FFC107'
           encode:
             xRef:
               field: marts_books__monthly_by_language_trends_month_date_month
@@ -25,8 +14,9 @@ chartConfig:
                 - field: marts_books__monthly_by_language_trends_language
                   value: Italiano
           showSymbol: false
+          smooth: true
           type: line
-        - color: '#509EE3'
+        - color: '#3B82F6'
           encode:
             xRef:
               field: marts_books__monthly_by_language_trends_month_date_month
@@ -36,19 +26,9 @@ chartConfig:
                 - field: marts_books__monthly_by_language_trends_language
                   value: Català
           showSymbol: false
+          smooth: true
           type: line
-        - color: '#88BF4D'
-          encode:
-            xRef:
-              field: marts_books__monthly_by_language_trends_month_date_month
-            yRef:
-              field: marts_books__monthly_by_language_trends_sum_trend
-              pivotValues:
-                - field: marts_books__monthly_by_language_trends_language
-                  value: English
-          showSymbol: false
-          type: line
-        - color: '#E75454'
+        - color: '#FF5722'
           encode:
             xRef:
               field: marts_books__monthly_by_language_trends_month_date_month
@@ -58,6 +38,31 @@ chartConfig:
                 - field: marts_books__monthly_by_language_trends_language
                   value: Español
           showSymbol: false
+          smooth: true
+          type: line
+        - color: '#22C55E'
+          encode:
+            xRef:
+              field: marts_books__monthly_by_language_trends_month_date_month
+            yRef:
+              field: marts_books__monthly_by_language_trends_sum_trend
+              pivotValues:
+                - field: marts_books__monthly_by_language_trends_language
+                  value: English
+          showSymbol: false
+          smooth: true
+          type: line
+        - color: '#1F1F1F'
+          encode:
+            xRef:
+              field: marts_books__monthly_by_language_trends_month_date_month
+            yRef:
+              field: marts_books__monthly_by_language_trends_sum_trend
+              pivotValues:
+                - field: marts_books__monthly_by_language_trends_language
+                  value: Total
+          showSymbol: false
+          smooth: true
           type: line
     layout:
       flipAxes: false
@@ -69,7 +74,7 @@ chartConfig:
         - marts_books__monthly_by_language_trends_sum_trend
   type: cartesian
 contentType: chart
-description: null
+description: Pages read per month, smoothed (Gaussian kernel, the last months are provisional). Closed months only.
 metricQuery:
   additionalMetrics: []
   customDimensions: []
@@ -80,7 +85,7 @@ metricQuery:
   filters:
     dimensions:
       and:
-        - id: ad255189-8ad7-5330-b58f-8c3af01833ca
+        - id: 9965114d-b976-5214-acf0-c72cfc7f0549
           operator: equals
           target:
             fieldId: marts_books__monthly_by_language_trends_metric

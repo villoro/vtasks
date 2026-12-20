@@ -4,14 +4,14 @@ chartConfig:
     showBigNumberLabel: false
   type: big_number
 contentType: chart
-description: null
+description: Pages read, all time
 metricQuery:
   additionalMetrics: []
   customDimensions: []
   dimensions: []
   exploreName: marts_books__read
   filters: {}
-  limit: 5000
+  limit: 1
   metricOverrides: {}
   metrics:
     - marts_books__read_pages_read

@@ -89,9 +89,11 @@ it outside the repo when needed: `scripts/lightdash/cli.sh install-skills --path
 ## Differences from the Metabase dashboards
 
 - Smartscalars (big numbers with a comparison) compare the latest period with the previous one, but the "N periods
-  ago" comparison is gone. "Total books read" and "Total pages read" show the all-time total.
-- 100% stacked charts are done with a table calculation (share of the x group); the ones where categories come and
-  go (stacked areas over sparse data break in the chart library) are bars instead of areas.
+  ago" comparison is gone. In Books, the comparisons are the last 12 months against the 12 before (the `years_ago`
+  dimension of `marts_books__read`), which work at any time of the year, and the all-time totals have no comparison.
+- 100% stacked charts are done with a table calculation (share of the x group) in the migrated charts; new ones use
+  `layout.stack: stack100` (Books does). The ones where categories come and go (stacked areas over sparse data break
+  in the chart library) are bars instead of areas.
 - "Paid working hours by week" and "Working hours by week" read `marts_gcal__weekly_work_trends` (hours and trend).
   The Metabase cards used `marts_gcal__working_days`, a table that dbt no longer builds.
 - "Trend of pages read by month and language" now filters `metric = pages` (the model gained a `metric` column

@@ -1,0 +1,45 @@
+chartConfig:
+  config:
+    comparisonFormat: percentage
+    comparisonLabel: vs previous 12 months
+    selectedField: marts_books__read_hours_read
+    showBigNumberLabel: false
+    showComparison: true
+  type: big_number
+contentType: chart
+description: Reading hours (from the 34_Books calendar) of the books finished in the last 365 days, compared with the 365
+  days before
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - marts_books__read_years_ago
+  exploreName: marts_books__read
+  filters:
+    dimensions:
+      and:
+        - id: 72700703-cc7d-5cfd-a85f-3322cb9b5b44
+          operator: lessThanOrEqual
+          target:
+            fieldId: marts_books__read_years_ago
+          values:
+            - 1
+  limit: 2
+  metricOverrides: {}
+  metrics:
+    - marts_books__read_hours_read
+  sorts:
+    - descending: false
+      fieldId: marts_books__read_years_ago
+  tableCalculations: []
+  timezone: project_timezone
+name: Hours read, last 12 months
+slug: hours-read-last-12-months
+spaceSlug: books
+tableConfig:
+  columnOrder:
+    - marts_books__read_years_ago
+    - marts_books__read_hours_read
+tableName: marts_books__read
+verification: null
+version: 1
