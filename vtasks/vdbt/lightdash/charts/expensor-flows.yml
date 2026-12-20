@@ -1,0 +1,40 @@
+chartConfig:
+  config:
+    metricFieldId: marts_expensor__flows_sum_value_eur
+    nodeAlign: left
+    nodeLayout: merged
+    orient: horizontal
+    sourceFieldId: marts_expensor__flows_source
+    targetFieldId: marts_expensor__flows_target
+  type: sankey
+contentType: chart
+description: Income categories to incomes, incomes to expenses and savings (or savings to expenses when the period spent more
+  than it earned), and expenses to their categories. Pick the period with the dashboard filter
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - marts_expensor__flows_source
+    - marts_expensor__flows_target
+  exploreName: marts_expensor__flows
+  filters: {}
+  limit: 5000
+  metricOverrides: {}
+  metrics:
+    - marts_expensor__flows_sum_value_eur
+  sorts:
+    - descending: true
+      fieldId: marts_expensor__flows_sum_value_eur
+  tableCalculations: []
+  timezone: project_timezone
+name: Where the money goes
+slug: expensor-flows
+spaceSlug: expensor
+tableConfig:
+  columnOrder:
+    - marts_expensor__flows_source
+    - marts_expensor__flows_target
+    - marts_expensor__flows_sum_value_eur
+tableName: marts_expensor__flows
+verification: null
+version: 1

@@ -17,6 +17,7 @@ filters:
         expenses-vs-incomes-by-year: false
         expensor-fire-years: false
         expensor-fire-years-by-month: false
+        expensor-flows: false
         expensor-home: false
         expensor-investments-vs-invested: false
         expensor-liquid: false
@@ -46,6 +47,54 @@ filters:
         total-worth-trend-wealth: false
         yearly-income-trend: false
       values: []
+    - disabled: false
+      label: Period
+      operator: equals
+      required: true
+      target:
+        fieldId: marts_expensor__flows_period
+        tableName: marts_expensor__flows
+      tileTargets:
+        expenses-and-incomes-trends-by-month: false
+        expenses-by-year-and-category: false
+        expenses-trend-by-month-and-category: false
+        expenses-vs-incomes-by-year: false
+        expensor-fire-years: false
+        expensor-fire-years-by-month: false
+        expensor-home: false
+        expensor-investments-vs-invested: false
+        expensor-liquid: false
+        expensor-liquid-by-type: false
+        expensor-liquid-wealth: false
+        expensor-passive-income: false
+        expensor-passive-income-4: false
+        expensor-result-last-month: false
+        expensor-savings-ratio: false
+        expensor-savings-ratio-by-month: false
+        expensor-savings-ratio-by-year: false
+        expensor-savings-ratio-fire: false
+        expensor-survival-months: false
+        expensor-survival-months-by-month: false
+        expensor-total-worth: false
+        expensor-worth-to-incomes: false
+        financial-assets-trend: false
+        home-equity-trend: false
+        incomes-by-category-last-12-months: false
+        incomes-by-year-and-category: false
+        incomes-trend-by-month-and-category: false
+        last-year-monthly-expenses-by-category: false
+        monthly-expenses-trend: false
+        monthly-income-trend: false
+        salary-by-month: false
+        total-values-overtime: false
+        total-worth-by-type: false
+        total-worth-by-type-share: false
+        total-worth-trend: false
+        total-worth-trend-wealth: false
+        yearly-expenses-by-category: false
+        yearly-income-trend: false
+      values:
+        - Last 12 months
   metrics: []
   tableCalculations: []
 name: Expensor
@@ -58,11 +107,14 @@ tabs:
   - name: Expenses & incomes
     order: 1
     uuid: b243d126-3711-5579-8f99-c7263a2ee24b
-  - name: Wealth
+  - name: Flows
     order: 2
+    uuid: 3f1448d1-0ea7-542e-b35d-27f22d24c70c
+  - name: Wealth
+    order: 3
     uuid: d86105c5-435f-55f9-9908-39949e61426a
   - name: FIRE
-    order: 3
+    order: 4
     uuid: cea0b73f-5fc7-5e73-9ecc-e7afc2fea424
 tiles:
   - h: 3
@@ -255,6 +307,16 @@ tiles:
     w: 36
     x: 0
     y: 47
+  - h: 16
+    properties:
+      chartSlug: expensor-flows
+      title: Where the money goes
+    tabUuid: 3f1448d1-0ea7-542e-b35d-27f22d24c70c
+    tileSlug: expensor-flows
+    type: saved_chart
+    w: 36
+    x: 0
+    y: 0
   - h: 3
     properties:
       chartSlug: total-worth-trend

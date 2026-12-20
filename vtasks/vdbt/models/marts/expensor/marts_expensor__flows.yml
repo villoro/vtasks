@@ -1,0 +1,91 @@
+version: 2
+
+models:
+  - name: marts_expensor__flows
+    description: >
+      Money flows for a Sankey diagram, one row per period and link: income categories -> Incomes -> Expenses ->
+      expense categories, plus the result of the period. A positive result is `Incomes -> Savings`, a negative one is
+      `From savings -> Expenses` (the savings pay for what the incomes did not cover). The direction is decided per
+      period (each month, each year, the last 12 months and all time, closed months only), so always filter a
+      single `period`: summing periods would mix both directions.
+
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - period
+            - source
+            - target
+
+    # Lightdash: metrics
+    meta:
+      metrics:
+        sum_value_eur:
+          type: sum
+          sql: ${TABLE}.value_eur
+          label: Value (EUR)
+          format: eur
+          round: 0
+
+    columns:
+      # -------- pks
+      - name: period
+        description: "`YYYY-MM` (a month), `YYYY` (a year), `Last 12 months` or `All time`"
+        data_type: varchar
+        meta:
+          dimension:
+            type: string
+        tests: [not_null]
+      - name: source
+        description: Node the money comes from (an income category, `Incomes`, `Expenses` or `From savings`)
+        data_type: varchar
+        meta:
+          dimension:
+            type: string
+        tests: [not_null]
+      - name: target
+        description: Node the money goes to (`Incomes`, `Expenses`, `Savings` or an expense category)
+        data_type: varchar
+        meta:
+          dimension:
+            type: string
+        tests: [not_null]
+
+      # -------- dims
+      - name: period_type
+        description: Kind of period
+        data_type: varchar
+        meta:
+          dimension:
+            type: string
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['month', 'year', 'last_12_months', 'all']
+      - name: period_start
+        description: First month of the period
+        data_type: date
+        meta:
+          dimension:
+            type: date
+        tests: [not_null]
+      - name: flow_type
+        description: >
+          `income` (category -> Incomes), `expense` (Expenses -> category), `spent` (Incomes -> Expenses), `saved`
+          (Incomes -> Savings) or `from_savings` (From savings -> Expenses)
+        data_type: varchar
+        meta:
+          dimension:
+            type: string
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['income', 'expense', 'spent', 'saved', 'from_savings']
+
+      # -------- measures
+      - name: value_eur
+        description: Money that flows from source to target in the period (always positive)
+        data_type: double
+        meta:
+          dimension:
+            type: number
+        tests: [not_null]
