@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: marts_expensor__home_budget_vs_costs
+    description: One row per renovation category, the accepted budgets (with IVA) against what was paid so far.
+
+    # Lightdash: metrics
+    meta:
+      metrics:
+        sum_budget_eur:
+          type: sum
+          sql: ${TABLE}.budget_eur
+          label: Budget with IVA (EUR)
+          format: eur
+          round: 0
+        sum_budget_without_vat_eur:
+          type: sum
+          sql: ${TABLE}.budget_without_vat_eur
+          label: Budget without IVA (EUR)
+          format: eur
+          round: 0
+        sum_cost_eur:
+          type: sum
+          sql: ${TABLE}.cost_eur
+          label: Paid (EUR)
+          format: eur
+          round: 0
+        sum_remaining_eur:
+          type: sum
+          sql: ${TABLE}.remaining_eur
+          label: Remaining (EUR)
+          format: eur
+          round: 0
+
+    columns:
+      # -------- pk
+      - name: category
+        description: Category of the works. A category with costs and no accepted budget shows up with budget 0.
+        tests: [unique, not_null]
+
+      # -------- measures
+      - name: budget_without_vat_eur
+        description: Sum of the accepted budgets without IVA, in EUR.
+      - name: budget_eur
+        description: Sum of the accepted budgets with IVA (`home.budget_vat` var), in EUR.
+      - name: cost_eur
+        description: Paid so far for the renovation (`marts_expensor__home_costs`), in EUR.
+      - name: remaining_eur
+        description: Budget with IVA minus paid. Negative when the category went over budget.
+
+      # -------- flags
+      - name: has_budget
+        description: Whether the category has an accepted budget.
