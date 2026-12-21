@@ -1,0 +1,69 @@
+chartConfig:
+  config:
+    columns:
+      marts_expensor__transactions_category:
+        name: Category
+        visible: true
+      marts_expensor__transactions_notes:
+        name: Notes
+        visible: true
+      marts_expensor__transactions_sum_total_amount:
+        name: Amount
+        visible: true
+      marts_expensor__transactions_transaction_date_day:
+        name: Date
+        visible: true
+    hideRowNumbers: true
+    metricsAsRows: false
+    showColumnCalculation: false
+    showResultsTotal: false
+    showRowCalculation: false
+    showSubtotals: false
+    showTableNames: false
+  type: table
+contentType: chart
+description: Every expense of the home, newest first
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - marts_expensor__transactions_transaction_date_day
+    - marts_expensor__transactions_category
+    - marts_expensor__transactions_notes
+  exploreName: marts_expensor__transactions
+  filters:
+    dimensions:
+      and:
+        - id: 265fe232-3907-5071-b496-3a46cbc77ee4
+          operator: equals
+          target:
+            fieldId: marts_expensor__transactions_account
+          values:
+            - Home
+        - id: 3b2d3269-3cd4-5653-996f-3cd4298b1e83
+          operator: equals
+          target:
+            fieldId: marts_expensor__transactions_transaction_type
+          values:
+            - expenses
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - marts_expensor__transactions_sum_total_amount
+  sorts:
+    - descending: true
+      fieldId: marts_expensor__transactions_transaction_date_day
+  tableCalculations: []
+  timezone: project_timezone
+name: 'Home: transactions'
+slug: home-transactions
+spaceSlug: home
+tableConfig:
+  columnOrder:
+    - marts_expensor__transactions_transaction_date_day
+    - marts_expensor__transactions_category
+    - marts_expensor__transactions_notes
+    - marts_expensor__transactions_sum_total_amount
+tableName: marts_expensor__transactions
+verification: null
+version: 1
