@@ -2,15 +2,25 @@ chartConfig:
   config:
     eChartsConfig:
       legend:
-        show: false
+        show: true
       series:
         - areaStyle: {}
-          color: '#0C6E63'
+          color: '#3A76FF'
           encode:
             xRef:
-              field: marts_expensor__home_costs_transaction_date_month
+              field: marts_expensor__home_monthly_month_date_month
             yRef:
-              field: cumulative_spent
+              field: marts_expensor__home_monthly_sum_cumulative_paid_eur
+          name: Paid
+          showSymbol: false
+          type: line
+        - color: '#FFC33A'
+          encode:
+            xRef:
+              field: marts_expensor__home_monthly_month_date_month
+            yRef:
+              field: marts_expensor__home_monthly_sum_budget_eur
+          name: Budget with IVA
           showSymbol: false
           type: line
     layout:
@@ -18,44 +28,38 @@ chartConfig:
       showGridX: false
       showGridY: true
       showIncompletePeriod: true
-      xField: marts_expensor__home_costs_transaction_date_month
+      xField: marts_expensor__home_monthly_month_date_month
       yField:
-        - cumulative_spent
+        - marts_expensor__home_monthly_sum_cumulative_paid_eur
+        - marts_expensor__home_monthly_sum_budget_eur
   type: cartesian
 contentType: chart
-description: Total paid for the renovation over time
+description: Total paid for the renovation over time, against the total accepted budget with IVA
 metricQuery:
   additionalMetrics: []
   customDimensions: []
   dimensions:
-    - marts_expensor__home_costs_transaction_date_month
-  exploreName: marts_expensor__home_costs
+    - marts_expensor__home_monthly_month_date_month
+  exploreName: marts_expensor__home_monthly
   filters: {}
   limit: 5000
   metricOverrides: {}
   metrics:
-    - marts_expensor__home_costs_sum_cost_eur
+    - marts_expensor__home_monthly_sum_cumulative_paid_eur
+    - marts_expensor__home_monthly_sum_budget_eur
   sorts:
     - descending: false
-      fieldId: marts_expensor__home_costs_transaction_date_month
-  tableCalculations:
-    - displayName: Cumulative paid (EUR)
-      format:
-        currency: EUR
-        round: 0
-        type: currency
-      name: cumulative_spent
-      sql: SUM(${marts_expensor__home_costs.sum_cost_eur}) OVER (ORDER BY ${marts_expensor__home_costs.transaction_date_month}
-        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+      fieldId: marts_expensor__home_monthly_month_date_month
+  tableCalculations: []
   timezone: project_timezone
-name: 'Home: cumulative paid'
+name: 'Home: cumulative paid vs budget'
 slug: home-cumulative-spent
 spaceSlug: home
 tableConfig:
   columnOrder:
-    - marts_expensor__home_costs_transaction_date_month
-    - marts_expensor__home_costs_sum_cost_eur
-    - cumulative_spent
-tableName: marts_expensor__home_costs
+    - marts_expensor__home_monthly_month_date_month
+    - marts_expensor__home_monthly_sum_cumulative_paid_eur
+    - marts_expensor__home_monthly_sum_budget_eur
+tableName: marts_expensor__home_monthly
 verification: null
 version: 1

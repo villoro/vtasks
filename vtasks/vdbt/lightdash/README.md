@@ -139,10 +139,13 @@ it outside the repo when needed: `scripts/lightdash/cli.sh install-skills --path
 - **Purchase vs renovation**: Home account expenses on `home.purchase_date` (dbt var, 2026-01-16) or before are the
   purchase and are left out; everything after is the renovation (`marts_expensor__home_costs`).
 - **Budgets**: the `Pressupostos` sheet of the `Reforma HZ22` spreadsheet (`raw__gsheets.home_budgets`). Only quotes with
-  `Estat = Acceptat` count. They are without IVA, so `home.budget_vat` (dbt var, 10%) is added to compare them with what
-  was paid (`marts_expensor__home_budget_vs_costs`, one row per category).
+  `Estat = Acceptat` count. The sheet has the price without IVA (`Preu brut`), the IVA of each quote (`IVA`, 10% or 21%)
+  and the price with IVA (`Preu net`): the budget compared with what was paid is `Preu net`
+  (`marts_expensor__home_budget_vs_costs`, one row per category; `marts_expensor__home_monthly` for the cumulative paid
+  against the total budget).
 - **Categories must match** between the sheet and Money Lover: a category with costs and no budget usually means the
   names differ. Fix the name at the source, not in dbt.
+- **Colors**: the villoro.com brand colors, paid in blue `#3A76FF` and budget in yellow `#FFC33A`.
 
 ## Style guide
 
@@ -170,8 +173,7 @@ it outside the repo when needed: `scripts/lightdash/cli.sh install-skills --path
 `#22C55E`, expenses red 500 `#FF5722`, result amber `#FFC107` (the same hues, light, for raw months behind a trend),
 total worth black, liquid blue `#3B82F6`, investments brown `#795548` and savings ratio purple `#A855F7`. Newer than the
 reports, and picked to stay apart from black: financial worth (liquid + investments) indigo 600 `#2326EB`, invested
-pink 400 `#F06BAD`, and the home in teal, equity 700 `#0C6E63` and debt 200 `#91F3E8`. The Home dashboard uses the same teal: spend 500 `#14B8A6`,
-cumulative 700 `#0C6E63`. Categories and investment types
+pink 400 `#F06BAD`, and the home in teal, equity 700 `#0C6E63` and debt 200 `#91F3E8`. Categories and investment types
 use the reports' palette too (the full list is in the charts, `groupColorOverrides` and series colors). Ratios are lines
 (the raw months light, the trend strong), never areas. Stacks put the big everyday categories (Rent, Utilities, Supermarket...) at the bottom.
 

@@ -13,6 +13,8 @@ casted_and_renamed AS (
 
         -------- measures
         {{ gsheet_to_numeric('"Preu brut"::varchar') }} :: decimal(10, 2) AS budget_without_vat,
+        {{ gsheet_to_numeric('"IVA"::varchar') }} :: decimal(5, 2) / 100 AS vat_rate,
+        {{ gsheet_to_numeric('"Preu net"::varchar') }} :: decimal(10, 2) AS budget_with_vat,
 
         -------- metadata
         _source,
