@@ -8,14 +8,15 @@ final AS (
         category,
         provider,
         status,
-        status = 'Acceptat' AS is_accepted,
+        -- Finalitzat: accepted and the works are done
+        status IN ('Acceptat', 'Finalitzat') AS is_accepted,
         description,
-        comments,
 
         -------- measures
         budget_without_vat,
         vat_rate,
         budget_with_vat,
+        pending,
 
         -------- metadata
         _source,

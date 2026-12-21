@@ -12,13 +12,11 @@ models:
       - name: provider
         description: Who made the quote.
       - name: status
-        description: Status of the quote (Acceptat when it was accepted).
+        description: Status of the quote (Acceptat, Finalitzat when the works are done, Descartat).
       - name: is_accepted
-        description: Whether the quote was accepted. Only accepted quotes count as budget.
+        description: Whether the quote was accepted (Acceptat or Finalitzat). Only accepted quotes count as budget.
       - name: description
         description: Free text about the quote.
-      - name: comments
-        description: Free text comments.
 
       # -------- measures
       - name: budget_without_vat
@@ -27,6 +25,8 @@ models:
         description: IVA of the quote (IVA), as a fraction (0.10 for 10%).
       - name: budget_with_vat
         description: Amount of the quote with IVA (Preu net), in EUR. Comparable with what was paid.
+      - name: pending
+        description: What is known to be still pending to pay for the quote (Pendent), in EUR. 0 when empty.
 
       # -------- metadata
       - name: _source
