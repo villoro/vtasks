@@ -148,6 +148,14 @@ it outside the repo when needed: `scripts/lightdash/cli.sh install-skills --path
 - **Pending**: the `Pendent` column of the sheet, what is known to be still pending to pay for each quote. Expected total
   = paid + pending, and "expected vs budget" = budget - expected total (negative: over budget). Pending is not always
   budget - paid (extras, discounts), which is why it is read from the sheet.
+- **Deviation** from the budget (`marts_expensor__home_budget_vs_costs`): paid - budget and paid + pending - budget per
+  category, in EUR and in % of the budget (`*_deviation_pct` metrics, categories without budget left out). Positive is
+  over budget.
+- **Category filter**: one dashboard filter for every tile. The tiles read three explores (`home_costs`,
+  `home_budget_vs_costs`, `home_monthly`), so the filter maps each tile to the `category` of its own explore with
+  `tileTargets`. That is why `marts_expensor__home_monthly` has one row per month **and category**.
+- To check a dashboard filter in a preview without a browser, open the dashboard with `?filters=<url-encoded JSON>`:
+  the `filters` of `GET /api/v1/dashboards/<slug>?projectUuid=<uuid>` with new `values` (same filter ids).
 - **Colors**: the villoro.com brand colors, paid in blue `#3A76FF` and budget in yellow `#FFC33A`; pending (and the
   expected total) in vtint red 500 `#FF5722`.
 
