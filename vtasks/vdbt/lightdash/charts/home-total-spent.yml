@@ -1,44 +1,30 @@
 chartConfig:
   config:
-    selectedField: marts_expensor__transactions_sum_total_amount
+    selectedField: marts_expensor__home_costs_sum_cost_eur
     showBigNumberLabel: false
     showComparison: false
   type: big_number
 contentType: chart
-description: 'Everything spent on the home (the Home account): purchase and works'
+description: 'Paid for the renovation: the Home account after the purchase day'
 metricQuery:
   additionalMetrics: []
   customDimensions: []
   dimensions: []
-  exploreName: marts_expensor__transactions
-  filters:
-    dimensions:
-      and:
-        - id: 265fe232-3907-5071-b496-3a46cbc77ee4
-          operator: equals
-          target:
-            fieldId: marts_expensor__transactions_account
-          values:
-            - Home
-        - id: 3b2d3269-3cd4-5653-996f-3cd4298b1e83
-          operator: equals
-          target:
-            fieldId: marts_expensor__transactions_transaction_type
-          values:
-            - expenses
+  exploreName: marts_expensor__home_costs
+  filters: {}
   limit: 5000
   metricOverrides: {}
   metrics:
-    - marts_expensor__transactions_sum_total_amount
+    - marts_expensor__home_costs_sum_cost_eur
   sorts: []
   tableCalculations: []
   timezone: project_timezone
-name: 'Home: total spent'
+name: 'Home: paid for the renovation'
 slug: home-total-spent
 spaceSlug: home
 tableConfig:
   columnOrder:
-    - marts_expensor__transactions_sum_total_amount
-tableName: marts_expensor__transactions
+    - marts_expensor__home_costs_sum_cost_eur
+tableName: marts_expensor__home_costs
 verification: null
 version: 1

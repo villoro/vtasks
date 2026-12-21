@@ -32,6 +32,9 @@ sources:
 
       - name: mortgage
 
+      - name: home_budgets
+        description: Renovation budgets (sheet Pressupostos of Reforma HZ22), one row per quote
+
       - name: liquid_month
         loaded_at_field: _exported_at
         freshness:

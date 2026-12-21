@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: marts_expensor__home_costs
+    description: Renovation costs, the expenses of the Home account after the purchase day (`home.purchase_date` var).
+
+    # Lightdash: metrics (the time intervals of the date columns are generated automatically)
+    meta:
+      metrics:
+        sum_cost_eur:
+          type: sum
+          sql: ${TABLE}.cost_eur
+          label: Cost (EUR)
+          format: eur
+          round: 0
+
+    columns:
+      # -------- info
+      - name: transaction_date
+        description: The date of the payment.
+        data_type: date
+        meta:
+          dimension:
+            type: date
+        tests: [not_null]
+      - name: category
+        description: Category of the works (the Money Lover category).
+        tests: [not_null]
+      - name: notes
+        description: Notes of the transaction.
+
+      # -------- measures
+      - name: cost_eur
+        description: Amount paid, in EUR (with IVA).
+        data_type: decimal
+        meta:
+          dimension:
+            type: number
+
+      # -------- metadata
+      - name: _source
+        description: Metadata field containing the source of the data.
+      - name: _exported_at
+        description: Metadata field indicating when the data was exported.
+      - name: _n_updates
+        description: Metadata field containing the number of updates applied to the row.
