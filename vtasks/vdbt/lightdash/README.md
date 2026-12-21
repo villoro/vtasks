@@ -139,7 +139,7 @@ it outside the repo when needed: `scripts/lightdash/cli.sh install-skills --path
 - **Purchase vs renovation**: Home account expenses on `home.purchase_date` (dbt var, 2026-01-16) or before are the
   purchase and are left out; everything after is the renovation (`marts_expensor__home_costs`).
 - **Budgets**: the `Pressupostos` sheet of the `Reforma HZ22` spreadsheet (`raw__gsheets.home_budgets`). Only quotes with
-  `Estat = Acceptat` count. The sheet has the price without IVA (`Preu brut`), the IVA of each quote (`IVA`, 10% or 21%)
+  `Estat` `Acceptat` or `Finalitzat` (works done) count. The sheet has the price without IVA (`Preu brut`), the IVA of each quote (`IVA`, 10% or 21%)
   and the price with IVA (`Preu net`): the budget compared with what was paid is `Preu net`
   (`marts_expensor__home_budget_vs_costs`, one row per category; `marts_expensor__home_monthly` for the cumulative paid
   against the total budget).
