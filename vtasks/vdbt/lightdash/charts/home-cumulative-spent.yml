@@ -23,6 +23,15 @@ chartConfig:
           name: Budget with IVA
           showSymbol: false
           type: line
+        - color: '#FF5722'
+          encode:
+            xRef:
+              field: marts_expensor__home_monthly_month_date_month
+            yRef:
+              field: marts_expensor__home_monthly_sum_expected_eur
+          name: Expected total (paid + pending)
+          showSymbol: false
+          type: line
     layout:
       flipAxes: false
       showGridX: false
@@ -32,9 +41,10 @@ chartConfig:
       yField:
         - marts_expensor__home_monthly_sum_cumulative_paid_eur
         - marts_expensor__home_monthly_sum_budget_eur
+        - marts_expensor__home_monthly_sum_expected_eur
   type: cartesian
 contentType: chart
-description: Total paid for the renovation over time, against the total accepted budget with IVA
+description: Total paid for the renovation over time, against the expected total (paid + pending) and the budget with IVA
 metricQuery:
   additionalMetrics: []
   customDimensions: []
@@ -47,6 +57,7 @@ metricQuery:
   metrics:
     - marts_expensor__home_monthly_sum_cumulative_paid_eur
     - marts_expensor__home_monthly_sum_budget_eur
+    - marts_expensor__home_monthly_sum_expected_eur
   sorts:
     - descending: false
       fieldId: marts_expensor__home_monthly_month_date_month
@@ -60,6 +71,7 @@ tableConfig:
     - marts_expensor__home_monthly_month_date_month
     - marts_expensor__home_monthly_sum_cumulative_paid_eur
     - marts_expensor__home_monthly_sum_budget_eur
+    - marts_expensor__home_monthly_sum_expected_eur
 tableName: marts_expensor__home_monthly
 verification: null
 version: 1

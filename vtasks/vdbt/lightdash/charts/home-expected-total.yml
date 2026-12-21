@@ -1,0 +1,30 @@
+chartConfig:
+  config:
+    selectedField: marts_expensor__home_budget_vs_costs_sum_expected_eur
+    showBigNumberLabel: false
+    showComparison: false
+  type: big_number
+contentType: chart
+description: 'Expected total cost of the renovation: paid plus pending'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions: []
+  exploreName: marts_expensor__home_budget_vs_costs
+  filters: {}
+  limit: 5000
+  metricOverrides: {}
+  metrics:
+    - marts_expensor__home_budget_vs_costs_sum_expected_eur
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: 'Home: expected total'
+slug: home-expected-total
+spaceSlug: home
+tableConfig:
+  columnOrder:
+    - marts_expensor__home_budget_vs_costs_sum_expected_eur
+tableName: marts_expensor__home_budget_vs_costs
+verification: null
+version: 1

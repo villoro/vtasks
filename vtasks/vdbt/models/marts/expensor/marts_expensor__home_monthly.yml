@@ -4,7 +4,7 @@ models:
   - name: marts_expensor__home_monthly
     description: >
       One row per month of the renovation, from the first payment to the current month (months without payments
-      included): paid, cumulative paid and the total accepted budget with IVA.
+      included): paid, cumulative paid, the total accepted budget with IVA and the expected total (paid plus pending).
 
     # Lightdash: metrics (one row per month, so the sums are the values of the month)
     meta:
@@ -25,6 +25,12 @@ models:
           type: sum
           sql: ${TABLE}.budget_eur
           label: Budget with IVA (EUR)
+          format: eur
+          round: 0
+        sum_expected_eur:
+          type: sum
+          sql: ${TABLE}.expected_eur
+          label: Expected total (EUR)
           format: eur
           round: 0
 
@@ -53,6 +59,13 @@ models:
             type: number
       - name: budget_eur
         description: Total of the accepted budgets with IVA (Preu net), in EUR. The same on every row.
+        data_type: decimal
+        meta:
+          dimension:
+            type: number
+      - name: expected_eur
+        description: Expected total cost of the renovation, everything paid plus what is still pending, in EUR. The same on
+          every row.
         data_type: decimal
         meta:
           dimension:

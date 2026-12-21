@@ -2,7 +2,9 @@ version: 2
 
 models:
   - name: marts_expensor__home_budget_vs_costs
-    description: One row per renovation category, the accepted budgets (with IVA) against what was paid so far.
+    description: >
+      One row per renovation category, the accepted budgets (with IVA) against what was paid so far and what is
+      still pending.
 
     # Lightdash: metrics
     meta:
@@ -29,6 +31,24 @@ models:
           type: sum
           sql: ${TABLE}.remaining_eur
           label: Remaining (EUR)
+          format: eur
+          round: 0
+        sum_pending_eur:
+          type: sum
+          sql: ${TABLE}.pending_eur
+          label: Pending (EUR)
+          format: eur
+          round: 0
+        sum_expected_eur:
+          type: sum
+          sql: ${TABLE}.expected_eur
+          label: Expected total (EUR)
+          format: eur
+          round: 0
+        sum_expected_vs_budget_eur:
+          type: sum
+          sql: ${TABLE}.expected_vs_budget_eur
+          label: Expected vs budget (EUR)
           format: eur
           round: 0
 
@@ -59,6 +79,25 @@ models:
             type: number
       - name: remaining_eur
         description: Budget with IVA minus paid. Negative when the category went over budget.
+        data_type: decimal
+        meta:
+          dimension:
+            type: number
+
+      - name: pending_eur
+        description: Still pending to pay (Pendent of the accepted budgets), in EUR.
+        data_type: decimal
+        meta:
+          dimension:
+            type: number
+      - name: expected_eur
+        description: Expected total cost, paid plus pending, in EUR.
+        data_type: decimal
+        meta:
+          dimension:
+            type: number
+      - name: expected_vs_budget_eur
+        description: Budget with IVA minus the expected total. Negative when the category is expected to go over budget.
         data_type: decimal
         meta:
           dimension:
