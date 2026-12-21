@@ -1,0 +1,62 @@
+chartConfig:
+  config:
+    eChartsConfig:
+      legend:
+        show: true
+      series:
+        - color: '#3A76FF'
+          encode:
+            xRef:
+              field: marts_expensor__home_budget_vs_costs_category
+            yRef:
+              field: marts_expensor__home_budget_vs_costs_sum_paid_deviation_eur
+          name: Paid - budget
+          type: bar
+        - color: '#FF5722'
+          encode:
+            xRef:
+              field: marts_expensor__home_budget_vs_costs_category
+            yRef:
+              field: marts_expensor__home_budget_vs_costs_sum_expected_deviation_eur
+          name: Paid + pending - budget
+          type: bar
+    layout:
+      flipAxes: true
+      showGridX: true
+      showGridY: false
+      xField: marts_expensor__home_budget_vs_costs_category
+      yField:
+        - marts_expensor__home_budget_vs_costs_sum_paid_deviation_eur
+        - marts_expensor__home_budget_vs_costs_sum_expected_deviation_eur
+  type: cartesian
+contentType: chart
+description: 'Paid minus budget and paid plus pending minus budget (with IVA) per category, most over budget on top. Positive:
+  over budget'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - marts_expensor__home_budget_vs_costs_category
+  exploreName: marts_expensor__home_budget_vs_costs
+  filters: {}
+  limit: 5000
+  metricOverrides: {}
+  metrics:
+    - marts_expensor__home_budget_vs_costs_sum_paid_deviation_eur
+    - marts_expensor__home_budget_vs_costs_sum_expected_deviation_eur
+  sorts:
+    - descending: false
+      fieldId: marts_expensor__home_budget_vs_costs_sum_expected_deviation_eur
+  tableCalculations: []
+  timezone: project_timezone
+name: 'Home: deviation from the budget by category'
+slug: home-deviation-by-category
+spaceSlug: home
+tableConfig:
+  columnOrder:
+    - marts_expensor__home_budget_vs_costs_category
+    - marts_expensor__home_budget_vs_costs_sum_paid_deviation_eur
+    - marts_expensor__home_budget_vs_costs_sum_expected_deviation_eur
+tableName: marts_expensor__home_budget_vs_costs
+verification: null
+version: 1
