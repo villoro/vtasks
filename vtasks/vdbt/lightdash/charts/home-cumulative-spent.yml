@@ -23,7 +23,7 @@ chartConfig:
           name: Budget with IVA
           showSymbol: false
           type: line
-        - color: '#FF5722'
+        - color: '#1F1F1F'
           encode:
             xRef:
               field: marts_expensor__home_monthly_month_date_month

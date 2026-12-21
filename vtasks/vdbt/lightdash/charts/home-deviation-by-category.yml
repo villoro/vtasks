@@ -9,44 +9,52 @@ chartConfig:
             xRef:
               field: marts_expensor__home_budget_vs_costs_category
             yRef:
-              field: marts_expensor__home_budget_vs_costs_sum_paid_deviation_eur
-          name: Paid - budget
+              field: marts_expensor__home_budget_vs_costs_paid_deviation_pct
+          name: Paid vs budget
           type: bar
-        - color: '#FF5722'
+        - color: '#1F1F1F'
           encode:
             xRef:
               field: marts_expensor__home_budget_vs_costs_category
             yRef:
-              field: marts_expensor__home_budget_vs_costs_sum_expected_deviation_eur
-          name: Paid + pending - budget
-          type: bar
+              field: marts_expensor__home_budget_vs_costs_expected_deviation_pct
+          name: Paid + pending vs budget
+          type: scatter
     layout:
       flipAxes: true
       showGridX: true
       showGridY: false
       xField: marts_expensor__home_budget_vs_costs_category
       yField:
-        - marts_expensor__home_budget_vs_costs_sum_paid_deviation_eur
-        - marts_expensor__home_budget_vs_costs_sum_expected_deviation_eur
+        - marts_expensor__home_budget_vs_costs_paid_deviation_pct
+        - marts_expensor__home_budget_vs_costs_expected_deviation_pct
   type: cartesian
 contentType: chart
-description: 'Paid minus budget and paid plus pending minus budget (with IVA) per category, most over budget on top. Positive:
-  over budget'
+description: 'Paid (bar) and paid plus pending (dot) against the budget with IVA per category, in % of the budget, most over
+  budget on top. Positive: over budget'
 metricQuery:
   additionalMetrics: []
   customDimensions: []
   dimensions:
     - marts_expensor__home_budget_vs_costs_category
   exploreName: marts_expensor__home_budget_vs_costs
-  filters: {}
+  filters:
+    dimensions:
+      and:
+        - id: c6a2ecb6-33de-54d9-be4e-367f9c76ae37
+          operator: equals
+          target:
+            fieldId: marts_expensor__home_budget_vs_costs_has_budget
+          values:
+            - true
   limit: 5000
   metricOverrides: {}
   metrics:
-    - marts_expensor__home_budget_vs_costs_sum_paid_deviation_eur
-    - marts_expensor__home_budget_vs_costs_sum_expected_deviation_eur
+    - marts_expensor__home_budget_vs_costs_paid_deviation_pct
+    - marts_expensor__home_budget_vs_costs_expected_deviation_pct
   sorts:
     - descending: false
-      fieldId: marts_expensor__home_budget_vs_costs_sum_expected_deviation_eur
+      fieldId: marts_expensor__home_budget_vs_costs_expected_deviation_pct
   tableCalculations: []
   timezone: project_timezone
 name: 'Home: deviation from the budget by category'
@@ -55,8 +63,8 @@ spaceSlug: home
 tableConfig:
   columnOrder:
     - marts_expensor__home_budget_vs_costs_category
-    - marts_expensor__home_budget_vs_costs_sum_paid_deviation_eur
-    - marts_expensor__home_budget_vs_costs_sum_expected_deviation_eur
+    - marts_expensor__home_budget_vs_costs_paid_deviation_pct
+    - marts_expensor__home_budget_vs_costs_expected_deviation_pct
 tableName: marts_expensor__home_budget_vs_costs
 verification: null
 version: 1
