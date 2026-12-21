@@ -1,0 +1,30 @@
+chartConfig:
+  config:
+    selectedField: marts_expensor__home_budget_vs_costs_sum_budget_eur
+    showBigNumberLabel: false
+    showComparison: false
+  type: big_number
+contentType: chart
+description: Accepted budgets (sheet Pressupostos), with IVA
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions: []
+  exploreName: marts_expensor__home_budget_vs_costs
+  filters: {}
+  limit: 5000
+  metricOverrides: {}
+  metrics:
+    - marts_expensor__home_budget_vs_costs_sum_budget_eur
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: 'Home: renovation budget'
+slug: home-budget
+spaceSlug: home
+tableConfig:
+  columnOrder:
+    - marts_expensor__home_budget_vs_costs_sum_budget_eur
+tableName: marts_expensor__home_budget_vs_costs
+verification: null
+version: 1

@@ -8,7 +8,7 @@ chartConfig:
           color: '#0C6E63'
           encode:
             xRef:
-              field: marts_expensor__transactions_transaction_date_month
+              field: marts_expensor__home_costs_transaction_date_month
             yRef:
               field: cumulative_spent
           showSymbol: false
@@ -18,58 +18,44 @@ chartConfig:
       showGridX: false
       showGridY: true
       showIncompletePeriod: true
-      xField: marts_expensor__transactions_transaction_date_month
+      xField: marts_expensor__home_costs_transaction_date_month
       yField:
         - cumulative_spent
   type: cartesian
 contentType: chart
-description: Total spent on the home over time
+description: Total paid for the renovation over time
 metricQuery:
   additionalMetrics: []
   customDimensions: []
   dimensions:
-    - marts_expensor__transactions_transaction_date_month
-  exploreName: marts_expensor__transactions
-  filters:
-    dimensions:
-      and:
-        - id: 265fe232-3907-5071-b496-3a46cbc77ee4
-          operator: equals
-          target:
-            fieldId: marts_expensor__transactions_account
-          values:
-            - Home
-        - id: 3b2d3269-3cd4-5653-996f-3cd4298b1e83
-          operator: equals
-          target:
-            fieldId: marts_expensor__transactions_transaction_type
-          values:
-            - expenses
+    - marts_expensor__home_costs_transaction_date_month
+  exploreName: marts_expensor__home_costs
+  filters: {}
   limit: 5000
   metricOverrides: {}
   metrics:
-    - marts_expensor__transactions_sum_total_amount
+    - marts_expensor__home_costs_sum_cost_eur
   sorts:
     - descending: false
-      fieldId: marts_expensor__transactions_transaction_date_month
+      fieldId: marts_expensor__home_costs_transaction_date_month
   tableCalculations:
-    - displayName: Cumulative spent (EUR)
+    - displayName: Cumulative paid (EUR)
       format:
         currency: EUR
         round: 0
         type: currency
       name: cumulative_spent
-      sql: SUM(${marts_expensor__transactions.sum_total_amount}) OVER (ORDER BY ${marts_expensor__transactions.transaction_date_month}
+      sql: SUM(${marts_expensor__home_costs.sum_cost_eur}) OVER (ORDER BY ${marts_expensor__home_costs.transaction_date_month}
         ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
   timezone: project_timezone
-name: 'Home: cumulative spent'
+name: 'Home: cumulative paid'
 slug: home-cumulative-spent
 spaceSlug: home
 tableConfig:
   columnOrder:
-    - marts_expensor__transactions_transaction_date_month
-    - marts_expensor__transactions_sum_total_amount
+    - marts_expensor__home_costs_transaction_date_month
+    - marts_expensor__home_costs_sum_cost_eur
     - cumulative_spent
-tableName: marts_expensor__transactions
+tableName: marts_expensor__home_costs
 verification: null
 version: 1

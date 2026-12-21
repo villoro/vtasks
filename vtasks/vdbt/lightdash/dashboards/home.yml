@@ -2,17 +2,9 @@ config:
   isAddFilterDisabled: false
   isDateZoomDisabled: true
 contentType: dashboard
-description: Buying and renovating the home (the Home account), full amounts
+description: 'Renovating the home: what was paid (the Home account after the purchase) against the accepted budgets'
 filters:
-  dimensions:
-    - disabled: false
-      label: Category
-      operator: equals
-      required: false
-      target:
-        fieldId: marts_expensor__transactions_category
-        tableName: marts_expensor__transactions
-      values: []
+  dimensions: []
   metrics: []
   tableCalculations: []
 name: Home
@@ -23,34 +15,43 @@ tiles:
   - h: 3
     properties:
       chartSlug: home-total-spent
-      title: Total spent
+      title: Paid
     tileSlug: home-total-spent
     type: saved_chart
-    w: 12
+    w: 9
     x: 0
     y: 0
   - h: 3
     properties:
-      chartSlug: home-spent-this-year
-      title: Spent this year
-    tileSlug: home-spent-this-year
+      chartSlug: home-budget
+      title: Budget (with IVA)
+    tileSlug: home-budget
     type: saved_chart
-    w: 12
-    x: 12
+    w: 9
+    x: 9
+    y: 0
+  - h: 3
+    properties:
+      chartSlug: home-remaining-budget
+      title: Remaining budget
+    tileSlug: home-remaining-budget
+    type: saved_chart
+    w: 9
+    x: 18
     y: 0
   - h: 3
     properties:
       chartSlug: home-spent-this-month
-      title: Spent this month
+      title: Paid this month
     tileSlug: home-spent-this-month
     type: saved_chart
-    w: 12
-    x: 24
+    w: 9
+    x: 27
     y: 0
   - h: 10
     properties:
       chartSlug: home-spent-by-month
-      title: Spent by month
+      title: Paid by month
     tileSlug: home-spent-by-month
     type: saved_chart
     w: 18
@@ -59,28 +60,28 @@ tiles:
   - h: 10
     properties:
       chartSlug: home-cumulative-spent
-      title: Cumulative spent
+      title: Cumulative paid
     tileSlug: home-cumulative-spent
     type: saved_chart
     w: 18
     x: 18
     y: 3
-  - h: 14
+  - h: 15
     properties:
-      chartSlug: home-spent-by-category
-      title: Spent by category
-    tileSlug: home-spent-by-category
+      chartSlug: home-budget-vs-paid-by-category
+      title: Budget vs paid by category
+    tileSlug: home-budget-vs-paid-by-category
     type: saved_chart
-    w: 14
+    w: 16
     x: 0
     y: 13
-  - h: 14
+  - h: 15
     properties:
       chartSlug: home-transactions
-      title: Transactions
+      title: Payments
     tileSlug: home-transactions
     type: saved_chart
-    w: 22
-    x: 14
+    w: 20
+    x: 16
     y: 13
 version: 1

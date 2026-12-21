@@ -1,0 +1,30 @@
+chartConfig:
+  config:
+    selectedField: marts_expensor__home_budget_vs_costs_sum_remaining_eur
+    showBigNumberLabel: false
+    showComparison: false
+  type: big_number
+contentType: chart
+description: 'Accepted budgets with IVA minus what was paid (negative: over budget)'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions: []
+  exploreName: marts_expensor__home_budget_vs_costs
+  filters: {}
+  limit: 5000
+  metricOverrides: {}
+  metrics:
+    - marts_expensor__home_budget_vs_costs_sum_remaining_eur
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: 'Home: remaining budget'
+slug: home-remaining-budget
+spaceSlug: home
+tableConfig:
+  columnOrder:
+    - marts_expensor__home_budget_vs_costs_sum_remaining_eur
+tableName: marts_expensor__home_budget_vs_costs
+verification: null
+version: 1
