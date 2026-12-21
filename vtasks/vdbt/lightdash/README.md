@@ -145,7 +145,11 @@ it outside the repo when needed: `scripts/lightdash/cli.sh install-skills --path
   against the total budget).
 - **Categories must match** between the sheet and Money Lover: a category with costs and no budget usually means the
   names differ. Fix the name at the source, not in dbt.
-- **Colors**: the villoro.com brand colors, paid in blue `#3A76FF` and budget in yellow `#FFC33A`.
+- **Pending**: the `Pendent` column of the sheet, what is known to be still pending to pay for each quote. Expected total
+  = paid + pending, and "expected vs budget" = budget - expected total (negative: over budget). Pending is not always
+  budget - paid (extras, discounts), which is why it is read from the sheet.
+- **Colors**: the villoro.com brand colors, paid in blue `#3A76FF` and budget in yellow `#FFC33A`; pending (and the
+  expected total) in vtint red 500 `#FF5722`.
 
 ## Style guide
 

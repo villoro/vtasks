@@ -19,6 +19,16 @@ chartConfig:
             yRef:
               field: marts_expensor__home_budget_vs_costs_sum_cost_eur
           name: Paid
+          stack: expected
+          type: bar
+        - color: '#FF5722'
+          encode:
+            xRef:
+              field: marts_expensor__home_budget_vs_costs_category
+            yRef:
+              field: marts_expensor__home_budget_vs_costs_sum_pending_eur
+          name: Pending
+          stack: expected
           type: bar
     layout:
       flipAxes: true
@@ -28,10 +38,11 @@ chartConfig:
       yField:
         - marts_expensor__home_budget_vs_costs_sum_budget_eur
         - marts_expensor__home_budget_vs_costs_sum_cost_eur
+        - marts_expensor__home_budget_vs_costs_sum_pending_eur
   type: cartesian
 contentType: chart
-description: Accepted budget (with IVA) and paid so far per category, biggest budget on top. A category without budget means
-  the names differ between the sheet and Money Lover
+description: Accepted budget (with IVA) against paid plus pending per category, biggest budget on top. A category without
+  budget means the names differ between the sheet and Money Lover
 metricQuery:
   additionalMetrics: []
   customDimensions: []
@@ -44,6 +55,7 @@ metricQuery:
   metrics:
     - marts_expensor__home_budget_vs_costs_sum_budget_eur
     - marts_expensor__home_budget_vs_costs_sum_cost_eur
+    - marts_expensor__home_budget_vs_costs_sum_pending_eur
   sorts:
     - descending: false
       fieldId: marts_expensor__home_budget_vs_costs_sum_budget_eur
@@ -57,6 +69,7 @@ tableConfig:
     - marts_expensor__home_budget_vs_costs_category
     - marts_expensor__home_budget_vs_costs_sum_budget_eur
     - marts_expensor__home_budget_vs_costs_sum_cost_eur
+    - marts_expensor__home_budget_vs_costs_sum_pending_eur
 tableName: marts_expensor__home_budget_vs_costs
 verification: null
 version: 1

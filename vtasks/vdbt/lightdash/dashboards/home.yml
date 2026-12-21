@@ -2,7 +2,8 @@ config:
   isAddFilterDisabled: false
   isDateZoomDisabled: true
 contentType: dashboard
-description: 'Renovating the home: what was paid (the Home account after the purchase) against the accepted budgets'
+description: 'Renovating the home: what was paid (the Home account after the purchase) and what is pending, against the accepted
+  budgets'
 filters:
   dimensions: []
   metrics: []
@@ -18,8 +19,26 @@ tiles:
       title: Paid
     tileSlug: home-total-spent
     type: saved_chart
-    w: 9
+    w: 6
     x: 0
+    y: 0
+  - h: 3
+    properties:
+      chartSlug: home-pending
+      title: Pending
+    tileSlug: home-pending
+    type: saved_chart
+    w: 6
+    x: 6
+    y: 0
+  - h: 3
+    properties:
+      chartSlug: home-expected-total
+      title: Expected total
+    tileSlug: home-expected-total
+    type: saved_chart
+    w: 6
+    x: 12
     y: 0
   - h: 3
     properties:
@@ -27,17 +46,17 @@ tiles:
       title: Budget (with IVA)
     tileSlug: home-budget
     type: saved_chart
-    w: 9
-    x: 9
+    w: 6
+    x: 18
     y: 0
   - h: 3
     properties:
-      chartSlug: home-remaining-budget
-      title: Remaining budget
-    tileSlug: home-remaining-budget
+      chartSlug: home-expected-vs-budget
+      title: Expected vs budget
+    tileSlug: home-expected-vs-budget
     type: saved_chart
-    w: 9
-    x: 18
+    w: 6
+    x: 24
     y: 0
   - h: 3
     properties:
@@ -45,8 +64,8 @@ tiles:
       title: Paid this month
     tileSlug: home-spent-this-month
     type: saved_chart
-    w: 9
-    x: 27
+    w: 6
+    x: 30
     y: 0
   - h: 10
     properties:
@@ -69,7 +88,7 @@ tiles:
   - h: 15
     properties:
       chartSlug: home-budget-vs-paid-by-category
-      title: Budget vs paid by category
+      title: Budget vs paid and pending by category
     tileSlug: home-budget-vs-paid-by-category
     type: saved_chart
     w: 16
