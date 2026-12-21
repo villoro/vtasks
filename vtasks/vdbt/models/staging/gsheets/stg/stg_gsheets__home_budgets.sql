@@ -14,7 +14,8 @@ final AS (
 
         -------- measures
         budget_without_vat,
-        round(budget_without_vat * (1 + {{ var('home')['budget_vat'] }}), 2) AS budget_with_vat,
+        vat_rate,
+        budget_with_vat,
 
         -------- metadata
         _source,

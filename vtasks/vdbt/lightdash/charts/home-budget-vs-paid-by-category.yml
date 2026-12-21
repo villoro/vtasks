@@ -4,7 +4,7 @@ chartConfig:
       legend:
         show: true
       series:
-        - color: '#91F3E8'
+        - color: '#FFC33A'
           encode:
             xRef:
               field: marts_expensor__home_budget_vs_costs_category
@@ -12,7 +12,7 @@ chartConfig:
               field: marts_expensor__home_budget_vs_costs_sum_budget_eur
           name: Budget with IVA
           type: bar
-        - color: '#0C6E63'
+        - color: '#3A76FF'
           encode:
             xRef:
               field: marts_expensor__home_budget_vs_costs_category

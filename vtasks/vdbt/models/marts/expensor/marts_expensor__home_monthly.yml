@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: marts_expensor__home_monthly
+    description: >
+      One row per month of the renovation, from the first payment to the current month (months without payments
+      included): paid, cumulative paid and the total accepted budget with IVA.
+
+    # Lightdash: metrics (one row per month, so the sums are the values of the month)
+    meta:
+      metrics:
+        sum_paid_eur:
+          type: sum
+          sql: ${TABLE}.paid_eur
+          label: Paid (EUR)
+          format: eur
+          round: 0
+        sum_cumulative_paid_eur:
+          type: sum
+          sql: ${TABLE}.cumulative_paid_eur
+          label: Cumulative paid (EUR)
+          format: eur
+          round: 0
+        sum_budget_eur:
+          type: sum
+          sql: ${TABLE}.budget_eur
+          label: Budget with IVA (EUR)
+          format: eur
+          round: 0
+
+    columns:
+      # -------- pk
+      - name: month_date
+        description: First day of the month.
+        data_type: date
+        meta:
+          dimension:
+            type: date
+        tests: [unique, not_null]
+
+      # -------- measures
+      - name: paid_eur
+        description: Paid for the renovation in the month, in EUR.
+        data_type: decimal
+        meta:
+          dimension:
+            type: number
+      - name: cumulative_paid_eur
+        description: Paid for the renovation up to the end of the month, in EUR.
+        data_type: decimal
+        meta:
+          dimension:
+            type: number
+      - name: budget_eur
+        description: Total of the accepted budgets with IVA (Preu net), in EUR. The same on every row.
+        data_type: decimal
+        meta:
+          dimension:
+            type: number

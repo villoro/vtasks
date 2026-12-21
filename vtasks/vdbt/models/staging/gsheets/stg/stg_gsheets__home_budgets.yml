@@ -23,8 +23,10 @@ models:
       # -------- measures
       - name: budget_without_vat
         description: Amount of the quote without IVA (Preu brut), in EUR.
+      - name: vat_rate
+        description: IVA of the quote (IVA), as a fraction (0.10 for 10%).
       - name: budget_with_vat
-        description: Amount of the quote with IVA (the `home.budget_vat` var), in EUR. Comparable with what was paid.
+        description: Amount of the quote with IVA (Preu net), in EUR. Comparable with what was paid.
 
       # -------- metadata
       - name: _source

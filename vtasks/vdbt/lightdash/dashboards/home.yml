@@ -60,7 +60,7 @@ tiles:
   - h: 10
     properties:
       chartSlug: home-cumulative-spent
-      title: Cumulative paid
+      title: Cumulative paid vs budget
     tileSlug: home-cumulative-spent
     type: saved_chart
     w: 18

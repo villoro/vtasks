@@ -4,7 +4,7 @@ chartConfig:
       legend:
         show: false
       series:
-        - color: '#14B8A6'
+        - color: '#3A76FF'
           encode:
             xRef:
               field: marts_expensor__home_costs_transaction_date_month

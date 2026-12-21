@@ -46,7 +46,7 @@ models:
           dimension:
             type: number
       - name: budget_eur
-        description: Sum of the accepted budgets with IVA (`home.budget_vat` var), in EUR.
+        description: Sum of the accepted budgets with IVA (Preu net), in EUR.
         data_type: decimal
         meta:
           dimension:
