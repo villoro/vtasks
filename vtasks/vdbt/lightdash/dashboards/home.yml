@@ -5,7 +5,37 @@ contentType: dashboard
 description: 'Renovating the home: what was paid (the Home account after the purchase) and what is pending, against the accepted
   budgets'
 filters:
-  dimensions: []
+  dimensions:
+    - disabled: false
+      label: Category
+      operator: equals
+      required: false
+      target:
+        fieldId: marts_expensor__home_costs_category
+        tableName: marts_expensor__home_costs
+      tileTargets:
+        home-budget:
+          fieldId: marts_expensor__home_budget_vs_costs_category
+          tableName: marts_expensor__home_budget_vs_costs
+        home-budget-vs-paid-by-category:
+          fieldId: marts_expensor__home_budget_vs_costs_category
+          tableName: marts_expensor__home_budget_vs_costs
+        home-cumulative-spent:
+          fieldId: marts_expensor__home_monthly_category
+          tableName: marts_expensor__home_monthly
+        home-deviation-by-category:
+          fieldId: marts_expensor__home_budget_vs_costs_category
+          tableName: marts_expensor__home_budget_vs_costs
+        home-expected-total:
+          fieldId: marts_expensor__home_budget_vs_costs_category
+          tableName: marts_expensor__home_budget_vs_costs
+        home-expected-vs-budget:
+          fieldId: marts_expensor__home_budget_vs_costs_category
+          tableName: marts_expensor__home_budget_vs_costs
+        home-pending:
+          fieldId: marts_expensor__home_budget_vs_costs_category
+          tableName: marts_expensor__home_budget_vs_costs
+      values: []
   metrics: []
   tableCalculations: []
 name: Home
@@ -91,8 +121,17 @@ tiles:
       title: Budget vs paid and pending by category
     tileSlug: home-budget-vs-paid-by-category
     type: saved_chart
-    w: 16
+    w: 18
     x: 0
+    y: 13
+  - h: 15
+    properties:
+      chartSlug: home-deviation-by-category
+      title: Deviation from the budget by category (%)
+    tileSlug: home-deviation-by-category
+    type: saved_chart
+    w: 18
+    x: 18
     y: 13
   - h: 15
     properties:
@@ -100,7 +139,7 @@ tiles:
       title: Payments
     tileSlug: home-transactions
     type: saved_chart
-    w: 20
-    x: 16
-    y: 13
+    w: 36
+    x: 0
+    y: 28
 version: 1

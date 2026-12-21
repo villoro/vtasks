@@ -3,10 +3,11 @@ version: 2
 models:
   - name: marts_expensor__home_monthly
     description: >
-      One row per month of the renovation, from the first payment to the current month (months without payments
-      included): paid, cumulative paid, the total accepted budget with IVA and the expected total (paid plus pending).
+      One row per month of the renovation (from the first payment to the current month, months without payments
+      included) and category: paid, cumulative paid, and the accepted budget with IVA and expected total (paid plus
+      pending) of the category, repeated on every month. Sum over the categories, never over the months.
 
-    # Lightdash: metrics (one row per month, so the sums are the values of the month)
+    # Lightdash: metrics (summed over the categories of one month)
     meta:
       metrics:
         sum_paid_eur:
@@ -42,31 +43,39 @@ models:
         meta:
           dimension:
             type: date
-        tests: [unique, not_null]
+        tests: [not_null]
+
+      - name: category
+        description: Category of the works (every category with a budget or a payment).
+        tests: [not_null]
 
       # -------- measures
       - name: paid_eur
-        description: Paid for the renovation in the month, in EUR.
+        description: Paid for the category in the month, in EUR.
         data_type: decimal
         meta:
           dimension:
             type: number
       - name: cumulative_paid_eur
-        description: Paid for the renovation up to the end of the month, in EUR.
+        description: Paid for the category up to the end of the month, in EUR.
         data_type: decimal
         meta:
           dimension:
             type: number
       - name: budget_eur
-        description: Total of the accepted budgets with IVA (Preu net), in EUR. The same on every row.
+        description: Accepted budget with IVA (Preu net) of the category, in EUR. The same on every month.
         data_type: decimal
         meta:
           dimension:
             type: number
       - name: expected_eur
-        description: Expected total cost of the renovation, everything paid plus what is still pending, in EUR. The same on
-          every row.
+        description: Expected total cost of the category, everything paid plus what is still pending, in EUR. The same on
+          every month.
         data_type: decimal
         meta:
           dimension:
             type: number
+
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [month_date, category]

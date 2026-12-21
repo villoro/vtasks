@@ -59,6 +59,8 @@ metricQuery:
   sorts:
     - descending: false
       fieldId: marts_expensor__home_budget_vs_costs_sum_budget_eur
+    - descending: true
+      fieldId: marts_expensor__home_budget_vs_costs_category
   tableCalculations: []
   timezone: project_timezone
 name: 'Home: budget vs paid by category'

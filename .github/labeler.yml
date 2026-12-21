@@ -40,6 +40,11 @@ l/core:
 l/marts:
   - vtasks/vdbt/models/marts/**
 
+lightdash:
+  - vtasks/vdbt/lightdash/**
+  - vtasks/vdbt/python/lightdash.py
+  - scripts/lightdash/**
+
 common:
   - vtasks/common/**
 
