@@ -63,18 +63,6 @@ models:
           label: Expected - budget (EUR)
           format: eur
           round: 0
-        paid_deviation_pct:
-          type: number
-          sql: ${sum_cost_eur} / NULLIF(${sum_budget_eur}, 0) - 1
-          label: Paid vs budget (%)
-          format: percent
-          round: 0
-        expected_deviation_pct:
-          type: number
-          sql: ${sum_expected_eur} / NULLIF(${sum_budget_eur}, 0) - 1
-          label: Expected vs budget (%)
-          format: percent
-          round: 0
 
     columns:
       # -------- pk

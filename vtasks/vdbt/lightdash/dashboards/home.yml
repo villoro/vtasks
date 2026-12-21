@@ -26,9 +26,6 @@ filters:
         home-deviation-by-category:
           fieldId: marts_expensor__home_budget_vs_costs_category
           tableName: marts_expensor__home_budget_vs_costs
-        home-deviation-pct-by-category:
-          fieldId: marts_expensor__home_budget_vs_costs_category
-          tableName: marts_expensor__home_budget_vs_costs
         home-expected-total:
           fieldId: marts_expensor__home_budget_vs_costs_category
           tableName: marts_expensor__home_budget_vs_costs
@@ -138,20 +135,11 @@ tiles:
     y: 13
   - h: 15
     properties:
-      chartSlug: home-deviation-pct-by-category
-      title: Deviation from the budget by category (%)
-    tileSlug: home-deviation-pct-by-category
-    type: saved_chart
-    w: 16
-    x: 0
-    y: 28
-  - h: 15
-    properties:
       chartSlug: home-transactions
       title: Payments
     tileSlug: home-transactions
     type: saved_chart
-    w: 20
-    x: 16
+    w: 36
+    x: 0
     y: 28
 version: 1
