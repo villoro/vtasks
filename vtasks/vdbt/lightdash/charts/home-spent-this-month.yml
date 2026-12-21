@@ -2,6 +2,15 @@ chartConfig:
   config:
     comparisonFormat: percentage
     comparisonLabel: vs the month before
+    conditionalFormattings:
+      - applyTo: text
+        color: '#3A76FF'
+        rules:
+          - id: notNull-#3A76FF
+            operator: notNull
+            values: []
+        target:
+          fieldId: marts_expensor__home_costs_sum_cost_eur
     flipColors: true
     selectedField: marts_expensor__home_costs_sum_cost_eur
     showBigNumberLabel: false

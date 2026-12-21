@@ -1,5 +1,14 @@
 chartConfig:
   config:
+    conditionalFormattings:
+      - applyTo: text
+        color: '#FF5722'
+        rules:
+          - id: notNull-#FF5722
+            operator: notNull
+            values: []
+        target:
+          fieldId: marts_expensor__transactions_sum_total_amount
     selectedField: marts_expensor__transactions_sum_total_amount
     showBigNumberLabel: false
     showComparison: false

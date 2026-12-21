@@ -1,5 +1,14 @@
 chartConfig:
   config:
+    conditionalFormattings:
+      - applyTo: text
+        color: '#FF5722'
+        rules:
+          - id: notNull-#FF5722
+            operator: notNull
+            values: []
+        target:
+          fieldId: marts_expensor__home_budget_vs_costs_sum_pending_eur
     selectedField: marts_expensor__home_budget_vs_costs_sum_pending_eur
     showBigNumberLabel: false
     showComparison: false
