@@ -167,6 +167,9 @@ it outside the repo when needed: `scripts/lightdash/cli.sh install-skills --path
   Different things get different hues. Related series of the same thing (raw value and trend, pages and books of one
   language) share the hue with shades far apart (300 and 700, not 500 and 600, which look the same).
   Totals are near black (`grey 900`).
+- **KPI tiles** (big numbers) color their value like the series it matches in the charts below: a
+  `conditionalFormattings` rule with operator `notNull` and `applyTo: text`. A value with a sign (Home: expected vs
+  budget) gets one rule per sign.
 
 | Domain | Value | vtint (base shade) | Hex |
 |--------|-------|-------|-----------|
@@ -236,6 +239,8 @@ Things that fail silently (lint passes, the chart is just wrong):
   Densify in dbt (a row per group and month, 0 when empty), as `marts_expensor__accounts_values` does. Lightdash has
   no option to fill with zeros.
 - A chart used in two tabs of a dashboard needs a different `tileSlug` in each tile.
+- **Tiles have no background color.** Neither dashboard tiles nor big numbers have an option for it, and
+  `applyTo: cell` in a big number's conditional formatting only colors the value (same as `text`).
 - **Sankey charts have no color options.** Nodes take the colors of the chart's palette by column (column 0 the
   first color, column 1 the second...) and every link takes the color of its source node. A palette is an
   organization object (admins only), so palettes are code in the `vnas` repo (`stacks/lightdash/palettes.json`,
