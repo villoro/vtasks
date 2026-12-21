@@ -34,6 +34,7 @@ space (and this README, which is not). The local tooling lives in `scripts/light
 | File | What |
 |------|------|
 | `cli.sh` | The Lightdash CLI pinned to the server version (the only pin in this repo), telemetry off |
+| `env.sh` | `source` it to load the agent credentials from the keyring into the environment |
 | `deploy.sh` | Manual publish to production (setup, or from a machine that can reach Lightdash) |
 | `preview.sh` | Create/update/delete a preview project from this checkout |
 | `screenshot.py` | Screenshots of dashboards (any project), to review without a browser |
@@ -80,15 +81,50 @@ screenshot, and delete them before committing. The author picks from the screens
 Credentials (environment variables):
 
 - `LIGHTDASH_API_KEY`: personal access token. A user with the **organization Developer role** can create previews but
-  can't deploy to production, which is what an agent should use.
-- `MOTHERDUCK_TOKEN`: only for `dbt compile` on your machine, a read-only token is enough (or `VTASKS_TOKEN`).
+  can't deploy to production, which is what an agent should use. Never use the publisher's token
+  (`LIGHTDASH_API_KEY` in the vnas `prefect-worker` stack): it can deploy to production.
+- `MOTHERDUCK_TOKEN`: only for `dbt compile` on your machine. MotherDuck's free tier has no read-only tokens, so this is
+  a normal token: create a separate one for agents (MotherDuck > Settings > Tokens) so it can be revoked without
+  touching the pipeline.
 - `LIGHTDASH_EMAIL` / `LIGHTDASH_PASSWORD`: only for `screenshot.py`, the UI does not accept tokens.
-- On the workstation they are in the OS keyring, service `lightdash-agent` (users `api_key`, `motherduck_token`, `email`,
-  `password`), for the agent user.
+- `LIGHTDASH_URL` and `LIGHTDASH_PROJECT` have defaults in the scripts (`preview.sh`, `env.sh`).
+
+### Credentials on a new machine
+
+They live in the OS keyring, service `lightdash-agent`, users `api_key`, `motherduck_token`, `email` and `password`
+(the dedicated user `lightdash-agent@villoro.com`, org Developer role, no project role). They are **not** in git or SOPS
+(Lightdash shows a token only once), so a new machine needs them copied once:
+
+1. Check what is missing: `source scripts/lightdash/env.sh` (loads them into the environment without printing, and
+   reports the missing ones). Then `scripts/lightdash/cli.sh sql "select 1" -o <file>` proves the token works.
+2. On a machine that has them, export them encrypted to the new machine's age public key (the one in the vnas
+   `.sops.yaml`, **not** the `# public key` comment in `keys.txt`, which can be stale) and paste the block to the agent:
+   ```bash
+   R=$(grep -o 'age1pq1[a-z0-9]*' ~/GIT/vnas/.sops.yaml | head -1)
+   uv run --with keyring python -c "
+   import keyring, json
+   print(json.dumps({u: keyring.get_password('lightdash-agent', u) for u in ['api_key','motherduck_token','email','password']}))" | age -r "$R" -a
+   ```
+   The agent decrypts with `age -d -i ~/.config/sops/age/keys.txt` and writes each value with
+   `keyring.set_password('lightdash-agent', <user>, <value>)`, never printing them.
+3. A new machine's SOPS key is the one from KeePass, restored to `~/.config/sops/age/keys.txt` (see `docs/secrets.md`
+   in the vnas repo). A freshly generated key is not a recipient and decrypts nothing.
+4. Lost token: log in as `lightdash-agent` (or as admin, see the vnas `docs/lightdash.md`), create a new personal access
+   token, and store it with `keyring.set_password`.
 
 The Lightdash agent skill (chart and dashboard YAML reference, version-matched with the CLI) is not committed. Install
 it outside the repo when needed: `scripts/lightdash/cli.sh install-skills --path <dir>` and read
 `<dir>/.claude/skills/developing-in-lightdash/` (ignore the skills about developing Lightdash itself).
+
+### Tooling gotchas
+
+- Run `source scripts/lightdash/env.sh` first in every shell: `cli.sh`, `preview.sh` and `screenshot.py` only read
+  environment variables.
+- `cli.sh sql "..." -o <file>` needs `-o` and writes a CSV.
+- Don't use `cli.sh login`: it can hang. The environment variables are enough.
+- `screenshot.py` needs Chromium once: `uvx playwright@1.49.1 install chromium`.
+- A throwaway `preview.sh zz-something` plus `preview.sh stop zz-something` is a safe end-to-end check of a new machine
+  (about 2 minutes, it does not touch production).
 
 ## Style guide
 

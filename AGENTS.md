@@ -107,7 +107,8 @@ workflow, credentials and the style guide (grid, vtint colors). The essentials:
 - Read the README's "Gotchas" before writing chart YAML: several options fail silently.
 - Use `scripts/lightdash/cli.sh` for every Lightdash CLI call: it is pinned to the server version and turns the
   CLI telemetry off. `cli.sh lint --path vtasks/vdbt/lightdash` validates the YAML (also a prek hook);
-  `cli.sh sql "..."` queries the warehouse through Lightdash.
+  `cli.sh sql "..." -o <file>` queries the warehouse through Lightdash (CSV output). Run `source scripts/lightdash/env.sh`
+  first: the scripts only read environment variables.
 - Chart and dashboard YAML keys must stay sorted alphabetically; the dashboard grid is 36 columns wide.
 
 ## Environment detection (important)
@@ -230,7 +231,9 @@ How the author likes changes done (learned over several PRs):
   hits live external services and needs decryptable secrets (`VTASKS_TOKEN`). Be careful
   about side effects (it writes to real Google Sheets and MotherDuck).
 - Lightdash work does **not** need `VTASKS_TOKEN`: a Lightdash token and a MotherDuck token are enough (see the
-  Lightdash README, "Changing charts and dashboards"). Check `keyring` service `lightdash-agent` before asking the user.
+  Lightdash README, "Changing charts and dashboards"). Check `keyring` service `lightdash-agent` before asking the user: `source scripts/lightdash/env.sh` loads it. On a
+  new machine the credentials have to be copied once (README, "Credentials on a new machine"); never use the
+  publisher's token from the vnas repo, it can deploy to production.
 - MotherDuck may still hold tables of models that were deleted (e.g. `_marts__books.marts_books__monthly_trends`):
   check `models/` before relying on a table you found in the warehouse.
 - `paths.ENV` is computed at import time; changing env vars after import has no effect.
