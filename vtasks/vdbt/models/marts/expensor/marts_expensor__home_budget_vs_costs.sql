@@ -32,6 +32,10 @@ final AS (
         coalesce(costs.cost_eur, 0) + coalesce(budgets.pending_eur, 0) AS expected_eur,
         coalesce(budgets.budget_eur, 0) - coalesce(costs.cost_eur, 0) - coalesce(budgets.pending_eur, 0)
             AS expected_vs_budget_eur,
+        -- Deviations from the budget: positive when over budget
+        coalesce(costs.cost_eur, 0) - coalesce(budgets.budget_eur, 0) AS paid_deviation_eur,
+        coalesce(costs.cost_eur, 0) + coalesce(budgets.pending_eur, 0) - coalesce(budgets.budget_eur, 0)
+            AS expected_deviation_eur,
 
         -------- flags
         budgets.category IS NOT NULL AS has_budget

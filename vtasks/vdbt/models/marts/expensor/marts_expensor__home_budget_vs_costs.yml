@@ -51,6 +51,30 @@ models:
           label: Expected vs budget (EUR)
           format: eur
           round: 0
+        sum_paid_deviation_eur:
+          type: sum
+          sql: ${TABLE}.paid_deviation_eur
+          label: Paid - budget (EUR)
+          format: eur
+          round: 0
+        sum_expected_deviation_eur:
+          type: sum
+          sql: ${TABLE}.expected_deviation_eur
+          label: Expected - budget (EUR)
+          format: eur
+          round: 0
+        paid_deviation_pct:
+          type: number
+          sql: ${sum_cost_eur} / NULLIF(${sum_budget_eur}, 0) - 1
+          label: Paid vs budget (%)
+          format: percent
+          round: 0
+        expected_deviation_pct:
+          type: number
+          sql: ${sum_expected_eur} / NULLIF(${sum_budget_eur}, 0) - 1
+          label: Expected vs budget (%)
+          format: percent
+          round: 0
 
     columns:
       # -------- pk
@@ -103,6 +127,23 @@ models:
           dimension:
             type: number
 
+      - name: paid_deviation_eur
+        description: Paid minus budget with IVA, in EUR. Positive when over budget (negative while works are still being paid).
+        data_type: decimal
+        meta:
+          dimension:
+            type: number
+      - name: expected_deviation_eur
+        description: Expected total (paid plus pending) minus budget with IVA, in EUR. Positive when expected to go over budget.
+        data_type: decimal
+        meta:
+          dimension:
+            type: number
+
       # -------- flags
       - name: has_budget
         description: Whether the category has an accepted budget.
+        data_type: boolean
+        meta:
+          dimension:
+            type: boolean
