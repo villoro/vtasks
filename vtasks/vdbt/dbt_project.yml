@@ -49,6 +49,12 @@ vars:
         - cash
         - nb
 
+  home:
+    # Expenses of the Home account on this day or before are the purchase, after it the renovation
+    purchase_date: "2026-01-16"
+    # The budgets (Pressupostos) are without IVA: this rate is added to compare them with what was paid
+    budget_vat: 0.10
+
 seeds:
   +schema: internal
 

@@ -39,3 +39,8 @@
 - doc_in: books_data
   sheet_in: TODO
   table_out: books_todo
+
+# Home renovation
+- doc_in: Reforma HZ22
+  sheet_in: Pressupostos
+  table_out: home_budgets

@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_gsheets__home_budgets
+    description: Renovation budgets (quotes) from the sheet Pressupostos of Reforma HZ22, one row per quote.
+
+    columns:
+      # -------- info
+      - name: category
+        description: Category of the works. Same names as the Money Lover categories of the Home account.
+        tests: [not_null]
+      - name: provider
+        description: Who made the quote.
+      - name: status
+        description: Status of the quote (Acceptat when it was accepted).
+      - name: is_accepted
+        description: Whether the quote was accepted. Only accepted quotes count as budget.
+      - name: description
+        description: Free text about the quote.
+      - name: comments
+        description: Free text comments.
+
+      # -------- measures
+      - name: budget_without_vat
+        description: Amount of the quote without IVA (Preu brut), in EUR.
+      - name: budget_with_vat
+        description: Amount of the quote with IVA (the `home.budget_vat` var), in EUR. Comparable with what was paid.
+
+      # -------- metadata
+      - name: _source
+        description: Metadata field containing the source of the data.
+      - name: _exported_at
+        description: Metadata field indicating when the data was exported.
+      - name: _n_updates
+        description: Metadata field containing the number of updates applied to the row.
