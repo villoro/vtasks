@@ -8,8 +8,8 @@ in the `vnas` repo). It replaces Metabase.
   (a dedicated target because the Lightdash CLI needs the token in the profile and a non-empty schema;
   `macros/generate_schema_name.sql` keeps the real schema names `_marts__*`).
 - **Charts and dashboards as code**: `charts/`, `dashboards/` and `spaces/` here. One space and dashboard per
-  topic: Books, Calendar, Expensor, FraVi, Fra Work, Home (buying and renovating the home: the `Home` account, left out
-  of Expensor). They were migrated from the Metabase export.
+  topic: Books, Calendar, Expensor, FraVi, Fra Work, Home (the renovation: the `Home` account after the purchase day
+  against the accepted budgets of the `Pressupostos` sheet, see below). They were migrated from the Metabase export.
 - **Publishing** (`vtasks/vdbt/python/lightdash.py`, runs on the NAS worker only):
   - The hourly flow runs `lightdash.deploy` as part of `post_dbt`, even if dbt fails (the hourly run still reports the
     dbt failure). It hashes the tracked dbt and Lightdash publishing inputs, including the committed dbt package lock,
@@ -73,6 +73,13 @@ that do exist: add `meta.sql_from: "(<compiled SELECT>)"` to the model YAML (ref
 `sql_from`.** Without warehouse credentials the preview types the columns of a new model as strings, so give them
 `meta.dimension.type` (`date`, `number`...) in the YAML; `data_type` is not enough.
 
+- Compile without touching MotherDuck: `uv run dbt compile --project-dir vtasks/vdbt --profiles-dir vtasks/vdbt
+  --target lightdash --no-populate-cache --no-introspect --select <models>` (without the two flags it fails with
+  `setting 'motherduck_token' can only be set during initialization`). The SQL lands in `vtasks/vdbt/target/compiled/`.
+- Write the `sql_from` value with a YAML-safe quoting (`json.dumps` of the string works): compiled SQL has single quotes.
+- A new raw source that is not loaded yet (a new Google Sheet) can be replaced by an inline `(VALUES ...)` subquery
+  in the `sql_from`, typed from the sheet.
+
 ### Proposals
 
 For taste decisions (colors, layout), show options instead of asking in the abstract: generate the variants as extra
@@ -126,6 +133,16 @@ it outside the repo when needed: `scripts/lightdash/cli.sh install-skills --path
 - `screenshot.py` needs Chromium once: `uvx playwright@1.49.1 install chromium`.
 - A throwaway `preview.sh zz-something` plus `preview.sh stop zz-something` is a safe end-to-end check of a new machine
   (about 2 minutes, it does not touch production).
+
+### Home
+
+- **Purchase vs renovation**: Home account expenses on `home.purchase_date` (dbt var, 2026-01-16) or before are the
+  purchase and are left out; everything after is the renovation (`marts_expensor__home_costs`).
+- **Budgets**: the `Pressupostos` sheet of the `Reforma HZ22` spreadsheet (`raw__gsheets.home_budgets`). Only quotes with
+  `Estat = Acceptat` count. They are without IVA, so `home.budget_vat` (dbt var, 10%) is added to compare them with what
+  was paid (`marts_expensor__home_budget_vs_costs`, one row per category).
+- **Categories must match** between the sheet and Money Lover: a category with costs and no budget usually means the
+  names differ. Fix the name at the source, not in dbt.
 
 ## Style guide
 
