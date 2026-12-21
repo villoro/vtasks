@@ -1,0 +1,71 @@
+chartConfig:
+  config:
+    comparisonFormat: percentage
+    comparisonLabel: vs the month before
+    flipColors: true
+    selectedField: marts_expensor__transactions_sum_total_amount
+    showBigNumberLabel: false
+    showComparison: true
+  type: big_number
+contentType: chart
+description: Spent on the home this month, compared with the month before
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - marts_expensor__transactions_transaction_date_month
+  exploreName: marts_expensor__transactions
+  filters:
+    dimensions:
+      and:
+        - id: 265fe232-3907-5071-b496-3a46cbc77ee4
+          operator: equals
+          target:
+            fieldId: marts_expensor__transactions_account
+          values:
+            - Home
+        - id: 3b2d3269-3cd4-5653-996f-3cd4298b1e83
+          operator: equals
+          target:
+            fieldId: marts_expensor__transactions_transaction_type
+          values:
+            - expenses
+        - id: 6b2b789e-31c1-52ee-b5f7-6a2c8532822e
+          or:
+            - id: 29d814c2-85c7-5775-afb6-2b50f1883ad2
+              operator: inThePast
+              settings:
+                completed: true
+                unitOfTime: months
+              target:
+                fieldId: marts_expensor__transactions_transaction_date_month
+              values:
+                - 1
+            - id: 17826e1a-f63e-59d8-bd08-e5a1a8d0f699
+              operator: inTheCurrent
+              settings:
+                completed: false
+                unitOfTime: months
+              target:
+                fieldId: marts_expensor__transactions_transaction_date_month
+              values:
+                - 1
+  limit: 2
+  metricOverrides: {}
+  metrics:
+    - marts_expensor__transactions_sum_total_amount
+  sorts:
+    - descending: true
+      fieldId: marts_expensor__transactions_transaction_date_month
+  tableCalculations: []
+  timezone: project_timezone
+name: 'Home: spent this month'
+slug: home-spent-this-month
+spaceSlug: home
+tableConfig:
+  columnOrder:
+    - marts_expensor__transactions_transaction_date_month
+    - marts_expensor__transactions_sum_total_amount
+tableName: marts_expensor__transactions
+verification: null
+version: 1

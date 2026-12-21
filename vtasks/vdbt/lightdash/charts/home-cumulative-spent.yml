@@ -1,0 +1,75 @@
+chartConfig:
+  config:
+    eChartsConfig:
+      legend:
+        show: false
+      series:
+        - areaStyle: {}
+          color: '#0C6E63'
+          encode:
+            xRef:
+              field: marts_expensor__transactions_transaction_date_month
+            yRef:
+              field: cumulative_spent
+          showSymbol: false
+          type: line
+    layout:
+      flipAxes: false
+      showGridX: false
+      showGridY: true
+      showIncompletePeriod: true
+      xField: marts_expensor__transactions_transaction_date_month
+      yField:
+        - cumulative_spent
+  type: cartesian
+contentType: chart
+description: Total spent on the home over time
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - marts_expensor__transactions_transaction_date_month
+  exploreName: marts_expensor__transactions
+  filters:
+    dimensions:
+      and:
+        - id: 265fe232-3907-5071-b496-3a46cbc77ee4
+          operator: equals
+          target:
+            fieldId: marts_expensor__transactions_account
+          values:
+            - Home
+        - id: 3b2d3269-3cd4-5653-996f-3cd4298b1e83
+          operator: equals
+          target:
+            fieldId: marts_expensor__transactions_transaction_type
+          values:
+            - expenses
+  limit: 5000
+  metricOverrides: {}
+  metrics:
+    - marts_expensor__transactions_sum_total_amount
+  sorts:
+    - descending: false
+      fieldId: marts_expensor__transactions_transaction_date_month
+  tableCalculations:
+    - displayName: Cumulative spent (EUR)
+      format:
+        currency: EUR
+        round: 0
+        type: currency
+      name: cumulative_spent
+      sql: SUM(${marts_expensor__transactions.sum_total_amount}) OVER (ORDER BY ${marts_expensor__transactions.transaction_date_month}
+        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+  timezone: project_timezone
+name: 'Home: cumulative spent'
+slug: home-cumulative-spent
+spaceSlug: home
+tableConfig:
+  columnOrder:
+    - marts_expensor__transactions_transaction_date_month
+    - marts_expensor__transactions_sum_total_amount
+    - cumulative_spent
+tableName: marts_expensor__transactions
+verification: null
+version: 1

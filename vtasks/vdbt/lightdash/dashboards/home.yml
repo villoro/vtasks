@@ -1,0 +1,86 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: Buying and renovating the home (the Home account), full amounts
+filters:
+  dimensions:
+    - disabled: false
+      label: Category
+      operator: equals
+      required: false
+      target:
+        fieldId: marts_expensor__transactions_category
+        tableName: marts_expensor__transactions
+      values: []
+  metrics: []
+  tableCalculations: []
+name: Home
+slug: home
+spaceSlug: home
+tabs: []
+tiles:
+  - h: 3
+    properties:
+      chartSlug: home-total-spent
+      title: Total spent
+    tileSlug: home-total-spent
+    type: saved_chart
+    w: 12
+    x: 0
+    y: 0
+  - h: 3
+    properties:
+      chartSlug: home-spent-this-year
+      title: Spent this year
+    tileSlug: home-spent-this-year
+    type: saved_chart
+    w: 12
+    x: 12
+    y: 0
+  - h: 3
+    properties:
+      chartSlug: home-spent-this-month
+      title: Spent this month
+    tileSlug: home-spent-this-month
+    type: saved_chart
+    w: 12
+    x: 24
+    y: 0
+  - h: 10
+    properties:
+      chartSlug: home-spent-by-month
+      title: Spent by month
+    tileSlug: home-spent-by-month
+    type: saved_chart
+    w: 18
+    x: 0
+    y: 3
+  - h: 10
+    properties:
+      chartSlug: home-cumulative-spent
+      title: Cumulative spent
+    tileSlug: home-cumulative-spent
+    type: saved_chart
+    w: 18
+    x: 18
+    y: 3
+  - h: 14
+    properties:
+      chartSlug: home-spent-by-category
+      title: Spent by category
+    tileSlug: home-spent-by-category
+    type: saved_chart
+    w: 14
+    x: 0
+    y: 13
+  - h: 14
+    properties:
+      chartSlug: home-transactions
+      title: Transactions
+    tileSlug: home-transactions
+    type: saved_chart
+    w: 22
+    x: 14
+    y: 13
+version: 1

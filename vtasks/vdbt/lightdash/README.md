@@ -8,7 +8,8 @@ in the `vnas` repo). It replaces Metabase.
   (a dedicated target because the Lightdash CLI needs the token in the profile and a non-empty schema;
   `macros/generate_schema_name.sql` keeps the real schema names `_marts__*`).
 - **Charts and dashboards as code**: `charts/`, `dashboards/` and `spaces/` here. One space and dashboard per
-  topic: Books, Calendar, Expensor, Fra Work. They were migrated from the Metabase export.
+  topic: Books, Calendar, Expensor, FraVi, Fra Work, Home (buying and renovating the home: the `Home` account, left out
+  of Expensor). They were migrated from the Metabase export.
 - **Publishing** (`vtasks/vdbt/python/lightdash.py`, runs on the NAS worker only):
   - The hourly flow runs `lightdash.deploy` as part of `post_dbt`, even if dbt fails (the hourly run still reports the
     dbt failure). It hashes the tracked dbt and Lightdash publishing inputs, including the committed dbt package lock,
@@ -152,7 +153,8 @@ it outside the repo when needed: `scripts/lightdash/cli.sh install-skills --path
 `#22C55E`, expenses red 500 `#FF5722`, result amber `#FFC107` (the same hues, light, for raw months behind a trend),
 total worth black, liquid blue `#3B82F6`, investments brown `#795548` and savings ratio purple `#A855F7`. Newer than the
 reports, and picked to stay apart from black: financial worth (liquid + investments) indigo 600 `#2326EB`, invested
-pink 400 `#F06BAD`, and the home in teal, equity 700 `#0C6E63` and debt 200 `#91F3E8`. Categories and investment types
+pink 400 `#F06BAD`, and the home in teal, equity 700 `#0C6E63` and debt 200 `#91F3E8`. The Home dashboard uses the same teal: spend 500 `#14B8A6`,
+cumulative 700 `#0C6E63`. Categories and investment types
 use the reports' palette too (the full list is in the charts, `groupColorOverrides` and series colors). Ratios are lines
 (the raw months light, the trend strong), never areas. Stacks put the big everyday categories (Rent, Utilities, Supermarket...) at the bottom.
 

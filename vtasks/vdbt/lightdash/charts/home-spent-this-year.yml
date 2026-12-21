@@ -1,0 +1,53 @@
+chartConfig:
+  config:
+    selectedField: marts_expensor__transactions_sum_total_amount
+    showBigNumberLabel: false
+    showComparison: false
+  type: big_number
+contentType: chart
+description: Spent on the home in the current year
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions: []
+  exploreName: marts_expensor__transactions
+  filters:
+    dimensions:
+      and:
+        - id: 265fe232-3907-5071-b496-3a46cbc77ee4
+          operator: equals
+          target:
+            fieldId: marts_expensor__transactions_account
+          values:
+            - Home
+        - id: 3b2d3269-3cd4-5653-996f-3cd4298b1e83
+          operator: equals
+          target:
+            fieldId: marts_expensor__transactions_transaction_type
+          values:
+            - expenses
+        - id: 586e96e1-0e6e-59b0-87d0-e9b302f0e2fa
+          operator: inTheCurrent
+          settings:
+            completed: false
+            unitOfTime: years
+          target:
+            fieldId: marts_expensor__transactions_transaction_date_year
+          values:
+            - 1
+  limit: 5000
+  metricOverrides: {}
+  metrics:
+    - marts_expensor__transactions_sum_total_amount
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: 'Home: spent this year'
+slug: home-spent-this-year
+spaceSlug: home
+tableConfig:
+  columnOrder:
+    - marts_expensor__transactions_sum_total_amount
+tableName: marts_expensor__transactions
+verification: null
+version: 1
