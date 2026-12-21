@@ -18,6 +18,10 @@ models:
       # -------- info
       - name: transaction_date
         description: The date of the payment.
+        data_type: date
+        meta:
+          dimension:
+            type: date
         tests: [not_null]
       - name: category
         description: Category of the works (the Money Lover category).
@@ -28,6 +32,10 @@ models:
       # -------- measures
       - name: cost_eur
         description: Amount paid, in EUR (with IVA).
+        data_type: decimal
+        meta:
+          dimension:
+            type: number
 
       # -------- metadata
       - name: _source

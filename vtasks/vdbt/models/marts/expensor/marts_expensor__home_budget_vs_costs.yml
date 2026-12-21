@@ -41,12 +41,28 @@ models:
       # -------- measures
       - name: budget_without_vat_eur
         description: Sum of the accepted budgets without IVA, in EUR.
+        data_type: decimal
+        meta:
+          dimension:
+            type: number
       - name: budget_eur
         description: Sum of the accepted budgets with IVA (`home.budget_vat` var), in EUR.
+        data_type: decimal
+        meta:
+          dimension:
+            type: number
       - name: cost_eur
         description: Paid so far for the renovation (`marts_expensor__home_costs`), in EUR.
+        data_type: decimal
+        meta:
+          dimension:
+            type: number
       - name: remaining_eur
         description: Budget with IVA minus paid. Negative when the category went over budget.
+        data_type: decimal
+        meta:
+          dimension:
+            type: number
 
       # -------- flags
       - name: has_budget
