@@ -2,6 +2,15 @@ chartConfig:
   config:
     comparisonFormat: percentage
     comparisonLabel: vs the month before
+    conditionalFormattings:
+      - applyTo: text
+        color: '#22C55E'
+        rules:
+          - id: notNull-#22C55E
+            operator: notNull
+            values: []
+        target:
+          fieldId: marts_expensor__monthly_kpis_sum_incomes_eur
     selectedField: marts_expensor__monthly_kpis_sum_incomes_eur
     showBigNumberLabel: false
     showComparison: true

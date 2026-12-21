@@ -1,5 +1,24 @@
 chartConfig:
   config:
+    conditionalFormattings:
+      - applyTo: text
+        color: '#FF5722'
+        rules:
+          - id: greaterThan-#FF5722
+            operator: greaterThan
+            values:
+              - 0
+        target:
+          fieldId: marts_expensor__home_budget_vs_costs_sum_expected_vs_budget_eur
+      - applyTo: text
+        color: '#3A76FF'
+        rules:
+          - id: lessThan-#3A76FF
+            operator: lessThan
+            values:
+              - 0
+        target:
+          fieldId: marts_expensor__home_budget_vs_costs_sum_expected_vs_budget_eur
     selectedField: marts_expensor__home_budget_vs_costs_sum_expected_vs_budget_eur
     showBigNumberLabel: false
     showComparison: false

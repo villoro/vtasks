@@ -2,6 +2,15 @@ chartConfig:
   config:
     comparisonFormat: percentage
     comparisonLabel: vs the month before
+    conditionalFormattings:
+      - applyTo: text
+        color: '#ABBA21'
+        rules:
+          - id: notNull-#ABBA21
+            operator: notNull
+            values: []
+        target:
+          fieldId: marts_expensor__monthly_kpis_sum_passive_income_4_eur
     selectedField: marts_expensor__monthly_kpis_sum_passive_income_4_eur
     showBigNumberLabel: false
     showComparison: true

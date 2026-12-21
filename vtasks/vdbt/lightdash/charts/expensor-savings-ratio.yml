@@ -2,6 +2,15 @@ chartConfig:
   config:
     comparisonFormat: percentage
     comparisonLabel: vs the month before
+    conditionalFormattings:
+      - applyTo: text
+        color: '#A855F7'
+        rules:
+          - id: notNull-#A855F7
+            operator: notNull
+            values: []
+        target:
+          fieldId: marts_expensor__monthly_kpis_avg_savings_ratio
     selectedField: marts_expensor__monthly_kpis_avg_savings_ratio
     showBigNumberLabel: false
     showComparison: true

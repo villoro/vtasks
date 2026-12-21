@@ -2,6 +2,15 @@ chartConfig:
   config:
     comparisonFormat: percentage
     comparisonLabel: vs the month before
+    conditionalFormattings:
+      - applyTo: text
+        color: '#2326EB'
+        rules:
+          - id: notNull-#2326EB
+            operator: notNull
+            values: []
+        target:
+          fieldId: marts_expensor__monthly_kpis_avg_fire_years
     selectedField: marts_expensor__monthly_kpis_avg_fire_years
     showBigNumberLabel: false
     showComparison: true
