@@ -39,10 +39,10 @@ runs), the `hourly` run just ends as failed.
 e-mail goes out when a run fails or when no run finishes in time (worker or server down, schedule paused). The `fail`
 body is the failed state's message: `run_flows` builds it as a tree (phase, then flow, then its exception; failed dbt
 nodes under `run_dbt`), so keep exception messages short and specific, they are what the e-mail shows. Pings only
-happen where `HC_PING_URL` is set: the NAS worker, configured in the vnas repo (`stacks/prefect-worker`, check
-`vtasks-hourly` in `stacks/alerts/checks.json`). Locally and in CI they are no-ops. A ping that fails after its retries
-raises, so the run goes red: no alerting is a failure too. The ping URL is the only credential (no API key): keep it
-out of this public repo.
+happen on the NAS (`is_pro`), never locally or in CI. The ping URL is the secret `HC_PING_URL`, the only credential a
+ping needs. If the check is recreated in Healthchecks, save its new URL there. The check is `vtasks-hourly` in the
+vnas repo (`stacks/alerts/checks.json`). A ping that fails after its retries raises, so the run goes red: no alerting is
+a failure too.
 
 `post_dbt` also publishes the Lightdash models and content (`vtasks/vdbt/python/lightdash.py`, content in
 `vtasks/vdbt/lightdash/`). It only does something on the NAS once `LIGHTDASH_API_KEY` is set, and only when the dbt
@@ -142,7 +142,7 @@ MotherDuck. When testing locally you are **not** `pro`, so MotherDuck is skipped
   anything that needs to decrypt or save a secret.
 - Access via `from vtasks.common.secrets import read_secret` / `export_secret` / `save_secret`.
 - Current secrets: `DROPBOX_TOKEN`, `GCAL_JSON`, `GSPREADSHEET_JSON`, `INDEXA_TOKEN`,
-  `MOTHERDUCK_TOKEN`, `S4_ACCESS_KEY`, `S4_SECRET_KEY`, `MEGA_USER`, `MEGA_PASSWORD`.
+  `MOTHERDUCK_TOKEN`, `S4_ACCESS_KEY`, `S4_SECRET_KEY`, `MEGA_USER`, `MEGA_PASSWORD`, `HC_PING_URL`.
 - Google service-account JSON and similar credentials are materialized on demand into
   `.auth/` (gitignored).
 
