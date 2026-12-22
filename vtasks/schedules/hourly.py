@@ -89,9 +89,20 @@ def post_dbt():
 
 
 @flow(name=FLOW_NAME)
-def hourly(skip_gcal: bool | None = None):
+def hourly(
+    skip_gcal: bool | None = None,
+    skip_maintain: bool | None = None,
+    skip_updates: bool | None = None,
+):
     with tags("env:pro"):
         flows = [maintain, updates, export, run_dbt, post_dbt]
+        skips = {maintain: skip_maintain, updates: skip_updates}
+
+        if skipped := [x for x, skip in skips.items() if skip]:
+            names = [x.__name__ for x in skipped]
+            get_logger().warning(f"Skipping phases {names=}")
+            flows = [x for x in flows if x not in skipped]
+
         return run_flows(flows, "hourly", params={export: {"skip_gcal": skip_gcal}})
 
 
