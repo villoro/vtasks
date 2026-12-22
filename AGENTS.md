@@ -40,7 +40,9 @@ e-mail goes out when a run fails or when no run finishes in time (worker or serv
 body is the failed state's message: `run_flows` builds it as a tree (phase, then flow, then its exception; failed dbt
 nodes under `run_dbt`), so keep exception messages short and specific, they are what the e-mail shows. Pings only
 happen where `HC_PING_URL` is set: the NAS worker, configured in the vnas repo (`stacks/prefect-worker`, check
-`vtasks-hourly` in `stacks/alerts/checks.json`). Locally and in CI they are no-ops.
+`vtasks-hourly` in `stacks/alerts/checks.json`). Locally and in CI they are no-ops. A ping that fails after its retries
+raises, so the run goes red: no alerting is a failure too. The ping URL is the only credential (no API key): keep it
+out of this public repo.
 
 `post_dbt` also publishes the Lightdash models and content (`vtasks/vdbt/python/lightdash.py`, content in
 `vtasks/vdbt/lightdash/`). It only does something on the NAS once `LIGHTDASH_API_KEY` is set, and only when the dbt

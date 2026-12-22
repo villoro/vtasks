@@ -156,9 +156,10 @@ def hourly(
         # Not a failed phase (those are in the state) but the orchestration itself
         healthchecks.ping("fail", f"vtasks hourly crashed: {type(e).__name__}: {e}")
         raise
-
-    report(state)
-    return state
+    else:
+        # In the else: a ping that fails here must not be reported as an orchestration crash
+        report(state)
+        return state
 
 
 if __name__ == "__main__":

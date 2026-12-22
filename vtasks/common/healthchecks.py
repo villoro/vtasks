@@ -2,13 +2,11 @@
 #
 # The ping URL comes from `HC_PING_URL`, which only the NAS worker has (vnas repo, `stacks/prefect-worker`; the check
 # itself is `vtasks-hourly` in vnas' `stacks/alerts/checks.json`). Without it (locally, in CI) pings are no-ops.
-# A ping never raises: alerting must not break the run it reports on.
+# A ping that still fails after the retries raises: a run that can't alert is a failure worth seeing in Prefect.
 import os
 
 import backoff
 import requests
-
-from vtasks.common.logs import get_logger
 
 # Healthchecks keeps up to 100 kB per ping; the e-mail only needs the start of it
 MAX_BODY = 10_000
@@ -31,7 +29,4 @@ def ping(kind="", body=""):
     if len(body) > MAX_BODY:
         body = body[:MAX_BODY] + "\n[...] (cut, the full message is in Prefect)"
 
-    try:
-        _post(url, body)
-    except requests.RequestException as e:
-        get_logger().warning(f"Healthchecks ping failed ({kind=}): {e}")
+    _post(url, body)
