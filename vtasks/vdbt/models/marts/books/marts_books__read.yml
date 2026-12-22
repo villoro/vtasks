@@ -42,13 +42,18 @@ models:
         description: The date the book was read from the `Date` column.
         meta:
           additional_dimensions:
-            years_ago:
+            calendar_years_ago:
               type: number
-              label: Years ago (rolling)
+              label: Calendar years ago
+              description: 0 for books read in the current year, 1 for the year before, etc.
+              sql: date_part('year', current_date) - date_part('year', ${TABLE}.read_date)
+            is_year_to_date:
+              type: boolean
+              label: Is year to date
               description: >
-                Rolling years before today: 0 for books read in the last 365 days, 1 for the 365 days before, etc.
-                For "last 12 months vs the previous 12" comparisons, which work at any time of the year.
-              sql: date_diff('day', ${TABLE}.read_date, current_date) // 365
+                Whether the book was read on or before today's month and day, whatever the year. To compare the current
+                year with the same dates of previous years.
+              sql: strftime(${TABLE}.read_date, '%m%d') <= strftime(current_date, '%m%d')
 
       # -------- measures
       - name: num_pages

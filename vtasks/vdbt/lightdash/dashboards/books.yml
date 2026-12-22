@@ -29,27 +29,27 @@ tabs: []
 tiles:
   - h: 3
     properties:
-      chartSlug: books-read-last-12-months
-      title: Books · last 12 months
-    tileSlug: books-read-last-12-months
+      chartSlug: books-read-current-year
+      title: Books · current year
+    tileSlug: books-read-current-year
     type: saved_chart
     w: 6
     x: 0
     y: 0
   - h: 3
     properties:
-      chartSlug: pages-read-last-12-months
-      title: Pages · last 12 months
-    tileSlug: pages-read-last-12-months
+      chartSlug: pages-read-current-year
+      title: Pages · current year
+    tileSlug: pages-read-current-year
     type: saved_chart
     w: 6
     x: 6
     y: 0
   - h: 3
     properties:
-      chartSlug: hours-read-last-12-months
-      title: Hours · last 12 months
-    tileSlug: hours-read-last-12-months
+      chartSlug: hours-read-current-year
+      title: Hours · current year
+    tileSlug: hours-read-current-year
     type: saved_chart
     w: 6
     x: 12

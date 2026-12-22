@@ -265,8 +265,9 @@ Things that fail silently (lint passes, the chart is just wrong):
 ## Differences from the Metabase dashboards
 
 - Smartscalars (big numbers with a comparison) compare the latest period with the previous one, but the "N periods
-  ago" comparison is gone. In Books, the comparisons are the last 12 months against the 12 before (the `years_ago`
-  dimension of `marts_books__read`), which work at any time of the year, and the all-time totals have no comparison.
+  ago" comparison is gone. In Books, the comparisons are the current year against the same dates of last year
+  (the `calendar_years_ago` and `is_year_to_date` dimensions of `marts_books__read`), and the all-time totals have no
+  comparison. Until the first book of a year is logged, those cards show last year's figure.
 - 100% stacked charts are done with a table calculation (share of the x group) in the migrated charts; new ones use
   `layout.stack: stack100` (Books does). The ones where categories come and go (stacked areas over sparse data break
   in the chart library) are bars instead of areas.

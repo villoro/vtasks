@@ -18,7 +18,7 @@ definitions:
       name: default-pool
 
   version: &version
-    version: 8.0.3
+    version: 8.0.4
 
   # Define defaults (that can be overwritten)
   defaults: &defaults
