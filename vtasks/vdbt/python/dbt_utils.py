@@ -7,6 +7,34 @@ from vtasks.vdbt.python.paths import PATH_DBT
 VALID_LOG_LEVES = {"debug", "info", "warn", "error", "none"}
 COMMANDS_NO_RESULT = {"clean", "deps"}
 
+# Statuses of a node that make the command fail (warnings don't). Models and tests use "error"/"fail",
+# `source freshness` uses "error" (stale) and "runtime error" (couldn't check).
+FAILED_STATUSES = {"error", "fail", "runtime error"}
+MAX_NODES = 10
+
+
+def describe_failures(res):
+    """
+    One line per failed node (`- test.vdbt.x: Got 3 results, configured to fail if != 0`), so the error says which
+    model or test broke (it ends up in the Healthchecks e-mail). Empty if dbt didn't get to run any node.
+    """
+    if res.exception is not None:
+        return [f"- {type(res.exception).__name__}: {res.exception}"]
+
+    failed = [
+        x
+        for x in getattr(res.result, "results", None) or []
+        if getattr(x.status, "value", x.status) in FAILED_STATUSES
+    ]
+    lines = []
+    for x in failed[:MAX_NODES]:
+        # dbt puts the useful part on the next lines ("Runtime Error in model x" + "Binder Error: ...")
+        message = " ".join((x.message or str(x.status)).split())
+        lines.append(f"- {x.node.unique_id}: {message[:300]}")
+    if len(failed) > MAX_NODES:
+        lines.append(f"- ... and {len(failed) - MAX_NODES} more")
+    return lines
+
 
 def check_dbt_result(res, command):
     """Check dbt result and raise an exception if an error occurred"""
@@ -18,7 +46,7 @@ def check_dbt_result(res, command):
     logger.debug(f"{command_name=}, {res.result}, {res.success}, {missing_result=}")
 
     if missing_result or not res.success:
-        message = f"DBT failed: {command=}"
+        message = "\n".join([f"DBT failed: {command=}", *describe_failures(res)])
         logger.error(message)
         raise RuntimeError(message)
 
