@@ -54,6 +54,12 @@ models:
                 Whether the book was read on or before today's month and day, whatever the year. To compare the current
                 year with the same dates of previous years.
               sql: strftime(${TABLE}.read_date, '%m%d') <= strftime(current_date, '%m%d')
+            was_read_a_year_ago:
+              type: boolean
+              label: Was read a year ago
+              description: >
+                Whether the book had been read by this date of last year. For all-time totals against the ones a year ago.
+              sql: coalesce(${TABLE}.read_date <= current_date - INTERVAL 1 YEAR, true)
 
       # -------- measures
       - name: num_pages
