@@ -1,29 +1,45 @@
 chartConfig:
   config:
-    selectedField: marts_books__read_pages_read
+    comparisonFormat: percentage
+    comparisonLabel: vs a year ago
+    selectedField: total_pages_read
     showBigNumberLabel: false
+    showComparison: true
   type: big_number
 contentType: chart
-description: Pages read, all time
+description: Pages read, all time, compared with the total a year ago
 metricQuery:
   additionalMetrics: []
   customDimensions: []
-  dimensions: []
+  dimensions:
+    - marts_books__read_was_read_a_year_ago
   exploreName: marts_books__read
   filters: {}
-  limit: 1
+  limit: 2
   metricOverrides: {}
   metrics:
     - marts_books__read_pages_read
-  sorts: []
-  tableCalculations: []
+  sorts:
+    - descending: false
+      fieldId: marts_books__read_was_read_a_year_ago
+  tableCalculations:
+    - displayName: Pages read
+      format:
+        round: 0
+        separator: commaPeriod
+        type: number
+      name: total_pages_read
+      sql: SUM(${marts_books__read.pages_read}) OVER (ORDER BY ${marts_books__read.was_read_a_year_ago} ROWS BETWEEN CURRENT
+        ROW AND UNBOUNDED FOLLOWING)
   timezone: project_timezone
 name: Total pages read
 slug: total-pages-read
 spaceSlug: books
 tableConfig:
   columnOrder:
+    - marts_books__read_was_read_a_year_ago
     - marts_books__read_pages_read
+    - total_pages_read
 tableName: marts_books__read
 verification: null
 version: 1

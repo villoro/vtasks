@@ -1,18 +1,18 @@
 chartConfig:
   config:
     comparisonFormat: percentage
-    comparisonLabel: vs previous 12 months
+    comparisonLabel: vs same period last year
     selectedField: marts_books__read_books_read
     showBigNumberLabel: false
     showComparison: true
   type: big_number
 contentType: chart
-description: Books finished in the last 365 days, compared with the 365 days before
+description: Books finished this year, compared with the same dates of last year
 metricQuery:
   additionalMetrics: []
   customDimensions: []
   dimensions:
-    - marts_books__read_years_ago
+    - marts_books__read_calendar_years_ago
   exploreName: marts_books__read
   filters:
     dimensions:
@@ -20,24 +20,30 @@ metricQuery:
         - id: 72700703-cc7d-5cfd-a85f-3322cb9b5b44
           operator: lessThanOrEqual
           target:
-            fieldId: marts_books__read_years_ago
+            fieldId: marts_books__read_calendar_years_ago
           values:
             - 1
+        - id: 3f0b7c52-9a41-4d8e-b6a3-2c5e8f1d7a90
+          operator: equals
+          target:
+            fieldId: marts_books__read_is_year_to_date
+          values:
+            - true
   limit: 2
   metricOverrides: {}
   metrics:
     - marts_books__read_books_read
   sorts:
     - descending: false
-      fieldId: marts_books__read_years_ago
+      fieldId: marts_books__read_calendar_years_ago
   tableCalculations: []
   timezone: project_timezone
-name: Books read, last 12 months
-slug: books-read-last-12-months
+name: Books read, current year
+slug: books-read-current-year
 spaceSlug: books
 tableConfig:
   columnOrder:
-    - marts_books__read_years_ago
+    - marts_books__read_calendar_years_ago
     - marts_books__read_books_read
 tableName: marts_books__read
 verification: null
