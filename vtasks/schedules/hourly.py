@@ -75,8 +75,10 @@ def export(skip_gcal: bool | None = None):
     name = "export"
     flows = JOBS[name]
 
+    logger = get_logger()
+
     if skip_gcal:
-        get_logger().warning("Skipping the gcal extract")
+        logger.warning("Skipping the gcal extract")
         flows = [x for x in flows if x is not export_all_gcal]
 
     return run_flows(flows, name)
@@ -94,13 +96,15 @@ def hourly(
     skip_maintain: bool | None = None,
     skip_updates: bool | None = None,
 ):
+    logger = get_logger()
+
     with tags("env:pro"):
         flows = [maintain, updates, export, run_dbt, post_dbt]
         skips = {maintain: skip_maintain, updates: skip_updates}
 
         if skipped := [x for x, skip in skips.items() if skip]:
             names = [x.__name__ for x in skipped]
-            get_logger().warning(f"Skipping phases {names=}")
+            logger.warning(f"Skipping phases {names=}")
             flows = [x for x in flows if x not in skipped]
 
         return run_flows(flows, "hourly", params={export: {"skip_gcal": skip_gcal}})
