@@ -7,6 +7,7 @@
 import backoff
 import requests
 
+from vtasks.common.logs import get_logger
 from vtasks.common.paths import is_pro
 from vtasks.common.secrets import read_secret
 
@@ -23,6 +24,9 @@ def ping(kind="", body=""):
     """`kind` is "" (success), "start" or "fail". `body` is shown in the Healthchecks e-mail and dashboard."""
 
     if not is_pro():
+        get_logger().warning(
+            f"Not on the NAS: skipping the Healthchecks ping ({kind=})"
+        )
         return
 
     url = read_secret("HC_PING_URL")
