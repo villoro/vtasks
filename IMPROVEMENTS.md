@@ -45,10 +45,6 @@ Recommendations:
 
 ## 🔍 Observability & error handling
 
-- **Failure visibility.** `run_flows` logs failures and returns a `Failed` state, but there
-  is no alerting (e.g. Slack/email) when an hourly run fails. A `SLACK_*` token exists in
-  `secrets.yaml` — wire up a Prefect failure hook/notification so silent failures on the NAS
-  surface somewhere.
 - **Bare module-level side effects at import.** `paths.py` creates `.auth/` and computes
   `ENV` at import time ([`paths.py:36-41`](vtasks/common/paths.py:36)), and `secrets.py`
   calls `init_vcrypto` at import ([`secrets.py:7`](vtasks/common/secrets.py:7)). This makes

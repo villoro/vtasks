@@ -35,6 +35,13 @@ The `hourly` flow runs phases **in order**: `maintain` → `updates` → `export
 child fails (see `run_flows`). A failed phase does not stop the next one (`run_dbt` can fail and `post_dbt` still
 runs), the `hourly` run just ends as failed.
 
+**Alerting:** `hourly` pings Healthchecks.io (`vtasks/common/healthchecks.py`): `start`, then success or `fail`. An
+e-mail goes out when a run fails or when no run finishes in time (worker or server down, schedule paused). The `fail`
+body is the failed state's message: `run_flows` builds it as a tree (phase, then flow, then its exception; failed dbt
+nodes under `run_dbt`), so keep exception messages short and specific, they are what the e-mail shows. Pings only
+happen where `HC_PING_URL` is set: the NAS worker, configured in the vnas repo (`stacks/prefect-worker`, check
+`vtasks-hourly` in `stacks/alerts/checks.json`). Locally and in CI they are no-ops.
+
 `post_dbt` also publishes the Lightdash models and content (`vtasks/vdbt/python/lightdash.py`, content in
 `vtasks/vdbt/lightdash/`). It only does something on the NAS once `LIGHTDASH_API_KEY` is set, and only when the dbt
 project changed. See `vtasks/vdbt/lightdash/README.md`.
@@ -219,6 +226,9 @@ How the author likes changes done (learned over several PRs):
   the second one to merge has to rebase, take `main`'s version files and bump once again.
 - **Run the hooks twice** before committing (`prek run`, `git add -A`, `prek run`): yamlfmt and ruff rewrite files on
   the first pass.
+  If a hook still fails on every pass, two hooks are undoing each other: a module docstring followed by imports does
+  that (reorder-python-imports drops the blank line, ruff-format adds it back). Use a `#` comment header instead, like
+  `vtasks/common/mega.py`.
 - `gh pr edit` fails on this repo (classic Projects deprecation): change PR titles and bodies with
   `gh api -X PATCH repos/villoro/vtasks/pulls/<n> -F body=@file`.
 - **Fix data at the source.** No seeds or CASEs in dbt to rename typos or aliases: a wrong name should show up wrong in
