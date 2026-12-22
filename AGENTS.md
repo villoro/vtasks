@@ -168,6 +168,9 @@ uv lock --upgrade && uv sync
 # run the full hourly pipeline locally
 uv run python -m vtasks.schedules.hourly
 
+# same, without the slow gcal extract (also a parameter of the `_hourly` deployment)
+uv run python -c "from vtasks.schedules.hourly import hourly; hourly(skip_gcal=True)"
+
 # run a single job (module execution keeps relative imports working)
 uv run python -m vtasks.jobs.crypto.main
 

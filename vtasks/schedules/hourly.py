@@ -33,10 +33,18 @@ def is_failure(state):
     return isinstance(state, states.State) and state.is_failed()
 
 
-def run_flows(flows, flow_name):
-    """Execute a list of flows, collect states, and fail if any flow fails."""
+def run_flows(flows, flow_name, params=None):
+    """
+    Execute a list of flows, collect states, and fail if any flow fails.
+
+    `params` holds the kwargs of the flows that need them, keyed by flow function.
+    """
     logger = get_logger()
-    results = {mflow.__name__: mflow(return_state=True) for mflow in flows}
+    params = params or {}
+    results = {
+        mflow.__name__: mflow(return_state=True, **params.get(mflow, {}))
+        for mflow in flows
+    }
 
     # Detect failed flows
     failures = [name for name, state in results.items() if is_failure(state)]
@@ -63,9 +71,15 @@ def updates():
 
 
 @flow(name=f"{FLOW_NAME}.export")
-def export():
+def export(skip_gcal: bool | None = None):
     name = "export"
-    return run_flows(JOBS[name], name)
+    flows = JOBS[name]
+
+    if skip_gcal:
+        get_logger().warning("Skipping the gcal extract")
+        flows = [x for x in flows if x is not export_all_gcal]
+
+    return run_flows(flows, name)
 
 
 @flow(name=f"{FLOW_NAME}.post_dbt")
@@ -75,10 +89,10 @@ def post_dbt():
 
 
 @flow(name=FLOW_NAME)
-def hourly():
+def hourly(skip_gcal: bool | None = None):
     with tags("env:pro"):
         flows = [maintain, updates, export, run_dbt, post_dbt]
-        return run_flows(flows, "hourly")
+        return run_flows(flows, "hourly", params={export: {"skip_gcal": skip_gcal}})
 
 
 if __name__ == "__main__":
