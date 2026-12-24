@@ -69,3 +69,6 @@ logs/**
 .duckdb/
 
 .claude/
+
+# Lightdash preview screenshots: personal data, the repo is public
+lightdash-screenshots/
