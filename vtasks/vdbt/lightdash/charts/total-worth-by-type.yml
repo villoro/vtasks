@@ -5,6 +5,19 @@ chartConfig:
         show: true
       series:
         - areaStyle: &id001 {}
+          color: '#0C6E63'
+          encode:
+            xRef:
+              field: marts_expensor__accounts_values_change_date_month
+            yRef:
+              field: marts_expensor__accounts_values_sum_value_eur
+              pivotValues:
+                - field: marts_expensor__accounts_values_account_subtype
+                  value: Home
+          showSymbol: false
+          stack: stack
+          type: line
+        - areaStyle: *id001
           color: '#3B82F6'
           encode:
             xRef:
@@ -70,6 +83,19 @@ chartConfig:
           stack: stack
           type: line
         - areaStyle: *id001
+          color: '#CB99FA'
+          encode:
+            xRef:
+              field: marts_expensor__accounts_values_change_date_month
+            yRef:
+              field: marts_expensor__accounts_values_sum_value_eur
+              pivotValues:
+                - field: marts_expensor__accounts_values_account_subtype
+                  value: PP
+          showSymbol: false
+          stack: stack
+          type: line
+        - areaStyle: *id001
           color: '#FFF38A'
           encode:
             xRef:
@@ -105,32 +131,6 @@ chartConfig:
               pivotValues:
                 - field: marts_expensor__accounts_values_account_subtype
                   value: P2P
-          showSymbol: false
-          stack: stack
-          type: line
-        - areaStyle: *id001
-          color: '#CB99FA'
-          encode:
-            xRef:
-              field: marts_expensor__accounts_values_change_date_month
-            yRef:
-              field: marts_expensor__accounts_values_sum_value_eur
-              pivotValues:
-                - field: marts_expensor__accounts_values_account_subtype
-                  value: PP
-          showSymbol: false
-          stack: stack
-          type: line
-        - areaStyle: *id001
-          color: '#0C6E63'
-          encode:
-            xRef:
-              field: marts_expensor__accounts_values_change_date_month
-            yRef:
-              field: marts_expensor__accounts_values_sum_value_eur
-              pivotValues:
-                - field: marts_expensor__accounts_values_account_subtype
-                  value: Home
           showSymbol: false
           stack: stack
           type: line

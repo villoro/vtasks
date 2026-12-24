@@ -220,6 +220,7 @@ light grey (`#D4D4D4`), the trend has the calendar color.
   brown were too close).
 - **Series order**: with time on the axis, put the less common series at the bottom of stacks (Books: Italiano,
   Català, Español, English from bottom to top). The first pivot value is the bottom of the stack.
+  Wealth: Home, then Liquid, Savings, Deposit, then Funds, ETF, PP, Stocks, Crypto, P2P.
 - **Dashboard config**: set `isDateZoomDisabled: true` (yearly charts look broken at a lower grain) and add filters
   with `tileTargets` for tiles that use other explores (`false` excludes a tile). Use tabs for separate pages.
 
